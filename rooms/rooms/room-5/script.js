@@ -35,14 +35,13 @@ function renderSnow() {
 }
 renderSnow();
 
-// 2. Стан квест-кімнати Room 5
-// Правильний фінальний код дверей: 749
+// 2. Стан квест-кімнати Room 5 (фінальний код дверей: 749)
 const state = {
   hasKey: false,
   hasPoker: false,
-  digit1: null, // 7 (від каміна)
-  digit2: null, // 4 (від загадки біля годинника)
-  digit3: null, // 9 (зі скрині, відкритої ключем з ялинки)
+  digit1: null, // 7 (камін)
+  digit2: null, // 4 (загадка годинника)
+  digit3: null, // 9 (скриня)
   secondsLeft: 600,
   activePuzzle: null
 };
@@ -56,15 +55,18 @@ const puzzleAnswer = document.getElementById('puzzle-answer');
 const puzzleSubmit = document.getElementById('puzzle-submit');
 const doorLock = document.getElementById('door-lock');
 const modalFeedback = document.getElementById('modal-feedback');
+const codeDigits = Array.from(document.querySelectorAll('.code-digit'));
 
 // Таймер 10 хвилин
 const timerEl = document.getElementById('timer');
-setInterval(() => {
+const timerInterval = setInterval(() => {
   if (state.secondsLeft > 0) {
     state.secondsLeft--;
     const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
     const s = String(state.secondsLeft % 60).padStart(2, '0');
     timerEl.textContent = `${m}:${s}`;
+  } else {
+    clearInterval(timerInterval);
   }
 }, 1000);
 
@@ -88,25 +90,43 @@ function updateUI() {
 
 function markSolved(objName, statusText) {
   const btn = document.querySelector(`[data-obj="${objName}"]`);
-  btn.classList.add('solved');
-  document.getElementById(`status-${objName}`).textContent = statusText;
+  if (btn) btn.classList.add('solved');
+  const statusEl = document.getElementById(`status-${objName}`);
+  if (statusEl) statusEl.textContent = statusText;
+}
+
+function closeModal() {
+  modal.classList.add('hidden');
+  state.activePuzzle = null;
+  modalFeedback.textContent = '';
 }
 
 function openModal({ icon, title, desc, showPuzzle = false, showDoor = false }) {
+  modalFeedback.textContent = '';
+  modalFeedback.style.color = '';
+  puzzleAnswer.value = '';
+  codeDigits.forEach((d) => (d.value = ''));
+
   modalIcon.textContent = icon;
   modalTitle.textContent = title;
   modalDesc.textContent = desc;
-  modalFeedback.textContent = '';
-  puzzleAnswer.value = '';
 
   modalPuzzle.classList.toggle('hidden', !showPuzzle);
   doorLock.classList.toggle('hidden', !showDoor);
   modal.classList.remove('hidden');
+
+  if (showPuzzle) puzzleAnswer.focus();
+  if (showDoor && codeDigits[0]) codeDigits[0].focus();
 }
 
-document.getElementById('close-modal').addEventListener('click', () => {
-  modal.classList.add('hidden');
-  state.activePuzzle = null;
+document.getElementById('close-modal').addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+    closeModal();
+  }
 });
 
 // Обробка кліків по предметах кімнати
@@ -122,7 +142,7 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
       openModal({
         icon: '📜',
         title: 'Записка Кондуктора',
-        desc: '«Якщо вогонь у каміні згас, дістань кочергою металеву табличку з попелу. А ключ від скрині висить високо на ялинці!» (Ти взяв кочергу в інвентар).'
+        desc: '«Якщо вогонь у каміні згас, дістань кочергою металеву табличку з попелу. А ключ від скрині висить на ялинці!» (Камінна кочерга додана в інвентар).'
       });
     }
 
@@ -131,7 +151,7 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
         openModal({
           icon: '🔥',
           title: 'Старий Камін',
-          desc: 'У глибині каміна серед вугілля блищить металева табличка, але голими руками її не дістати — потрібна кочерга!'
+          desc: 'У глибині каміна серед вугілля блищить металева табличка, але без кочерги її не дістати.'
         });
       } else {
         state.digit1 = '7';
@@ -152,7 +172,7 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
       openModal({
         icon: '🎄',
         title: 'Новорічна Ялинка',
-        desc: 'Серед скляних кульок і гірлянд ти знайшов маленький Срібний ключ! Ним можна відкрити скриню.'
+        desc: 'Серед прикрас ти знайшов маленький Срібний ключ! Ним можна відкрити замкнену скриню.'
       });
     }
 
@@ -161,7 +181,7 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
         openModal({
           icon: '🎁',
           title: 'Замкнена Скриня',
-          desc: 'Масивна подарункова скриня зачинена на срібний замок. Пошукай ключ у кімнаті!'
+          desc: 'Скриня зачинена на срібний замок. Пошукай ключ на ялинці!'
         });
       } else {
         state.digit3 = '9';
@@ -170,7 +190,7 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
         openModal({
           icon: '🎁',
           title: 'Скриня Відкрита!',
-          desc: 'Срібний ключ підійшов! Всередині лежить снігова куля з написом: «Третя (остання) цифра виходу — 9».'
+          desc: 'Срібний ключ підійшов! Всередині лежить записка: «Третя цифра виходу — 9».'
         });
       }
     }
@@ -180,14 +200,14 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
         openModal({
           icon: '🕰️',
           title: 'Старовинний Годинник',
-          desc: 'Ти вже розгадав загадку годинника. Друга цифра коду — 4.'
+          desc: 'Загадку вже розгадано! Друга цифра коду — 4.'
         });
       } else {
         state.activePuzzle = 'clock';
         openModal({
           icon: '🕰️',
           title: 'Загадка Годинника',
-          desc: 'На циферблаті напис: «Скільки тижнів у грудні або скільки сторін у снігової крижинки-квадрата? Напиши цифру, щоб отримати 2-гу цифру коду».',
+          desc: 'Скільки повних тижнів у грудні або скільки сторін у квадрата? Введи цифру, щоб отримати 2-гу цифру коду.',
           showPuzzle: true
         });
       }
@@ -205,54 +225,59 @@ document.querySelectorAll('.room-obj').forEach((btn) => {
 });
 
 // Перевірка загадки годинника
-puzzleSubmit.addEventListener('click', () => {
-  if (state.activePuzzle === 'clock') {
-    const val = puzzleAnswer.value.trim();
-    if (val === '4') {
-      state.digit2 = '4';
-      markSolved('clock', 'Цифра 4 знайдена');
-      updateUI();
-      modalFeedback.style.color = '#86efac';
-      modalFeedback.textContent = '✨ Вірно! Механізм клацнув: друга цифра коду — 4!';
-    } else {
-      modalFeedback.style.color = '#fca5a5';
-      modalFeedback.textContent = '❄️ Невірно. Підказка: у грудні 4 повні тижні (відповідь: 4).';
-    }
+function checkClockPuzzle() {
+  if (state.activePuzzle !== 'clock') return;
+  const val = puzzleAnswer.value.trim();
+  if (val === '4') {
+    state.digit2 = '4';
+    markSolved('clock', 'Цифра 4 знайдена');
+    updateUI();
+    modalFeedback.style.color = '#86efac';
+    modalFeedback.textContent = '✨ Вірно! Друга цифра коду — 4!';
+  } else {
+    modalFeedback.style.color = '#fca5a5';
+    modalFeedback.textContent = '❄️ Невірно. Підказка: у грудні 4 повні тижні (відповідь: 4).';
   }
+}
+
+puzzleSubmit.addEventListener('click', checkClockPuzzle);
+puzzleAnswer.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') checkClockPuzzle();
 });
 
 // Автоперехід у кодовому замку дверей
-const codeDigits = document.querySelectorAll('.code-digit');
 codeDigits.forEach((inp, idx) => {
   inp.addEventListener('input', () => {
-    inp.value = inp.value.replace(/\D/g, '');
+    inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
     if (inp.value && idx < codeDigits.length - 1) codeDigits[idx + 1].focus();
   });
   inp.addEventListener('keydown', (e) => {
     if (e.key === 'Backspace' && !inp.value && idx > 0) codeDigits[idx - 1].focus();
+    if (e.key === 'Enter') document.getElementById('unlock-door-btn').click();
   });
 });
 
 // Відкриття фінальних дверей (код 749)
 document.getElementById('unlock-door-btn').addEventListener('click', () => {
-  const entered = Array.from(codeDigits).map((d) => d.value).join('');
+  const entered = codeDigits.map((d) => d.value).join('');
   if (entered === '749') {
-    modal.classList.add('hidden');
+    closeModal();
+    clearInterval(timerInterval);
     document.getElementById('win-text').textContent =
-      `Вітаємо! Ти розгадав усі загадки Room 5, відкрив кодовий замок (749) і встиг вибратися до бою курантів! Залишилось часу: ${timerEl.textContent}.`;
+      `Вітаємо! Ти розгадав усі загадки Room 5, відкрив кодовий замок (749) і вибрався з майстерні! Залишилось часу: ${timerEl.textContent}.`;
     document.getElementById('win-modal').classList.remove('hidden');
   } else {
     modalFeedback.style.color = '#fca5a5';
-    modalFeedback.textContent = '🔒 Замок не піддається! Перевір усі 3 цифри в журналі підказок.';
+    modalFeedback.textContent = '🔒 Код невірний! Перевір усі 3 цифри в журналі підказок.';
   }
 });
 
-// Кнопка підказки
+// Підказка
 document.getElementById('hint-btn').addEventListener('click', () => {
   openModal({
     icon: '💡',
     title: 'Підказка по Room 5',
-    desc: '1) Натисни на Записку Кондуктора та Ялинку, щоб зібрати предмети. 2) Кочергою перевір Камін. 3) Ключем відкрий Скриню. 4) Розгадай загадку Годинника. 5) Введи 3 цифри у Вихідних дверях!'
+    desc: '1) Натисни на Записку Кондуктора та Ялинку. 2) Відкрий Камін і Скриню. 3) У Годиннику введи 4. 4) У Вихідних дверях введи код 749.'
   });
 });
 
