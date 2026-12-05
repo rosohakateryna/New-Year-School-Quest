@@ -1,384 +1,262 @@
-:root {
-  --bg: #070d19;
-  --panel: rgba(14, 25, 46, 0.92);
-  --card: #11213e;
-  --card-hover: #19315c;
-  --gold: #f5c451;
-  --gold-hover: #ffd875;
-  --green: #22c55e;
-  --red: #ef4444;
-  --text: #f8fafc;
-  --muted: #9eb0cc;
-  --border: rgba(245, 196, 81, 0.25);
-}
+// 1. Анімація снігопаду
+const canvas = document.getElementById('snow-canvas');
+const ctx = canvas.getContext('2d');
+let width = (canvas.width = window.innerWidth);
+let height = (canvas.height = window.innerHeight);
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
 
-body {
-  font-family: 'Montserrat', sans-serif;
-  background: radial-gradient(circle at top, #172d56 0%, var(--bg) 72%);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+const flakes = Array.from({ length: 80 }, () => ({
+  x: Math.random() * width,
+  y: Math.random() * height,
+  r: Math.random() * 3 + 1,
+  sy: Math.random() * 1.1 + 0.4,
+  sx: (Math.random() - 0.5) * 0.6,
+  o: Math.random() * 0.6 + 0.3
+}));
 
-#snow-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.garland {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  z-index: 20;
-  background-image:
-    radial-gradient(circle, #ff4d5e 4px, transparent 5px),
-    radial-gradient(circle, #f5c451 4px, transparent 5px),
-    radial-gradient(circle, #38d399 4px, transparent 5px),
-    radial-gradient(circle, #60a5fa 4px, transparent 5px);
-  background-size: 120px 14px;
-  background-position: 0 0, 30px 2px, 60px 0, 90px 2px;
-  animation: twinkle 1.8s infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes twinkle {
-  0% { opacity: 0.65; }
-  100% { opacity: 1; filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.75)); }
-}
-
-.game-wrapper {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 36px 16px 48px;
-  position: relative;
-  z-index: 2;
-}
-
-.hud {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-}
-
-.room-tag {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 1px;
-  margin-bottom: 4px;
-}
-
-.hud h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.35rem, 3vw, 1.9rem);
-}
-
-.hud-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.timer-box {
-  background: rgba(245, 196, 81, 0.14);
-  border: 1px solid var(--border);
-  color: var(--gold);
-  font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 1rem;
-}
-
-.btn {
-  border: none;
-  border-radius: 12px;
-  padding: 11px 18px;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, var(--gold), #e0a326);
-  color: #09101d;
-}
-
-.btn-gold:hover {
-  background: linear-gradient(135deg, var(--gold-hover), #f2b738);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.btn-outline:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.room-scene {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 28px;
-}
-
-.story-line {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.98rem;
-  margin-bottom: 24px;
-  line-height: 1.55;
-}
-
-.objects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 26px;
-}
-
-.room-obj {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  padding: 22px 16px;
-  color: var(--text);
-  font-family: inherit;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.22s ease;
-}
-
-.room-obj:hover {
-  background: var(--card-hover);
-  border-color: var(--gold);
-  transform: translateY(-4px);
-}
-
-.room-obj.solved {
-  border-color: rgba(34, 197, 94, 0.5);
-  background: rgba(34, 197, 94, 0.08);
-}
-
-.door-obj {
-  border-color: rgba(245, 196, 81, 0.45);
-}
-
-.obj-icon {
-  font-size: 2.5rem;
-}
-
-.obj-name {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.obj-status {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.room-obj.solved .obj-status {
-  color: #86efac;
-}
-
-.bottom-panel {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.panel-box {
-  background: rgba(8, 15, 29, 0.8);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
-}
-
-.panel-box h3 {
-  font-size: 0.95rem;
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-
-.inventory-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.inv-badge {
-  background: rgba(245, 196, 81, 0.15);
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.empty-note {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.clues-log {
-  list-style: none;
-  display: grid;
-  gap: 6px;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-.clues-log li.found {
-  color: #86efac;
-  font-weight: 600;
-}
-
-/* Модальні вікна */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 6, 14, 0.82);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 100;
-}
-
-.modal.hidden {
-  display: none;
-}
-
-.modal-card {
-  position: relative;
-  background: #0e1a30;
-  border: 1px solid var(--gold);
-  border-radius: 22px;
-  padding: 32px 26px;
-  max-width: 460px;
-  width: 100%;
-  text-align: center;
-}
-
-.close-x {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: transparent;
-  border: none;
-  color: var(--muted);
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-
-.modal-icon {
-  font-size: 3rem;
-  margin-bottom: 10px;
-}
-
-.modal-card h2 {
-  font-family: 'Cinzel', serif;
-  color: var(--gold);
-  margin-bottom: 12px;
-  font-size: 1.45rem;
-}
-
-.modal-desc {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 18px;
-}
-
-.modal-puzzle {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.modal-puzzle input {
-  background: #081020;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 11px 14px;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.95rem;
-  outline: none;
-  width: 65%;
-}
-
-.modal-puzzle input:focus {
-  border-color: var(--gold);
-}
-
-.code-row {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.code-digit {
-  width: 56px;
-  height: 64px;
-  text-align: center;
-  font-size: 1.7rem;
-  font-weight: 700;
-  background: #081020;
-  border: 2px solid var(--border);
-  border-radius: 12px;
-  color: var(--gold);
-  outline: none;
-}
-
-.code-digit:focus {
-  border-color: var(--gold);
-}
-
-.modal-feedback {
-  margin-top: 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  min-height: 20px;
-}
-
-@media (max-width: 720px) {
-  .objects-grid {
-    grid-template-columns: repeat(2, 1fr);
+function renderSnow() {
+  ctx.clearRect(0, 0, width, height);
+  for (const f of flakes) {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${f.o})`;
+    ctx.fill();
+    f.y += f.sy;
+    f.x += f.sx;
+    if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+    if (f.x > width) f.x = 0;
+    if (f.x < 0) f.x = width;
   }
-  .bottom-panel {
-    grid-template-columns: 1fr;
-  }
+  requestAnimationFrame(renderSnow);
 }
+renderSnow();
+
+// 2. Стан квест-кімнати Room 5
+// Правильний фінальний код дверей: 749
+const state = {
+  hasKey: false,
+  hasPoker: false,
+  digit1: null, // 7 (від каміна)
+  digit2: null, // 4 (від загадки біля годинника)
+  digit3: null, // 9 (зі скрині, відкритої ключем з ялинки)
+  secondsLeft: 600,
+  activePuzzle: null
+};
+
+const modal = document.getElementById('modal');
+const modalIcon = document.getElementById('modal-icon');
+const modalTitle = document.getElementById('modal-title');
+const modalDesc = document.getElementById('modal-desc');
+const modalPuzzle = document.getElementById('modal-puzzle');
+const puzzleAnswer = document.getElementById('puzzle-answer');
+const puzzleSubmit = document.getElementById('puzzle-submit');
+const doorLock = document.getElementById('door-lock');
+const modalFeedback = document.getElementById('modal-feedback');
+
+// Таймер 10 хвилин
+const timerEl = document.getElementById('timer');
+setInterval(() => {
+  if (state.secondsLeft > 0) {
+    state.secondsLeft--;
+    const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+    const s = String(state.secondsLeft % 60).padStart(2, '0');
+    timerEl.textContent = `${m}:${s}`;
+  }
+}, 1000);
+
+function updateUI() {
+  const invList = document.getElementById('inventory-list');
+  const items = [];
+  if (state.hasPoker) items.push('🪝 Камінна кочерга');
+  if (state.hasKey) items.push('🗝️ Срібний ключ');
+
+  invList.innerHTML = items.length
+    ? items.map((i) => `<span class="inv-badge">${i}</span>`).join('')
+    : '<span class="empty-note">Поки порожньо — натискай на предмети в кімнаті</span>';
+
+  const cluesLog = document.getElementById('clues-log');
+  cluesLog.innerHTML = `
+    <li class="${state.digit1 ? 'found' : ''}">1-ша цифра: ${state.digit1 ? state.digit1 + ' (знайдено в каміні)' : 'ще не знайдено'}</li>
+    <li class="${state.digit2 ? 'found' : ''}">2-га цифра: ${state.digit2 ? state.digit2 + ' (загадка годинника)' : 'ще не знайдено'}</li>
+    <li class="${state.digit3 ? 'found' : ''}">3-тя цифра: ${state.digit3 ? state.digit3 + ' (зі скрині Санти)' : 'ще не знайдено'}</li>
+  `;
+}
+
+function markSolved(objName, statusText) {
+  const btn = document.querySelector(`[data-obj="${objName}"]`);
+  btn.classList.add('solved');
+  document.getElementById(`status-${objName}`).textContent = statusText;
+}
+
+function openModal({ icon, title, desc, showPuzzle = false, showDoor = false }) {
+  modalIcon.textContent = icon;
+  modalTitle.textContent = title;
+  modalDesc.textContent = desc;
+  modalFeedback.textContent = '';
+  puzzleAnswer.value = '';
+
+  modalPuzzle.classList.toggle('hidden', !showPuzzle);
+  doorLock.classList.toggle('hidden', !showDoor);
+  modal.classList.remove('hidden');
+}
+
+document.getElementById('close-modal').addEventListener('click', () => {
+  modal.classList.add('hidden');
+  state.activePuzzle = null;
+});
+
+// Обробка кліків по предметах кімнати
+document.querySelectorAll('.room-obj').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const obj = btn.dataset.obj;
+    state.activePuzzle = null;
+
+    if (obj === 'letter') {
+      state.hasPoker = true;
+      markSolved('letter', 'Прочитано');
+      updateUI();
+      openModal({
+        icon: '📜',
+        title: 'Записка Кондуктора',
+        desc: '«Якщо вогонь у каміні згас, дістань кочергою металеву табличку з попелу. А ключ від скрині висить високо на ялинці!» (Ти взяв кочергу в інвентар).'
+      });
+    }
+
+    if (obj === 'fireplace') {
+      if (!state.hasPoker) {
+        openModal({
+          icon: '🔥',
+          title: 'Старий Камін',
+          desc: 'У глибині каміна серед вугілля блищить металева табличка, але голими руками її не дістати — потрібна кочерга!'
+        });
+      } else {
+        state.digit1 = '7';
+        markSolved('fireplace', 'Цифра 7 знайдена');
+        updateUI();
+        openModal({
+          icon: '🔥',
+          title: 'Табличка з Каміна',
+          desc: 'Ти підчепив табличку кочергою! На ній викарбувано: «Перша цифра коду від дверей — 7».'
+        });
+      }
+    }
+
+    if (obj === 'tree') {
+      state.hasKey = true;
+      markSolved('tree', 'Ключ знайдено');
+      updateUI();
+      openModal({
+        icon: '🎄',
+        title: 'Новорічна Ялинка',
+        desc: 'Серед скляних кульок і гірлянд ти знайшов маленький Срібний ключ! Ним можна відкрити скриню.'
+      });
+    }
+
+    if (obj === 'chest') {
+      if (!state.hasKey) {
+        openModal({
+          icon: '🎁',
+          title: 'Замкнена Скриня',
+          desc: 'Масивна подарункова скриня зачинена на срібний замок. Пошукай ключ у кімнаті!'
+        });
+      } else {
+        state.digit3 = '9';
+        markSolved('chest', 'Цифра 9 знайдена');
+        updateUI();
+        openModal({
+          icon: '🎁',
+          title: 'Скриня Відкрита!',
+          desc: 'Срібний ключ підійшов! Всередині лежить снігова куля з написом: «Третя (остання) цифра виходу — 9».'
+        });
+      }
+    }
+
+    if (obj === 'clock') {
+      if (state.digit2) {
+        openModal({
+          icon: '🕰️',
+          title: 'Старовинний Годинник',
+          desc: 'Ти вже розгадав загадку годинника. Друга цифра коду — 4.'
+        });
+      } else {
+        state.activePuzzle = 'clock';
+        openModal({
+          icon: '🕰️',
+          title: 'Загадка Годинника',
+          desc: 'На циферблаті напис: «Скільки тижнів у грудні або скільки сторін у снігової крижинки-квадрата? Напиши цифру, щоб отримати 2-гу цифру коду».',
+          showPuzzle: true
+        });
+      }
+    }
+
+    if (obj === 'door') {
+      openModal({
+        icon: '🚪',
+        title: 'Вихід із Room 5',
+        desc: 'Введи 3-значний код, зібраний з підказок у кімнаті:',
+        showDoor: true
+      });
+    }
+  });
+});
+
+// Перевірка загадки годинника
+puzzleSubmit.addEventListener('click', () => {
+  if (state.activePuzzle === 'clock') {
+    const val = puzzleAnswer.value.trim();
+    if (val === '4') {
+      state.digit2 = '4';
+      markSolved('clock', 'Цифра 4 знайдена');
+      updateUI();
+      modalFeedback.style.color = '#86efac';
+      modalFeedback.textContent = '✨ Вірно! Механізм клацнув: друга цифра коду — 4!';
+    } else {
+      modalFeedback.style.color = '#fca5a5';
+      modalFeedback.textContent = '❄️ Невірно. Підказка: у грудні 4 повні тижні (відповідь: 4).';
+    }
+  }
+});
+
+// Автоперехід у кодовому замку дверей
+const codeDigits = document.querySelectorAll('.code-digit');
+codeDigits.forEach((inp, idx) => {
+  inp.addEventListener('input', () => {
+    inp.value = inp.value.replace(/\D/g, '');
+    if (inp.value && idx < codeDigits.length - 1) codeDigits[idx + 1].focus();
+  });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !inp.value && idx > 0) codeDigits[idx - 1].focus();
+  });
+});
+
+// Відкриття фінальних дверей (код 749)
+document.getElementById('unlock-door-btn').addEventListener('click', () => {
+  const entered = Array.from(codeDigits).map((d) => d.value).join('');
+  if (entered === '749') {
+    modal.classList.add('hidden');
+    document.getElementById('win-text').textContent =
+      `Вітаємо! Ти розгадав усі загадки Room 5, відкрив кодовий замок (749) і встиг вибратися до бою курантів! Залишилось часу: ${timerEl.textContent}.`;
+    document.getElementById('win-modal').classList.remove('hidden');
+  } else {
+    modalFeedback.style.color = '#fca5a5';
+    modalFeedback.textContent = '🔒 Замок не піддається! Перевір усі 3 цифри в журналі підказок.';
+  }
+});
+
+// Кнопка підказки
+document.getElementById('hint-btn').addEventListener('click', () => {
+  openModal({
+    icon: '💡',
+    title: 'Підказка по Room 5',
+    desc: '1) Натисни на Записку Кондуктора та Ялинку, щоб зібрати предмети. 2) Кочергою перевір Камін. 3) Ключем відкрий Скриню. 4) Розгадай загадку Годинника. 5) Введи 3 цифри у Вихідних дверях!'
+  });
+});
+
+// Перезапуск гри
+document.getElementById('restart-game-btn').addEventListener('click', () => {
+  location.reload();
+});
