@@ -1,264 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Таємниця Зимового Експреса — Новорічна Квест-Кімната</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кімната 3 — Новорічний кризовий центр вчительської</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Снігопад на фоні -->
-  <canvas id="snow-canvas"></canvas>
-
-  <!-- Декоративна гірлянда -->
-  <div class="garland" aria-hidden="true"></div>
-
-  <!-- Шапка -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#" class="logo">
-        <span class="logo-icon">❄️</span>
-        <div>
-          <span class="logo-title">WINTER EXPRESS</span>
-          <span class="logo-sub">QUEST ROOM</span>
-        </div>
-      </a>
-
-      <nav class="nav">
-        <a href="#quests">Сюжети</a>
-        <a href="#puzzle">Загадка на знижку</a>
-        <a href="#booking">Бронювання</a>
-      </nav>
-
-      <a href="#booking" class="btn btn-gold btn-sm">Забронювати</a>
-    </div>
-  </header>
-
-  <!-- Головний екран (Hero) -->
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="badge">🎄 Новорічний сезон 2026–2027 відкрито</div>
-      <h1>Таємниця <span>Зимового Експреса</span></h1>
-      <p class="hero-desc">
-        До опівночі залишилася рівно одна година. Потяг застряг у засніженій ущелині, 
-        а головний годинник експреса зупинився. Розгадайте таємницю вагона-ресторану 
-        та врятуйте Новий рік!
-      </p>
-
-      <div class="hero-stats">
-        <div class="stat">
-          <strong>60 хв</strong>
-          <span>Час на порятунок</span>
-        </div>
-        <div class="stat">
-          <strong>2–6 осіб</strong>
-          <span>Команда</span>
-        </div>
-        <div class="stat">
-          <strong>12+</strong>
-          <span>Вік</span>
-        </div>
-        <div class="stat">
-          <strong>★★★★☆</strong>
-          <span>Складність</span>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="#booking" class="btn btn-gold">Обрати час гри</a>
-        <a href="#puzzle" class="btn btn-outline">Отримати знижку 15%</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Сюжети / Сценарії -->
-  <section id="quests" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Оберіть свій <span>новорічний сценарій</span></h2>
-        <p>Три унікальні локації з живими акторами, спецефектами та святковою атмосферою</p>
-      </div>
-
-      <div class="cards-grid">
-        <article class="card">
-          <div class="card-badge">Хіт сезону</div>
-          <div class="card-icon">🚂</div>
-          <h3>Таємниця Зимового Експреса</h3>
-          <p>
-            Детективний квест в інтер'єрах вінтажного східного потяга. 
-            Знайдіть зниклий ключ машиніста до опівночі.
-          </p>
-          <ul class="card-meta">
-            <li>👥 2–6 гравців</li>
-            <li>⏱ 60 хвилин</li>
-            <li>💰 від 1800 грн</li>
-          </ul>
-          <button class="btn btn-outline full-width select-quest-btn" data-quest="Таємниця Зимового Експреса">
-            Обрати цей квест
-          </button>
-        </article>
-
-        <article class="card">
-          <div class="card-badge badge-green">Для всієї родини</div>
-          <div class="card-icon">🎅</div>
-          <h3>Майстерня Секретного Санти</h3>
-          <p>
-            Чарівна казка з механічними головоломками, схованками 
-            у каміні та справжньою сніговою завірюхою всередині кімнати.
-          </p>
-          <ul class="card-meta">
-            <li>👥 2–8 гравців</li>
-            <li>⏱ 60 хвилин</li>
-            <li>💰 від 1600 грн</li>
-          </ul>
-          <button class="btn btn-outline full-width select-quest-btn" data-quest="Майстерня Секретного Санти">
-            Обрати цей квест
-          </button>
-        </article>
-
-        <article class="card">
-          <div class="card-badge badge-red">Горор / Містика</div>
-          <div class="card-icon">🕯️</div>
-          <h3>Прокляття Лускунчика</h3>
-          <p>
-            Похмура різдвяна казка. Ожилі ляльки старого театру 
-            не збираються відпускати гостей після дванадцятого удару.
-          </p>
-          <ul class="card-meta">
-            <li>👥 2–5 гравців</li>
-            <li>⏱ 75 хвилин</li>
-            <li>💰 від 2100 грн</li>
-          </ul>
-          <button class="btn btn-outline full-width select-quest-btn" data-quest="Прокляття Лускунчика">
-            Обрати цей квест
-          </button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Мінігра: Загадка на знижку -->
-  <section id="puzzle" class="section section-dark">
-    <div class="container">
-      <div class="puzzle-box">
-        <div class="puzzle-info">
-          <span class="badge">🎁 Випробування перед грою</span>
-          <h2>Зламай сейф Сніговика та забирай <span>промокод на 15%</span></h2>
-          <p>
-            На старій листівці в купе кондуктора залишилися підказки:
-          </p>
-          <ul class="clues-list">
-            <li>🎄 Перша цифра — кількість місяців у році, поділена на 4.</li>
-            <li>❄️ Друга цифра — скільки кутів має класична сніжинка?</li>
-            <li>🕛 Третя цифра — о котрій годині починається Новий рік (остання цифра числа 12)?</li>
-          </ul>
-        </div>
-
-        <div class="puzzle-lock">
-          <div class="lock-title">КОДОВИЙ ЗАМОК</div>
-          <div class="code-inputs">
-            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Цифра 1" />
-            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Цифра 2" />
-            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Цифра 3" />
-          </div>
-          <button id="check-code-btn" class="btn btn-gold full-width">Відкрити сейф</button>
-          <div id="puzzle-result" class="puzzle-result"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Форма бронювання -->
-  <section id="booking" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Бронювання <span>гри</span></h2>
-        <p>Оберіть сценарій, зручну дату та час — адміністратор підтвердить бронь за 5 хвилин</p>
-      </div>
-
-      <form id="booking-form" class="booking-form">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="quest-select">Квест-кімната</label>
-            <select id="quest-select" required>
-              <option value="Таємниця Зимового Експреса">Таємниця Зимового Експреса (1800 грн)</option>
-              <option value="Майстерня Секретного Санти">Майстерня Секретного Санти (1600 грн)</option>
-              <option value="Прокляття Лускунчика">Прокляття Лускунчика (2100 грн)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="date-input">Дата гри</label>
-            <input type="date" id="date-input" required />
-          </div>
-
-          <div class="form-group">
-            <label for="time-select">Час сеансу</label>
-            <select id="time-select" required>
-              <option value="12:00">12:00</option>
-              <option value="14:00">14:00</option>
-              <option value="16:00">16:00</option>
-              <option value="18:00">18:00</option>
-              <option value="20:00">20:00 (Вечірній сеанс)</option>
-              <option value="22:00">22:00 (Нічний сеанс)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="players-select">Кількість гравців</label>
-            <select id="players-select">
-              <option value="2 гравці">2 гравці</option>
-              <option value="3 гравці">3 гравці</option>
-              <option value="4 гравці" selected>4 гравці</option>
-              <option value="5 гравців">5 гравців</option>
-              <option value="6 гравців">6 гравців</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="name-input">Ваше ім'я</label>
-            <input type="text" id="name-input" placeholder="Олександр" required />
-          </div>
-
-          <div class="form-group">
-            <label for="phone-input">Телефон або Telegram</label>
-            <input type="text" id="phone-input" placeholder="+38 (0XX) XXX-XX-XX" required />
-          </div>
-        </div>
-
-        <div class="form-group promo-row">
-          <label for="promo-input">Промокод (якщо є)</label>
-          <input type="text" id="promo-input" placeholder="Наприклад: SNOW2026" />
-        </div>
-
-        <button type="submit" class="btn btn-gold full-width btn-lg">
-          🎄 Забронювати новорічний квест
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Модальне вікно підтвердження -->
-  <div id="modal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-icon">🎉</div>
-      <h3>Бронь прийнято!</h3>
-      <p id="modal-text"></p>
-      <button id="close-modal-btn" class="btn btn-gold full-width">Чудово!</button>
-    </div>
+  <!-- Зимовий снігопад -->
+  <div class="snow-layer" aria-hidden="true">
+    <span>❄</span><span>❅</span><span>❆</span><span>❄</span><span>❅</span>
+    <span>❆</span><span>❄</span><span>❅</span><span>❆</span><span>❄</span>
   </div>
 
-  <!-- Підвал -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© 2026 Winter Express Quest Room. Усі права захищено.</p>
-      <p>Щодня з 10:00 до 23:30 • Новорічні подарунки кожній команді 🎁</p>
+  <!-- Ефект поступового розтріскування крижаного скла при помилках -->
+  <svg id="frost-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="ice-glow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="#020c18" flood-opacity="0.9"/>
+        <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#7dd3fc" flood-opacity="0.75"/>
+      </filter>
+    </defs>
+
+    <!-- 1-ша помилка -->
+    <g id="frost-1" class="frost-group" filter="url(#ice-glow)">
+      <polygon points="732,656 746,652 751,665 738,671 729,664" class="ice-core"/>
+      <path d="M 740 660 L 685 612 L 635 628 L 565 565 L 515 578" class="ice-main"/>
+      <path d="M 740 660 L 808 592 L 868 604 L 948 525 L 1000 505" class="ice-main"/>
+      <path d="M 740 660 L 772 738 L 734 818 L 762 915" class="ice-main"/>
+      <path d="M 740 660 L 662 702 L 595 692 L 535 748" class="ice-main"/>
+      <path d="M 685 612 L 755 595 L 808 592 L 792 675 L 772 738 L 695 725 Z" class="ice-web"/>
+    </g>
+
+    <!-- 2-га помилка -->
+    <g id="frost-2" class="frost-group" filter="url(#ice-glow)">
+      <polygon points="242,294 258,291 263,306 248,312 238,303" class="ice-core"/>
+      <path d="M 250 300 L 172 232 L 102 252 L 0 172" class="ice-main"/>
+      <path d="M 250 300 L 332 212 L 412 236 L 502 142 L 555 0" class="ice-main"/>
+      <path d="M 250 300 L 202 402 L 242 482 L 182 572" class="ice-main"/>
+      <path d="M 250 300 L 352 352 L 442 332 L 532 412" class="ice-main"/>
+      <path d="M 172 232 L 265 205 L 332 212 L 352 352 L 275 408 L 202 402 Z" class="ice-web"/>
+    </g>
+
+    <!-- 3-тя помилка -->
+    <g id="frost-3" class="frost-group" filter="url(#ice-glow)">
+      <path d="M 532 412 L 622 322 L 732 342 L 852 222 L 1000 182" class="ice-main"/>
+      <path d="M 182 572 L 112 662 L 132 752 L 32 872 L 0 932" class="ice-main"/>
+      <path d="M 535 748 L 452 832 L 482 912 L 412 1000" class="ice-main"/>
+      <path d="M 868 604 L 912 692 L 972 722 L 1000 792" class="ice-main"/>
+      <path d="M 565 565 L 622 322" class="ice-thin"/>
+      <path d="M 732 342 L 808 592" class="ice-thin"/>
+      <path d="M 112 662 L 242 482" class="ice-thin"/>
+    </g>
+  </svg>
+
+  <main class="room" id="terminal-box">
+    <!-- Новорічна гірлянда -->
+    <div class="garland" aria-hidden="true">
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb blue"></span>
+      <span class="bulb red"></span>
+      <span class="bulb gold"></span>
+      <span class="bulb green"></span>
+      <span class="bulb blue"></span>
     </div>
-  </footer>
+
+    <div class="terminal-topbar">
+      <span class="status-badge">🎄 ОПЕРАЦІЯ «ЗИМОВИЙ ДЗЕН»</span>
+      <p class="room-num" id="number"></p>
+    </div>
+
+    <h1>Секретний архів вчительської</h1>
+
+    <section id="scene">
+      <p class="intro-text">
+        Дух Зимових Канікул заблокував вихід із вчительської, щоб перевірити, чи не втратили ви почуття гумору за цей семестр. Розкрийте <strong>4 досьє</strong> зі шкільного життя та зберіть <strong>4-значний код</strong> для переходу в наступний сектор!
+      </p>
+
+      <div class="dossier-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-1">🎥 Досьє №1</button>
+        <button type="button" class="tab-btn" data-tab="tab-2">⏱ Досьє №2</button>
+        <button type="button" class="tab-btn" data-tab="tab-3">📜 Досьє №3</button>
+        <button type="button" class="tab-btn" data-tab="tab-4">🍬 Досьє №4</button>
+      </div>
+
+      <!-- ДОСЬЄ 1 -->
+      <div class="tab-panel active" id="tab-1">
+        <div class="case-header">Справа №1: «Алібі чорного квадрата» (1-ша цифра коду)</div>
+        <p class="case-desc">Під час самостійної роботи в Zoom 4 учні вимкнули камери. Але один із них випадково увімкнув мікрофон і спалив сам себе. <strong>Знайдіть номер його камери:</strong></p>
+        <div class="chat-log">
+          <div class="chat-msg">
+            <span class="cam-tag">Камера 1 (Максим):</span> «Вибачте, камера заклеєна ізолентою ще з 2020 року, а мікрофон з'їв пес». <em>(У мікрофоні глуха тиша).</em>
+          </div>
+          <div class="chat-msg">
+            <span class="cam-tag">Камера 2 (Аліна):</span> Аватарка з сумним котиком. Статус: «Перезавантажую роутер силою думки». <em>(Жодного звуку).</em>
+          </div>
+          <div class="chat-msg">
+            <span class="cam-tag">Камера 3 (Артем):</span> «Сусід зверху свердлить стіну, нічого не чути!». <em>(На фоні дійсно гуде перфоратор — не підкопаєшся).</em>
+          </div>
+          <div class="chat-msg suspect">
+            <span class="cam-tag">Камера 4 (Денис):</span> «Я дуже уважно слухаю, конспектую кожне слово!» <em>(Мікрофон увімкнувся: чути хрускіт чипсів і крик «Бро, кидай смок на мід, я прикрию!»).</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- ДОСЬЄ 2 -->
+      <div class="tab-panel" id="tab-2">
+        <div class="case-header">Справа №2: «Парадокс 45 хвилин» (2-га цифра коду)</div>
+        <p class="case-desc">Розсекречений хронометраж звичайного уроку в Метрошколі. <strong>Скільки хвилин триває фінальна фаза «Колективної телепатії»?</strong></p>
+        <ul class="timeline-list">
+          <li><span class="time-badge">00:00 – 05:00</span> Пошук ручки, яка «точно вчора була в пеналі, чесно-чесно».</li>
+          <li><span class="time-badge">05:00 – 14:00</span> Дискусія, чий поїзд проїхав за стіною: синьої чи зеленої гілки.</li>
+          <li><span class="time-badge">14:00 – 36:00</span> Вчитель пояснює тему, клас робить серйозні обличчя, ніби все зрозуміло.</li>
+          <li class="highlight-item"><span class="time-badge">36:00 – 45:00</span> <strong>Колективна телепатія:</strong> 25 пар очей гіпнотизують годинник, щоб дзвінок пролунав швидше.</li>
+        </ul>
+      </div>
+
+      <!-- ДОСЬЄ 3 -->
+      <div class="tab-panel" id="tab-3">
+        <div class="case-header">Справа №3: «Мега-шпаргалка року» (3-тя цифра коду)</div>
+        <p class="case-desc">Під партою знайдено легендарну шпаргалку. <strong>Скільки різних шкільних предметів</strong> учень примудрився змішати в одному реченні?</p>
+        <blockquote class="cheat-sheet">
+          «Григорій Сковорода відкрив закон Ома на березі річки Амазонки, коли ділив клітину інфузорії-туфельки».
+        </blockquote>
+        <p class="case-hint-sub">Підказка для експертизи: згадайте письменника, фізичний закон, річку та одноклітинний організм.</p>
+      </div>
+
+      <!-- ДОСЬЄ 4 -->
+      <div class="tab-panel" id="tab-4">
+        <div class="case-header">Справа №4: «Новорічний антистрес» (4-та цифра коду)</div>
+        <p class="case-desc">У секретному сейфі вчительської стояла святкова коробка на <strong>12 шоколадних цукерок</strong> із інструкцією: <em>«З'їсти одну цукерку кожного разу, коли почуєте: "А я зошит вдома забув!"»</em>.</p>
+        <div class="candy-box">
+          <div class="candy-stat">Було в коробці: <strong>12 цукерок</strong></div>
+          <div class="candy-stat">За понеділок учні «забули зошит вдома»: <strong>5 разів</strong></div>
+          <div class="candy-question">👉 Скільки антистрес-цукерок залишилося у вчителя на вівторок?</div>
+        </div>
+      </div>
+    </section>
+
+    <form id="lock">
+      <div class="lock-header">
+        <label for="answer">ВВЕДІТЬ 4-ЗНАЧНИЙ КОД ВІД ДВЕРЕЙ</label>
+        <span id="attempts-info">Спроб до підказки: 3</span>
+      </div>
+      <input id="answer" name="answer" maxlength="10" placeholder="• • • •" required autocomplete="off">
+      <button class="btn" type="submit">ВІДЧИНИТИ ВЧИТЕЛЬСЬКУ</button>
+    </form>
+
+    <p id="message" role="status"></p>
+    <p id="hint" hidden>
+      <strong>Підказка від Духа Канікул:</strong><br>
+      1) У CS2 грав учень із камери №<strong>4</strong>.<br>
+      2) Телепатія з 36-ї по 45-ту хвилину триває 45 − 36 = <strong>9</strong> хв.<br>
+      3) У шпаргалці <strong>4</strong> предмети (література, фізика, географія, біологія).<br>
+      4) Цукерок залишилося 12 − 5 = <strong>7</strong>.
+    </p>
+  </main>
 
   <script src="script.js"></script>
 </body>
