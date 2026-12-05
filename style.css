@@ -1,0 +1,146 @@
+body.winter-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow-x: clip;
+  color: #f5faff;
+  background:
+    radial-gradient(ellipse at 12% 10%, #255978, transparent 52%),
+    radial-gradient(ellipse at 88% 75%, #154350, transparent 54%),
+    #071629;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+/* Два шари снігу. Копії сніжинок над екраном замикають цикл. */
+.winter-page::before,
+.winter-page::after {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.winter-page::before {
+  content: "❄";
+  font-size: 1.3rem;
+  --flake: #eef9ff99;
+  text-shadow: 6vw 12vh var(--flake),
+    6vw -88vh var(--flake),
+    19vw 44vh var(--flake),
+    19vw -56vh var(--flake),
+    31vw 78vh var(--flake),
+    31vw -22vh var(--flake),
+    47vw 25vh var(--flake),
+    47vw -75vh var(--flake),
+    58vw 94vh var(--flake),
+    58vw -6vh var(--flake),
+    70vw 55vh var(--flake),
+    70vw -45vh var(--flake),
+    84vw 16vh var(--flake),
+    84vw -84vh var(--flake),
+    93vw 72vh var(--flake),
+    93vw -28vh var(--flake);
+  animation: snowfall 23s linear infinite;
+}
+
+.winter-page::after {
+  content: "❅";
+  font-size: .8rem;
+  --flake: #c5e6fa85;
+  text-shadow: 4vw 69vh var(--flake),
+    4vw -31vh var(--flake),
+    13vw 22vh var(--flake),
+    13vw -78vh var(--flake),
+    25vw 91vh var(--flake),
+    25vw -9vh var(--flake),
+    37vw 17vh var(--flake),
+    37vw -83vh var(--flake),
+    42vw 58vh var(--flake),
+    42vw -42vh var(--flake),
+    54vw 38vh var(--flake),
+    54vw -62vh var(--flake),
+    63vw 5vh var(--flake),
+    63vw -95vh var(--flake),
+    78vw 85vh var(--flake),
+    78vw -15vh var(--flake),
+    88vw 47vh var(--flake),
+    88vw -53vh var(--flake),
+    97vw 30vh var(--flake),
+    97vw -70vh var(--flake);
+  animation: snowfall 35s linear -13s infinite;
+}
+
+@keyframes snowfall {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1vw, 25vh); }
+  75% { transform: translate(-1vw, 75vh); }
+  100% { transform: translate(0, 100vh); }
+}
+
+.winter-card {
+  box-sizing: border-box;
+  width: min(100%, 54rem);
+  padding: clamp(1.5rem, 6vw, 4.75rem);
+  border: 1px solid #a4d5ef55;
+  border-radius: clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(145deg, #173650f5, #0b1d31f5);
+  box-shadow: 0 1.8rem 5rem #020a16a0, inset 0 1px #cfebff24;
+}
+
+.winter-card h1 {
+  max-width: 15ch;
+  margin: 0 0 1.4rem;
+  font: 700 clamp(2.3rem, 8vw, 5.6rem)/1 Georgia, serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.winter-card p { color: #c2d6e7; }
+.winter-card .winter-eyebrow {
+  margin: 0 0 1.25rem;
+  color: #ffdf9b;
+  font-size: .83rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.winter-card .winter-status,
+.winter-card .winter-button {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: .65rem 1rem;
+  border-radius: .6rem;
+  font-weight: 650;
+}
+
+.winter-card .winter-status {
+  border: 1px solid #a4d5ef55;
+  color: #f5faff;
+}
+
+.winter-card .winter-button {
+  background: #ffdf9b;
+  color: #192938;
+  text-decoration: none;
+}
+
+.winter-card .winter-button:hover { background: #ffedc8; }
+.winter-card :focus-visible { outline: 2px solid #ffdf9b; outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-page::before,
+  .winter-page::after { animation: none; }
+}
