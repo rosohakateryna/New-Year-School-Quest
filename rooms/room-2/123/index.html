@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НОВОРІЧНИЙ КВЕСТ // Педагогічний Протокол 2027</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Полотно для новорічних феєрверків -->
+    <canvas id="fireworks-canvas"></canvas>
+    
+    <!-- Снігопад -->
+    <div class="snow-container" id="snow"></div>
+
+    <!-- Новорічна гірлянда зверху екрана -->
+    <ul class="garland">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="terminal-wrapper">
+        <!-- Верхня панель статусу -->
+        <header class="hud">
+            <div class="hud-item">
+                <span class="label">🎄 ЛОКАЦІЯ:</span>
+                <span class="value" id="location-name">НОВОРІЧНА РЕЗИДЕНЦІЯ</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">✨ ЗАРЯД СВЯТА:</span>
+                <span class="value energy" id="lives">⭐⭐⭐ (100%)</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">⏳ ДО ПІВНОЧІ:</span>
+                <span class="value timer" id="timer">15:00</span>
+            </div>
+        </header>
+
+        <!-- Головний екран -->
+        <main class="screen" id="screen">
+            <!-- Контент підвантажується через JS -->
+        </main>
+
+        <!-- Системний лог внизу -->
+        <footer class="system-log">
+            <span class="prompt">🎅 SantaOS@2027:~#</span>
+            <span id="log-message">Гірлянди підключено. Очікування вчителів...</span>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
