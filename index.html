@@ -1,17 +1,132 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Останній дзвінок року</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Затишна Новорічна Кімната</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="winter-page">
-  <main class="winter-card">
-    <p class="winter-eyebrow">Новорічний квест для вчителів від 10-М-2 класу</p>
-    <h1>Останній дзвінок року</h1>
-    <p>До канікул залишилося пройти три кабінети.</p>
-    <p class="winter-status">Квест готується до відкриття.</p>
-  </main>
+<body class="room-page">
+    <!-- Гірлянда зверху -->
+    <div class="garland">
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb caramel"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb caramel"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb caramel"></span>
+        <span class="bulb gold"></span>
+    </div>
+
+    <main class="room">
+        <!-- Вікно зі снігом -->
+        <div class="window">
+            <div class="snowflakes" aria-hidden="true">
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+            </div>
+            <div class="window-frame-v"></div>
+            <div class="window-frame-h"></div>
+        </div>
+
+        <!-- Центральна панель з таймером -->
+        <div class="cozy-card">
+            <h1>✨ Новорічний настрій ✨</h1>
+            <p class="subtitle">До Нового року залишилось:</p>
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>днів</small></div>
+                <div class="time-box"><span id="hours">00</span><small>год</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>хв</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>сек</small></div>
+            </div>
+            <div class="controls">
+                <button id="toggle-lights" class="btn secondary">💡 Гірлянда</button>
+                <a href="finale.html" class="btn primary">🎉 Зустріти свято!</a>
+            </div>
+        </div>
+
+        <!-- Нижня частина кімнати: Ялинка, Камін, Подарунки -->
+        <div class="room-floor">
+            <!-- Ялинка -->
+            <div class="tree-container">
+                <div class="star">★</div>
+                <div class="tree-layer top">
+                    <span class="ornament o1"></span>
+                    <span class="ornament o2"></span>
+                </div>
+                <div class="tree-layer middle">
+                    <span class="ornament o3"></span>
+                    <span class="ornament o4"></span>
+                    <span class="ornament o5"></span>
+                </div>
+                <div class="tree-layer bottom">
+                    <span class="ornament o6"></span>
+                    <span class="ornament o7"></span>
+                    <span class="ornament o8"></span>
+                </div>
+                <div class="tree-trunk"></div>
+            </div>
+
+            <!-- Камін -->
+            <div class="fireplace">
+                <div class="mantel">
+                    <div class="sock s1"></div>
+                    <div class="sock s2"></div>
+                    <div class="sock s3"></div>
+                </div>
+                <div class="hearth">
+                    <div class="fire">
+                        <div class="flame f1"></div>
+                        <div class="flame f2"></div>
+                        <div class="flame f3"></div>
+                    </div>
+                    <div class="logs"></div>
+                </div>
+            </div>
+
+            <!-- Подарунки -->
+            <div class="gifts">
+                <div class="gift g1"></div>
+                <div class="gift g2"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Перемикач гірлянди
+        const toggleBtn = document.getElementById('toggle-lights');
+        const garland = document.querySelector('.garland');
+        toggleBtn.addEventListener('click', () => {
+            garland.classList.toggle('off');
+        });
+
+        // Таймер до наступного Нового року
+        function updateCountdown() {
+            const now = new Date();
+            const nextYear = now.getFullYear() + 1;
+            const newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+            const diff = newYearDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
 </body>
 </html>
