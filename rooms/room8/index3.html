@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таємниця Новорічного Дзвоника: Елітний квест</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Контейнер для снігу -->
+    <div id="snow-container"></div>
+
+    <!-- Гірлянда -->
+    <ul class="garland">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="container">
+        <!-- Шапка та таймер -->
+        <header>
+            <h1>🎄 Таємниця загубленого дзвоника 🔔</h1>
+            <p class="subtitle">Елітний детективний квест для найкращих педагогів</p>
+            <div id="timer-box" class="timer-box">⏱️ Час на порятунок свята: <span id="timer">45:00</span></div>
+        </header>
+
+        <!-- Екран 0: Вступ -->
+        <section id="intro-screen" class="card active">
+            <div class="room-preview">🏛️ Вчительська кімната, 31 грудня, 15:00</div>
+            <h2>Шановні колеги!</h2>
+            <p>До початку новорічної наради залишилися лічені хвилини, але головний символ свята — <strong>Чарівний Дзвоник</strong> — зачинив у своєму секретному сейфі наш жартівливий завгосп!</p>
+            <p>Він залишив інтерактивний ланцюжок із 4 складних випробувань. Щоб здобути всі цифри коду, доведеться задіяти логіку, дедукцію та знання шкільних буднів.</p>
+            <button class="btn" onclick="startQuest()">Розпочати розслідування 🔍</button>
+        </section>
+
+        <!-- Етап 1: Інтерактивний кабінет (Шукаємо предмети) -->
+        <section id="step-1" class="card">
+            <div class="step-badge">Випробування 1 з 4</div>
+            <h2>☕ Дослідження кабінету</h2>
+            <p>Дзвінок заховано серед предметів. Подивіться на робочий стіл та знайдіть <strong>термочашку з кавою</strong>. На її дні зашифровано формулу для першої цифри.</p>
+            
+            <div class="interactive-desk">
+                <div class="desk-item" onclick="inspectItem('journal')">📖 Журнал</div>
+                <div class="desk-item highlight-target" onclick="inspectItem('cup')">☕ Термочашка</div>
+                <div class="desk-item" onclick="inspectItem('globe')">🌍 Глобус</div>
+                <div class="desk-item" onclick="inspectItem('lamp')">💡 Настільна лампа</div>
+            </div>
+
+            <div id="riddle-1-box" class="hidden-riddle">
+                <p><em>«Я на 3 літери довша за слово "чай", і я рятую від сну під час заповнення паперових звітів»</em>.</p>
+                <p>Порахуйте кількість літер у правильній відповіді та додайте до результату 1:</p>
+                <input type="number" id="ans-1" placeholder="Введіть цифру...">
+                <button class="btn" onclick="checkStep(1)">Підтвердити цифру</button>
+            </div>
+            <p id="msg-1" class="error-msg"></p>
+        </section>
+
+        <!-- Етап 2: Логічна задача підвищеної складності -->
+        <section id="step-2" class="card">
+            <div class="step-badge">Випробування 2 з 4</div>
+            <h2>❄️ Рівняння перевірки зошитів</h2>
+            <p>Молодий учитель перевіряє стопку зошитів. За першу годину він перевірив третину всієї стопки мінус 2 зошити. За другу — половину того, що залишилося, плюс 5 зошитів. Після цього залишилося рівно 12 зошитів.</p>
+            <p>Скільки всього зошитів було в стопці спочатку? (Остання цифра цього числа — це <strong>друга цифра</strong> коду):</p>
+            <input type="number" id="ans-2" placeholder="Введіть цифру...">
+            <button class="btn" onclick="checkStep(2)">Перевірити</button>
+            <p id="msg-2" class="error-msg"></p>
+        </section>
+
+        <!-- Етап 3: Криптограма (Складний шифр) -->
+        <section id="step-3" class="card">
+            <div class="step-badge">Випробування 3 з 4</div>
+            <h2>🎅 Дешифратор бажань</h2>
+            <p>Кожен символ у шифрі зсунуто за алфавітом назад на 3 позиції (буква «Г» стала «А», «Д» стала «Б» тощо).</p>
+            <p>Розшифруйте фразу-анаграму:</p>
+            <div class="riddle-box">Ф Р Е Х Л І — Ц Е К Н О</div>
+            <p>Знайдіть суму порядкових номерів в українському алфавіті для <strong>першої</strong> та <strong>останньої</strong> літер розшифрованого слова «ФРЕХЛІ» (допомога: Ф=23, Р=21, Е=6, Х=22, Л=14, І=11). Зведіть двозначне число до однозначного шляхом додавання цифр (наприклад, 1+5=6), і отримаєте <strong>третю цифру</strong>:</p>
+            <input type="number" id="ans-3" placeholder="Введіть цифру...">
+            <button class="btn" onclick="checkStep(3)">Перевірити</button>
+            <p id="msg-3" class="error-msg"></p>
+        </section>
+
+        <!-- Етап 4: Уважність до деталей сторінки -->
+        <section id="step-4" class="card">
+            <div class="step-badge">Випробування 4 з 4</div>
+            <h2>💡 Архітектура святкової ілюмінації</h2>
+            <p>Завгосп залишив підказку в дизайні кімнати. Подивіться на верхню гірлянду на цьому сайті.</p>
+            <p>Скільки всього лампочок горять унікальним <strong>зеленим</strong> світлом у цьому ряду?</p>
+            <input type="number" id="ans-4" placeholder="Кількість зелених вогників...">
+            <button class="btn" onclick="checkStep(4)">Перевірити</button>
+            <p id="msg-4" class="error-msg"></p>
+        </section>
+
+        <!-- Фінальний сейф -->
+        <section id="safe-screen" class="card">
+            <h2>🔐 Сейф завгоспа</h2>
+            <p>Всі 4 випробування пройдено! Ваші зібрані цифри:</p>
+            <div class="collected-hints" id="hints-display"></div>
+            <p>Введіть комбінацію в єдиний замок:</p>
+            <div class="safe-dial-container">
+                <input type="text" id="safe-code" maxlength="4" placeholder="****" class="code-input">
+            </div>
+            <button class="btn btn-gold" onclick="openSafe()">Відкрити сейф 🗝️</button>
+            <p id="msg-safe" class="error-msg"></p>
+        </section>
+
+        <!-- Екран перемоги -->
+        <section id="win-screen" class="card win-card">
+            <h2>🎉 Тріумф! Дзвоник у ваших руках! 🔔</h2>
+            <div class="bell-icon">🔔</div>
+            <p>Сейф відчинено за <span id="final-time">00:00</span>! Ви блискуче впоралися з усіма викликами та врятували свято!</p>
+            <p class="wish">Нехай новий рік принесе невичерпну творчу енергію, легкі звіти, натхнення, шанобливих учнів та море тепла! 🥂✨</p>
+            <button class="btn" onclick="location.reload()">Пройти квест ще раз</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
