@@ -1,1 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Таємниця Зимового Експреса — Новорічна Квест-Кімната</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Снігопад на фоні -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Декоративна гірлянда -->
+  <div class="garland" aria-hidden="true"></div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">❄️</span>
+        <div>
+          <span class="logo-title">WINTER EXPRESS</span>
+          <span class="logo-sub">QUEST ROOM</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#quests">Сюжети</a>
+        <a href="#puzzle">Загадка на знижку</a>
+        <a href="#booking">Бронювання</a>
+      </nav>
+
+      <a href="#booking" class="btn btn-gold btn-sm">Забронювати</a>
+    </div>
+  </header>
+
+  <!-- Головний екран (Hero) -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="badge">🎄 Новорічний сезон 2026–2027 відкрито</div>
+      <h1>Таємниця <span>Зимового Експреса</span></h1>
+      <p class="hero-desc">
+        До опівночі залишилася рівно одна година. Потяг застряг у засніженій ущелині, 
+        а головний годинник експреса зупинився. Розгадайте таємницю вагона-ресторану 
+        та врятуйте Новий рік!
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>60 хв</strong>
+          <span>Час на порятунок</span>
+        </div>
+        <div class="stat">
+          <strong>2–6 осіб</strong>
+          <span>Команда</span>
+        </div>
+        <div class="stat">
+          <strong>12+</strong>
+          <span>Вік</span>
+        </div>
+        <div class="stat">
+          <strong>★★★★☆</strong>
+          <span>Складність</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-gold">Обрати час гри</a>
+        <a href="#puzzle" class="btn btn-outline">Отримати знижку 15%</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сюжети / Сценарії -->
+  <section id="quests" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Оберіть свій <span>новорічний сценарій</span></h2>
+        <p>Три унікальні локації з живими акторами, спецефектами та святковою атмосферою</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-badge">Хіт сезону</div>
+          <div class="card-icon">🚂</div>
+          <h3>Таємниця Зимового Експреса</h3>
+          <p>
+            Детективний квест в інтер'єрах вінтажного східного потяга. 
+            Знайдіть зниклий ключ машиніста до опівночі.
+          </p>
+          <ul class="card-meta">
+            <li>👥 2–6 гравців</li>
+            <li>⏱ 60 хвилин</li>
+            <li>💰 від 1800 грн</li>
+          </ul>
+          <button class="btn btn-outline full-width select-quest-btn" data-quest="Таємниця Зимового Експреса">
+            Обрати цей квест
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-badge badge-green">Для всієї родини</div>
+          <div class="card-icon">🎅</div>
+          <h3>Майстерня Секретного Санти</h3>
+          <p>
+            Чарівна казка з механічними головоломками, схованками 
+            у каміні та справжньою сніговою завірюхою всередині кімнати.
+          </p>
+          <ul class="card-meta">
+            <li>👥 2–8 гравців</li>
+            <li>⏱ 60 хвилин</li>
+            <li>💰 від 1600 грн</li>
+          </ul>
+          <button class="btn btn-outline full-width select-quest-btn" data-quest="Майстерня Секретного Санти">
+            Обрати цей квест
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-badge badge-red">Горор / Містика</div>
+          <div class="card-icon">🕯️</div>
+          <h3>Прокляття Лускунчика</h3>
+          <p>
+            Похмура різдвяна казка. Ожилі ляльки старого театру 
+            не збираються відпускати гостей після дванадцятого удару.
+          </p>
+          <ul class="card-meta">
+            <li>👥 2–5 гравців</li>
+            <li>⏱ 75 хвилин</li>
+            <li>💰 від 2100 грн</li>
+          </ul>
+          <button class="btn btn-outline full-width select-quest-btn" data-quest="Прокляття Лускунчика">
+            Обрати цей квест
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мінігра: Загадка на знижку -->
+  <section id="puzzle" class="section section-dark">
+    <div class="container">
+      <div class="puzzle-box">
+        <div class="puzzle-info">
+          <span class="badge">🎁 Випробування перед грою</span>
+          <h2>Зламай сейф Сніговика та забирай <span>промокод на 15%</span></h2>
+          <p>
+            На старій листівці в купе кондуктора залишилися підказки:
+          </p>
+          <ul class="clues-list">
+            <li>🎄 Перша цифра — кількість місяців у році, поділена на 4.</li>
+            <li>❄️ Друга цифра — скільки кутів має класична сніжинка?</li>
+            <li>🕛 Третя цифра — о котрій годині починається Новий рік (остання цифра числа 12)?</li>
+          </ul>
+        </div>
+
+        <div class="puzzle-lock">
+          <div class="lock-title">КОДОВИЙ ЗАМОК</div>
+          <div class="code-inputs">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Цифра 1" />
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Цифра 2" />
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Цифра 3" />
+          </div>
+          <button id="check-code-btn" class="btn btn-gold full-width">Відкрити сейф</button>
+          <div id="puzzle-result" class="puzzle-result"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма бронювання -->
+  <section id="booking" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Бронювання <span>гри</span></h2>
+        <p>Оберіть сценарій, зручну дату та час — адміністратор підтвердить бронь за 5 хвилин</p>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="quest-select">Квест-кімната</label>
+            <select id="quest-select" required>
+              <option value="Таємниця Зимового Експреса">Таємниця Зимового Експреса (1800 грн)</option>
+              <option value="Майстерня Секретного Санти">Майстерня Секретного Санти (1600 грн)</option>
+              <option value="Прокляття Лускунчика">Прокляття Лускунчика (2100 грн)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date-input">Дата гри</label>
+            <input type="date" id="date-input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="time-select">Час сеансу</label>
+            <select id="time-select" required>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="16:00">16:00</option>
+              <option value="18:00">18:00</option>
+              <option value="20:00">20:00 (Вечірній сеанс)</option>
+              <option value="22:00">22:00 (Нічний сеанс)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="players-select">Кількість гравців</label>
+            <select id="players-select">
+              <option value="2 гравці">2 гравці</option>
+              <option value="3 гравці">3 гравці</option>
+              <option value="4 гравці" selected>4 гравці</option>
+              <option value="5 гравців">5 гравців</option>
+              <option value="6 гравців">6 гравців</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="name-input">Ваше ім'я</label>
+            <input type="text" id="name-input" placeholder="Олександр" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone-input">Телефон або Telegram</label>
+            <input type="text" id="phone-input" placeholder="+38 (0XX) XXX-XX-XX" required />
+          </div>
+        </div>
+
+        <div class="form-group promo-row">
+          <label for="promo-input">Промокод (якщо є)</label>
+          <input type="text" id="promo-input" placeholder="Наприклад: SNOW2026" />
+        </div>
+
+        <button type="submit" class="btn btn-gold full-width btn-lg">
+          🎄 Забронювати новорічний квест
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Модальне вікно підтвердження -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h3>Бронь прийнято!</h3>
+      <p id="modal-text"></p>
+      <button id="close-modal-btn" class="btn btn-gold full-width">Чудово!</button>
+    </div>
+  </div>
+
+  <!-- Підвал -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Winter Express Quest Room. Усі права захищено.</p>
+      <p>Щодня з 10:00 до 23:30 • Новорічні подарунки кожній команді 🎁</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
