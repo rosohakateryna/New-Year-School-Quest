@@ -15,7 +15,6 @@
   <div class="garland" aria-hidden="true"></div>
 
   <main class="game-wrapper">
-    <!-- Верхня панель квесту -->
     <header class="hud">
       <div class="hud-left">
         <span class="room-tag">🎄 ROOM 5 • ESCAPE QUEST</span>
@@ -24,61 +23,53 @@
 
       <div class="hud-right">
         <div class="timer-box">⏳ <span id="timer">10:00</span></div>
-        <button id="hint-btn" class="btn btn-outline">💡 Підказка</button>
+        <button id="hint-btn" type="button" class="btn btn-outline">💡 Підказка</button>
       </div>
     </header>
 
-    <!-- Ігрова сцена (кімната з предметами) -->
     <section class="room-scene">
       <p class="story-line" id="story-text">
-        Двері Room 5 зачинилися на кодовий замок! Оглянь предмети в кімнаті, знайди 3 підказки та відкрий вихід до півночі.
+        Двері Room 5 зачинилися на кодовий замок! Оглянь предмети в кімнаті, знайди 3 цифри коду та відкрий вихід.
       </p>
 
       <div class="objects-grid">
-        <!-- Предмет 1: Камін -->
-        <button class="room-obj" data-obj="fireplace">
+        <button type="button" class="room-obj" data-obj="fireplace">
           <span class="obj-icon">🔥</span>
           <span class="obj-name">Старий Камін</span>
           <span class="obj-status" id="status-fireplace">Не оглянуто</span>
         </button>
 
-        <!-- Предмет 2: Ялинка -->
-        <button class="room-obj" data-obj="tree">
+        <button type="button" class="room-obj" data-obj="tree">
           <span class="obj-icon">🎄</span>
           <span class="obj-name">Новорічна Ялинка</span>
           <span class="obj-status" id="status-tree">Не оглянуто</span>
         </button>
 
-        <!-- Предмет 3: Подарункова скриня -->
-        <button class="room-obj" data-obj="chest">
+        <button type="button" class="room-obj" data-obj="chest">
           <span class="obj-icon">🎁</span>
           <span class="obj-name">Замкнена Скриня</span>
           <span class="obj-status" id="status-chest">Потрібен ключ</span>
         </button>
 
-        <!-- Предмет 4: Настінний годинник -->
-        <button class="room-obj" data-obj="clock">
+        <button type="button" class="room-obj" data-obj="clock">
           <span class="obj-icon">🕰️</span>
           <span class="obj-name">Старовинний Годинник</span>
           <span class="obj-status" id="status-clock">Не оглянуто</span>
         </button>
 
-        <!-- Предмет 5: Лист на столі -->
-        <button class="room-obj" data-obj="letter">
+        <button type="button" class="room-obj" data-obj="letter">
           <span class="obj-icon">📜</span>
           <span class="obj-name">Записка Кондуктора</span>
           <span class="obj-status" id="status-letter">Не оглянуто</span>
         </button>
 
-        <!-- Предмет 6: Вихідні двері -->
-        <button class="room-obj door-obj" data-obj="door">
+        <button type="button" class="room-obj door-obj" data-obj="door">
           <span class="obj-icon">🚪</span>
           <span class="obj-name">Вихід із Room 5</span>
           <span class="obj-status" id="status-door">Замкнено (3 цифри)</span>
         </button>
       </div>
 
-      <!-- Інвентар та знайдені нотатки -->
       <div class="bottom-panel">
         <div class="panel-box">
           <h3>🎒 Інвентар</h3>
@@ -99,28 +90,26 @@
     </section>
   </main>
 
-  <!-- Модальне вікно взаємодії з предметом / загадкою -->
-  <div id="modal" class="modal hidden">
+  <!-- Модальне вікно взаємодії з предметом -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <button id="close-modal" class="close-x" aria-label="Закрити">✕</button>
+      <button id="close-modal" type="button" class="close-x" aria-label="Закрити">✕</button>
       <div id="modal-icon" class="modal-icon">🔍</div>
       <h2 id="modal-title"></h2>
       <p id="modal-desc" class="modal-desc"></p>
 
-      <!-- Зона для міні-загадки всередині предмета -->
       <div id="modal-puzzle" class="modal-puzzle hidden">
         <input type="text" id="puzzle-answer" placeholder="Введи відповідь..." autocomplete="off" />
-        <button id="puzzle-submit" class="btn btn-gold">Перевірити</button>
+        <button id="puzzle-submit" type="button" class="btn btn-gold">Перевірити</button>
       </div>
 
-      <!-- Зона для фінального кодового замка дверей -->
       <div id="door-lock" class="door-lock hidden">
         <div class="code-row">
-          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" />
-          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" />
-          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" />
+          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Перша цифра" />
+          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Друга цифра" />
+          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Третя цифра" />
         </div>
-        <button id="unlock-door-btn" class="btn btn-gold">🔓 Відкрити двері</button>
+        <button id="unlock-door-btn" type="button" class="btn btn-gold">🔓 Відкрити двері</button>
       </div>
 
       <p id="modal-feedback" class="modal-feedback"></p>
@@ -128,12 +117,12 @@
   </div>
 
   <!-- Екран перемоги -->
-  <div id="win-modal" class="modal hidden">
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card win-card">
       <div class="modal-icon">🎉</div>
       <h2>Кімната №5 пройдена!</h2>
-      <p id="win-text"></p>
-      <button id="restart-game-btn" class="btn btn-gold">🔄 Зіграти ще раз</button>
+      <p id="win-text" class="modal-desc"></p>
+      <button id="restart-game-btn" type="button" class="btn btn-gold">🔄 Зіграти ще раз</button>
     </div>
   </div>
 
