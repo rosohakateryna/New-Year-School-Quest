@@ -1,1 +1,326 @@
+:root {
+    /* Палітра 1: Теплі деревні та золоті відтінки */
+    --wood-brown: #8B4513;
+    --caramel-tan: #D49E59;
+    --festive-gold: #E0B84C;
+    --bright-crimson: #C41E22;
+    --deep-burgundy: #6E0A0D;
 
+    /* Палітра 2: Нічне небо, сніг та акценти */
+    --dark-espresso: #331B18;
+    --ruby-red: #C62128;
+    --frost-lavender: #E1E0EA;
+    --midnight-navy: #242E42;
+    --obsidian-black: #141414;
+
+    /* Палітра 3: Хвоя, теракота та теплий білий */
+    --mahogany-brown: #4E1F1A;
+    --pine-green: #4C8538;
+    --terracotta-red: #B23A2C;
+    --dark-forest: #243E1C;
+    --snow-cream: #F2F1ED;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--obsidian-black), var(--midnight-navy));
+    color: var(--snow-cream);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Ефект снігу на фоні */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: var(--frost-lavender);
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+    }
+}
+
+/* Головний контейнер гри */
+.game-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    background-color: var(--dark-espresso);
+    border: 3px solid var(--caramel-tan);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+/* Шапка */
+.game-header {
+    background: linear-gradient(90deg, var(--deep-burgundy), var(--mahogany-brown));
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid var(--festive-gold);
+}
+
+.game-header h1 {
+    font-size: 1.5rem;
+    color: var(--festive-gold);
+    text-shadow: 1px 1px 3px var(--obsidian-black);
+}
+
+.status-bar {
+    display: flex;
+    gap: 20px;
+    background-color: var(--obsidian-black);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--caramel-tan);
+    font-size: 0.95rem;
+}
+
+/* Ігрова зона */
+.room-view {
+    padding: 25px;
+}
+
+.story-text {
+    background-color: var(--midnight-navy);
+    border-left: 4px solid var(--festive-gold);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    color: var(--frost-lavender);
+}
+
+.room-scene {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.interactive-item {
+    background-color: var(--mahogany-brown);
+    border: 2px solid var(--wood-brown);
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+}
+
+.interactive-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--festive-gold);
+    box-shadow: 0 8px 20px rgba(224, 184, 76, 0.25);
+}
+
+.tree-box {
+    background: linear-gradient(180deg, var(--dark-forest), var(--mahogany-brown));
+    border-color: var(--pine-green);
+}
+
+.door-box {
+    background: linear-gradient(180deg, var(--wood-brown), var(--dark-espresso));
+    border-color: var(--caramel-tan);
+}
+
+.interactive-item .icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.interactive-item .label {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--snow-cream);
+}
+
+.badge {
+    margin-top: 10px;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    background-color: var(--obsidian-black);
+    color: var(--caramel-tan);
+}
+
+.badge.solved {
+    background-color: var(--pine-green);
+    color: var(--snow-cream);
+}
+
+/* Інвентар */
+.inventory-bar {
+    background-color: var(--obsidian-black);
+    padding: 15px 25px;
+    border-top: 2px solid var(--wood-brown);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.inventory-bar h3 {
+    font-size: 1rem;
+    color: var(--caramel-tan);
+}
+
+.inventory-slots {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.inv-item {
+    background-color: var(--dark-forest);
+    border: 1px solid var(--pine-green);
+    color: var(--snow-cream);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.empty-slot {
+    color: var(--frost-lavender);
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* Модальне вікно */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 20, 20, 0.85);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--midnight-navy);
+    border: 3px solid var(--festive-gold);
+    border-radius: 15px;
+    max-width: 450px;
+    width: 100%;
+    padding: 25px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 30px var(--obsidian-black);
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--frost-lavender);
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--bright-crimson);
+}
+
+.modal-content h2 {
+    color: var(--festive-gold);
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    margin-bottom: 18px;
+    line-height: 1.5;
+    color: var(--snow-cream);
+}
+
+/* Елементи керування всередині модалки */
+.puzzle-input {
+    width: 80%;
+    padding: 10px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: 2px solid var(--caramel-tan);
+    background-color: var(--obsidian-black);
+    color: var(--snow-cream);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.btn-action {
+    background-color: var(--bright-crimson);
+    color: var(--snow-cream);
+    border: 2px solid var(--festive-gold);
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-action:hover {
+    background-color: var(--ruby-red);
+}
+
+.color-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.color-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--snow-cream);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.color-btn:active {
+    transform: scale(0.9);
+}
+
+.feedback-msg {
+    margin-top: 12px;
+    font-weight: bold;
+    min-height: 24px;
+}
