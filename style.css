@@ -1,146 +1,468 @@
-body.winter-page {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: 0;
-  padding: clamp(1rem, 4vw, 3rem);
-  overflow-x: clip;
-  color: #f5faff;
-  background:
-    radial-gradient(ellipse at 12% 10%, #255978, transparent 52%),
-    radial-gradient(ellipse at 88% 75%, #154350, transparent 54%),
-    #071629;
-  font: 1rem/1.6 system-ui, sans-serif;
+:root {
+    --brown-wood: #8E471C;
+    --caramel: #D6A566;
+    --gold: #E5BC51;
+    --bright-red: #C81016;
+    --deep-maroon: #7A0609;
+    --cream-text: #FFF6E5;
 }
 
-/* Два шари снігу. Копії сніжинок над екраном замикають цикл. */
-.winter-page::before,
-.winter-page::after {
-  position: fixed;
-  z-index: -1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  color: transparent;
-  pointer-events: none;
-  line-height: 1;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.winter-page::before {
-  content: "❄";
-  font-size: 1.3rem;
-  --flake: #eef9ff99;
-  text-shadow: 6vw 12vh var(--flake),
-    6vw -88vh var(--flake),
-    19vw 44vh var(--flake),
-    19vw -56vh var(--flake),
-    31vw 78vh var(--flake),
-    31vw -22vh var(--flake),
-    47vw 25vh var(--flake),
-    47vw -75vh var(--flake),
-    58vw 94vh var(--flake),
-    58vw -6vh var(--flake),
-    70vw 55vh var(--flake),
-    70vw -45vh var(--flake),
-    84vw 16vh var(--flake),
-    84vw -84vh var(--flake),
-    93vw 72vh var(--flake),
-    93vw -28vh var(--flake);
-  animation: snowfall 23s linear infinite;
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--cream-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, var(--brown-wood) 0%, var(--deep-maroon) 100%);
 }
 
-.winter-page::after {
-  content: "❅";
-  font-size: .8rem;
-  --flake: #c5e6fa85;
-  text-shadow: 4vw 69vh var(--flake),
-    4vw -31vh var(--flake),
-    13vw 22vh var(--flake),
-    13vw -78vh var(--flake),
-    25vw 91vh var(--flake),
-    25vw -9vh var(--flake),
-    37vw 17vh var(--flake),
-    37vw -83vh var(--flake),
-    42vw 58vh var(--flake),
-    42vw -42vh var(--flake),
-    54vw 38vh var(--flake),
-    54vw -62vh var(--flake),
-    63vw 5vh var(--flake),
-    63vw -95vh var(--flake),
-    78vw 85vh var(--flake),
-    78vw -15vh var(--flake),
-    88vw 47vh var(--flake),
-    88vw -53vh var(--flake),
-    97vw 30vh var(--flake),
-    97vw -70vh var(--flake);
-  animation: snowfall 35s linear -13s infinite;
+/* Гірлянда */
+.garland {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 20px;
+    border-bottom: 3px solid #3a1a08;
+    position: relative;
+    z-index: 10;
 }
 
-@keyframes snowfall {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(1vw, 25vh); }
-  75% { transform: translate(-1vw, 75vh); }
-  100% { transform: translate(0, 100vh); }
+.bulb {
+    width: 16px;
+    height: 24px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: glow 1.6s infinite alternate;
+    transition: opacity 0.3s, box-shadow 0.3s;
 }
 
-.winter-card {
-  box-sizing: border-box;
-  width: min(100%, 54rem);
-  padding: clamp(1.5rem, 6vw, 4.75rem);
-  border: 1px solid #a4d5ef55;
-  border-radius: clamp(1rem, 3vw, 2rem);
-  background: linear-gradient(145deg, #173650f5, #0b1d31f5);
-  box-shadow: 0 1.8rem 5rem #020a16a0, inset 0 1px #cfebff24;
+.bulb.gold {
+    background: var(--gold);
+    box-shadow: 0 0 18px var(--gold);
 }
 
-.winter-card h1 {
-  max-width: 15ch;
-  margin: 0 0 1.4rem;
-  font: 700 clamp(2.3rem, 8vw, 5.6rem)/1 Georgia, serif;
-  letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+.bulb.red {
+    background: var(--bright-red);
+    box-shadow: 0 0 18px var(--bright-red);
+    animation-delay: 0.5s;
 }
 
-.winter-card p { color: #c2d6e7; }
-.winter-card .winter-eyebrow {
-  margin: 0 0 1.25rem;
-  color: #ffdf9b;
-  font-size: .83rem;
-  font-weight: 700;
-  letter-spacing: .11em;
-  text-transform: uppercase;
+.bulb.caramel {
+    background: var(--caramel);
+    box-shadow: 0 0 18px var(--caramel);
+    animation-delay: 1s;
 }
 
-.winter-card .winter-status,
-.winter-card .winter-button {
-  display: inline-block;
-  margin: 1rem 0 0;
-  padding: .65rem 1rem;
-  border-radius: .6rem;
-  font-weight: 650;
+.garland.off .bulb {
+    opacity: 0.25;
+    box-shadow: none;
+    animation: none;
 }
 
-.winter-card .winter-status {
-  border: 1px solid #a4d5ef55;
-  color: #f5faff;
+@keyframes glow {
+    from { filter: brightness(0.8); transform: scale(0.95); }
+    to { filter: brightness(1.3); transform: scale(1.08); }
 }
 
-.winter-card .winter-button {
-  background: #ffdf9b;
-  color: #192938;
-  text-decoration: none;
+/* Сцена кімнати */
+.room {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
 }
 
-.winter-card .winter-button:hover { background: #ffedc8; }
-.winter-card :focus-visible { outline: 2px solid #ffdf9b; outline-offset: 5px; }
+/* Вікно */
+.window {
+    width: 240px;
+    height: 160px;
+    background: linear-gradient(180deg, #2b090b 0%, var(--deep-maroon) 100%);
+    border: 8px solid var(--brown-wood);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(214, 165, 102, 0.2);
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .winter-page::before,
-  .winter-page::after { animation: none; }
+.window-frame-v {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--brown-wood);
+    transform: translateX(-50%);
+}
+
+.window-frame-h {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--brown-wood);
+    transform: translateY(-50%);
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: var(--cream-text);
+    font-size: 14px;
+    animation: fall 5s linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 15%; animation-duration: 4s; }
+.snowflake:nth-child(2) { left: 35%; animation-duration: 6s; animation-delay: 1s; }
+.snowflake:nth-child(3) { left: 55%; animation-duration: 4.5s; animation-delay: 2s; }
+.snowflake:nth-child(4) { left: 75%; animation-duration: 5.5s; animation-delay: 0.5s; }
+.snowflake:nth-child(5) { left: 85%; animation-duration: 3.8s; animation-delay: 1.5s; }
+.snowflake:nth-child(6) { left: 25%; animation-duration: 5.2s; animation-delay: 2.5s; }
+
+@keyframes fall {
+    to { transform: translateY(180px) rotate(360deg); }
+}
+
+/* Центральна картка */
+.cozy-card, .finale-card {
+    background: rgba(122, 6, 9, 0.85);
+    border: 2px solid var(--caramel);
+    border-radius: 20px;
+    padding: 28px 36px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    max-width: 560px;
+    width: 100%;
+}
+
+h1 {
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.subtitle {
+    color: var(--caramel);
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.time-box {
+    background: var(--brown-wood);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 72px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.time-box small {
+    color: var(--caramel);
+    font-size: 0.8rem;
+}
+
+/* Кнопки */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn.primary {
+    background: var(--bright-red);
+    color: var(--cream-text);
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(200, 16, 22, 0.5);
+}
+
+.btn.secondary {
+    background: var(--caramel);
+    color: var(--deep-maroon);
+}
+
+/* Підлога та елементи кімнати */
+.room-floor {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    width: 100%;
+    padding-top: 20px;
+    border-bottom: 16px solid var(--brown-wood);
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Ялинка */
+.tree-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.star {
+    color: var(--gold);
+    font-size: 32px;
+    text-shadow: 0 0 15px var(--gold);
+    margin-bottom: -8px;
+    z-index: 2;
+}
+
+.tree-layer {
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #1b4d2e;
+    position: relative;
+}
+
+.tree-layer.top {
+    border-left-width: 45px;
+    border-right-width: 45px;
+    border-bottom-width: 60px;
+}
+
+.tree-layer.middle {
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 80px;
+    margin-top: -20px;
+}
+
+.tree-layer.bottom {
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom-width: 95px;
+    margin-top: -25px;
+}
+
+.ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.o1 { top: 35px; left: -10px; background: var(--bright-red); }
+.o2 { top: 42px; left: 8px; background: var(--gold); }
+.o3 { top: 45px; left: -25px; background: var(--caramel); }
+.o4 { top: 55px; left: 5px; background: var(--bright-red); }
+.o5 { top: 40px; left: 22px; background: var(--gold); }
+.o6 { top: 55px; left: -40px; background: var(--gold); }
+.o7 { top: 68px; left: 0px; background: var(--bright-red); }
+.o8 { top: 58px; left: 35px; background: var(--caramel); }
+
+.tree-trunk {
+    width: 30px;
+    height: 30px;
+    background: var(--brown-wood);
+}
+
+/* Камін */
+.fireplace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mantel {
+    width: 240px;
+    height: 22px;
+    background: var(--brown-wood);
+    border-top: 4px solid var(--caramel);
+    border-radius: 4px;
+    position: relative;
+}
+
+.sock {
+    position: absolute;
+    top: 18px;
+    width: 18px;
+    height: 28px;
+    border-radius: 4px 4px 10px 10px;
+    border-top: 6px solid var(--cream-text);
+}
+
+.sock.s1 { left: 30px; background: var(--bright-red); }
+.sock.s2 { left: 110px; background: var(--gold); }
+.sock.s3 { right: 30px; background: var(--bright-red); }
+
+.hearth {
+    width: 200px;
+    height: 140px;
+    background: var(--deep-maroon);
+    border: 14px solid var(--brown-wood);
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.7);
+}
+
+.fire {
+    position: relative;
+    width: 70px;
+    height: 60px;
+}
+
+.flame {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 0.8s infinite alternate;
+}
+
+.f1 {
+    left: 15px;
+    width: 40px;
+    height: 55px;
+    background: var(--bright-red);
+}
+
+.f2 {
+    left: 22px;
+    width: 26px;
+    height: 42px;
+    background: var(--gold);
+    animation-delay: 0.2s;
+}
+
+.f3 {
+    left: 27px;
+    width: 16px;
+    height: 25px;
+    background: var(--caramel);
+    animation-delay: 0.4s;
+}
+
+@keyframes flicker {
+    from { transform: scaleY(0.92) rotate(-2deg); }
+    to { transform: scaleY(1.08) rotate(2deg); }
+}
+
+.logs {
+    width: 90px;
+    height: 14px;
+    background: #3d1c0a;
+    border-radius: 6px;
+}
+
+/* Подарунки */
+.gifts {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.gift {
+    position: relative;
+    border-radius: 4px;
+}
+
+.gift::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.gift.g1 {
+    width: 55px;
+    height: 50px;
+    background: var(--bright-red);
+}
+.gift.g1::before { background: var(--gold); }
+
+.gift.g2 {
+    width: 42px;
+    height: 38px;
+    background: var(--gold);
+}
+.gift.g2::before { background: var(--deep-maroon); }
+
+/* Сторінка фіналу */
+.finale-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.finale-container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--brown-wood);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+.wish-text {
+    color: var(--cream-text);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 16px 0 26px;
 }
