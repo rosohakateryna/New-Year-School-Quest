@@ -1,17 +1,90 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ви вибралися зі школи!</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>З Новим Роком!</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="winter-page">
-  <main class="winter-card">
-    <h1>Ви вибралися зі школи!</h1>
-    <p>З Новим роком і гарних канікул!</p>
-    <p>З найкращими побажаннями, 10-М-2 клас.</p>
-    <a class="winter-button" href="index.html">На початок</a>
-  </main>
+<body class="finale-page">
+    <canvas id="confetti-canvas"></canvas>
+
+    <main class="finale-container">
+        <div class="finale-card">
+            <div class="badge">🥂 Святковий Фінал 🥂</div>
+            <h1>З Новим Роком!</h1>
+            <p class="wish-text" id="wish-text">
+                Нехай у вашій оселі завжди панує тепло каміна, затишок, радість та золотий блиск здійснених мрій!
+            </p>
+            <div class="controls">
+                <button id="new-wish" class="btn primary">✨ Нове побажання</button>
+                <a href="index.html" class="btn secondary">🏠 Повернутися в кімнату</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Генератор побажань
+        const wishes = [
+            "Нехай у вашій оселі завжди панує тепло каміна, затишок, радість та золотий блиск здійснених мрій!",
+            "Бажаю яскравих перемог, щирих обіймів, натхнення та неймовірних пригод у новому році!",
+            "Нехай кожен день нового року буде зігрітий любов'ю близьких, запахом мандаринів та теплим чаєм!",
+            "Хай усі задуми втілюються легко, а поруч завжди будуть вірні друзі та щасливі моменти!"
+        ];
+
+        document.getElementById('new-wish').addEventListener('click', () => {
+            const textEl = document.getElementById('wish-text');
+            let randomWish;
+            do {
+                randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            } while (randomWish === textEl.textContent.trim());
+            textEl.textContent = randomWish;
+        });
+
+        // Анімація конфеті у кольорах палітри
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const palette = ['#8E471C', '#D6A566', '#E5BC51', '#C81016', '#7A0609'];
+        const confetti = Array.from({ length: 120 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            w: Math.random() * 10 + 6,
+            h: Math.random() * 6 + 4,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            speed: Math.random() * 3 + 1.5,
+            angle: Math.random() * 360,
+            spin: Math.random() * 6 - 3
+        }));
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach(p => {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.angle * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+
+                p.y += p.speed;
+                p.angle += p.spin;
+                if (p.y > canvas.height) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        drawConfetti();
+    </script>
 </body>
 </html>
