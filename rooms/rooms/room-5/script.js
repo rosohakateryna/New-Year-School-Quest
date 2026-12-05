@@ -1,215 +1,384 @@
-// 1. Снігопад на фоні
-const canvas = document.getElementById('snow-canvas');
-const ctx = canvas.getContext('2d');
-
-let width = (canvas.width = window.innerWidth);
-let height = (canvas.height = window.innerHeight);
-
-window.addEventListener('resize', () => {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
-});
-
-const snowflakes = Array.from({ length: 85 }, () => ({
-  x: Math.random() * width,
-  y: Math.random() * height,
-  r: Math.random() * 3 + 1,
-  speedY: Math.random() * 1.1 + 0.4,
-  speedX: (Math.random() - 0.5) * 0.6,
-  opacity: Math.random() * 0.65 + 0.25
-}));
-
-function drawSnow() {
-  ctx.clearRect(0, 0, width, height);
-  for (const f of snowflakes) {
-    ctx.beginPath();
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-    ctx.fill();
-
-    f.y += f.speedY;
-    f.x += f.speedX;
-
-    if (f.y > height) {
-      f.y = -6;
-      f.x = Math.random() * width;
-    }
-    if (f.x > width) f.x = 0;
-    if (f.x < 0) f.x = width;
-  }
-  requestAnimationFrame(drawSnow);
-}
-drawSnow();
-
-// 2. Питання новорічного онлайн-тесту для Room 5
-const questions = [
-  {
-    question: 'О котрій годині зазвичай настає новорічна північ?',
-    hint: 'Класичний відлік курантів',
-    options: ['О 22:00', 'О 23:00', 'О 00:00', 'О 01:00'],
-    correct: 2,
-    explanation: 'Рівно о 00:00 починається новий рік!'
-  },
-  {
-    question: 'Який атрибут традиційно прикрашають гірляндами та зіркою на верхівці?',
-    hint: 'Головний символ зимових свят у домі',
-    options: ['Новорічну ялинку', 'Пляжний парасоль', 'Шкільний рюкзак', 'Садову лійку'],
-    correct: 0,
-    explanation: 'Сяюча ялинка — головна прикраса новорічної ночі.'
-  },
-  {
-    question: 'Який аромат найчастіше асоціюється із зимовими святами та мандаринами?',
-    hint: 'Прянощі для святкового настрою',
-    options: ['Кориця та гвоздика', 'М’ята та евкаліпт', 'Лаванда та розмарин', 'Ваніль та перець'],
-    correct: 0,
-    explanation: 'Кориця, цитрусові та хвоя миттєво створюють святковий настрій.'
-  },
-  {
-    question: 'Що роблять у новорічну ніч, коли б’ють куранти?',
-    hint: 'Маленький таємний ритуал',
-    options: ['Загадують бажання', 'Здають контрольні', 'Поливають газон', 'Складають валізу в школу'],
-    correct: 0,
-    explanation: 'Під бій годинника заведено загадувати найзаповітніше бажання!'
-  },
-  {
-    question: 'Яке природне явище додає новорічній ночі особливої казковості?',
-    hint: 'Білі пластівці за вікном',
-    options: ['Пухнастий сніг', 'Піщана буря', 'Спекотна засуха', 'Листопад'],
-    correct: 0,
-    explanation: 'Сніг за вікном робить атмосферу по-справжньому зимовою.'
-  },
-  {
-    question: 'Що найважливіше у новорічному квесті чи святі з друзями?',
-    hint: 'Головний секрет перемоги',
-    options: ['Командний дух і гарний настрій', 'Сон до ранку', 'Повна тиша', 'Ігнорування підказок'],
-    correct: 0,
-    explanation: 'Разом веселіше розгадувати будь-які загадки та зустрічати свято!'
-  }
-];
-
-let currentIndex = 0;
-let score = 0;
-let answered = false;
-
-const startScreen = document.getElementById('start-screen');
-const quizScreen = document.getElementById('quiz-screen');
-const resultScreen = document.getElementById('result-screen');
-
-const startBtn = document.getElementById('start-btn');
-const nextBtn = document.getElementById('next-btn');
-const restartBtn = document.getElementById('restart-btn');
-
-const questionCounter = document.getElementById('question-counter');
-const scoreBadge = document.getElementById('score-badge');
-const progressBar = document.getElementById('progress-bar');
-const questionText = document.getElementById('question-text');
-const questionHint = document.getElementById('question-hint');
-const optionsList = document.getElementById('options-list');
-const feedbackBox = document.getElementById('feedback-box');
-
-function renderQuestion() {
-  answered = false;
-  feedbackBox.classList.add('hidden');
-  nextBtn.classList.add('hidden');
-
-  const item = questions[currentIndex];
-  questionCounter.textContent = `Питання ${currentIndex + 1} з ${questions.length}`;
-  scoreBadge.textContent = `✨ Бали: ${score}`;
-  progressBar.style.width = `${(currentIndex / questions.length) * 100}%`;
-
-  questionText.textContent = item.question;
-  questionHint.textContent = item.hint;
-  optionsList.innerHTML = '';
-
-  item.options.forEach((opt, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    btn.textContent = opt;
-    btn.addEventListener('click', () => handleAnswer(idx, btn));
-    optionsList.appendChild(btn);
-  });
+:root {
+  --bg: #070d19;
+  --panel: rgba(14, 25, 46, 0.92);
+  --card: #11213e;
+  --card-hover: #19315c;
+  --gold: #f5c451;
+  --gold-hover: #ffd875;
+  --green: #22c55e;
+  --red: #ef4444;
+  --text: #f8fafc;
+  --muted: #9eb0cc;
+  --border: rgba(245, 196, 81, 0.25);
 }
 
-function handleAnswer(selectedIdx, clickedBtn) {
-  if (answered) return;
-  answered = true;
-
-  const item = questions[currentIndex];
-  const allBtns = optionsList.querySelectorAll('.option-btn');
-  allBtns.forEach((b) => (b.disabled = true));
-
-  feedbackBox.classList.remove('hidden');
-
-  if (selectedIdx === item.correct) {
-    score += 10;
-    scoreBadge.textContent = `✨ Бали: ${score}`;
-    clickedBtn.classList.add('correct');
-    feedbackBox.textContent = `🎄 Правильно! +10 балів. ${item.explanation}`;
-  } else {
-    clickedBtn.classList.add('wrong');
-    allBtns[item.correct].classList.add('correct');
-    feedbackBox.textContent = `❄️ Майже! Правильна відповідь: «${item.options[item.correct]}». ${item.explanation}`;
-  }
-
-  nextBtn.textContent =
-    currentIndex === questions.length - 1 ? 'Дізнатися результат 🎁' : 'Наступне питання →';
-  nextBtn.classList.remove('hidden');
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-function showResult() {
-  progressBar.style.width = '100%';
-  quizScreen.classList.add('hidden');
-  resultScreen.classList.remove('hidden');
-
-  const maxScore = questions.length * 10;
-  const emojiEl = document.getElementById('result-emoji');
-  const titleEl = document.getElementById('result-title');
-  const scoreEl = document.getElementById('result-score');
-  const descEl = document.getElementById('result-desc');
-  const promoEl = document.getElementById('promo-code');
-
-  scoreEl.textContent = `Ваш результат у Room 5: ${score} з ${maxScore} балів`;
-
-  if (score >= 50) {
-    emojiEl.textContent = '🎅';
-    titleEl.textContent = 'Головний Хранитель Room 5!';
-    descEl.textContent =
-      'Ти чудово відчуваєш святковий настрій і готовий до будь-яких зимових пригод та квестів!';
-    promoEl.textContent = 'ROOM5-GOLD';
-  } else if (score >= 30) {
-    emojiEl.textContent = '❄️';
-    titleEl.textContent = 'Зимовий Дослідник Room 5';
-    descEl.textContent =
-      'Святковий настрій уже поруч — ще трохи сніжинок, і ти готовий підкорювати новорічні загадки!';
-    promoEl.textContent = 'ROOM5-SNOW';
-  } else {
-    emojiEl.textContent = '⛄';
-    titleEl.textContent = 'Сонний Сніговик Room 5';
-    descEl.textContent =
-      'Схоже, ти ще грієшся під пледом біля ялинки. Спробуй ще раз та збери більше святкових балів!';
-    promoEl.textContent = 'ROOM5-2027';
-  }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: radial-gradient(circle at top, #172d56 0%, var(--bg) 72%);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-startBtn.addEventListener('click', () => {
-  currentIndex = 0;
-  score = 0;
-  startScreen.classList.add('hidden');
-  resultScreen.classList.add('hidden');
-  quizScreen.classList.remove('hidden');
-  renderQuestion();
-});
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
 
-nextBtn.addEventListener('click', () => {
-  currentIndex++;
-  if (currentIndex < questions.length) {
-    renderQuestion();
-  } else {
-    showResult();
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 20;
+  background-image:
+    radial-gradient(circle, #ff4d5e 4px, transparent 5px),
+    radial-gradient(circle, #f5c451 4px, transparent 5px),
+    radial-gradient(circle, #38d399 4px, transparent 5px),
+    radial-gradient(circle, #60a5fa 4px, transparent 5px);
+  background-size: 120px 14px;
+  background-position: 0 0, 30px 2px, 60px 0, 90px 2px;
+  animation: twinkle 1.8s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.75)); }
+}
+
+.game-wrapper {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 36px 16px 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.room-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.hud h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-box {
+  background: rgba(245, 196, 81, 0.14);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #e0a326);
+  color: #09101d;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, var(--gold-hover), #f2b738);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.room-scene {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.story-line {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.98rem;
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+
+.objects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.room-obj {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 22px 16px;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.22s ease;
+}
+
+.room-obj:hover {
+  background: var(--card-hover);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.room-obj.solved {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.door-obj {
+  border-color: rgba(245, 196, 81, 0.45);
+}
+
+.obj-icon {
+  font-size: 2.5rem;
+}
+
+.obj-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.obj-status {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.room-obj.solved .obj-status {
+  color: #86efac;
+}
+
+.bottom-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.panel-box {
+  background: rgba(8, 15, 29, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.panel-box h3 {
+  font-size: 0.95rem;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.inventory-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inv-badge {
+  background: rgba(245, 196, 81, 0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.empty-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.clues-log {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.clues-log li.found {
+  color: #86efac;
+  font-weight: 600;
+}
+
+/* Модальні вікна */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 14, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  position: relative;
+  background: #0e1a30;
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  padding: 32px 26px;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+}
+
+.close-x {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.modal-card h2 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-size: 1.45rem;
+}
+
+.modal-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.modal-puzzle {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.modal-puzzle input {
+  background: #081020;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  width: 65%;
+}
+
+.modal-puzzle input:focus {
+  border-color: var(--gold);
+}
+
+.code-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.code-digit {
+  width: 56px;
+  height: 64px;
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: #081020;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--gold);
+  outline: none;
+}
+
+.code-digit:focus {
+  border-color: var(--gold);
+}
+
+.modal-feedback {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+@media (max-width: 720px) {
+  .objects-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-});
-
-restartBtn.addEventListener('click', () => {
-  resultScreen.classList.add('hidden');
-  startScreen.classList.remove('hidden');
-});
+  .bottom-panel {
+    grid-template-columns: 1fr;
+  }
+}
