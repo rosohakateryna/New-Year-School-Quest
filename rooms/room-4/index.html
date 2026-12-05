@@ -1,1 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новорічний Квест: Таємниця Зимового Кабінету</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="snow-container" id="snow"></div>
 
+    <div class="game-wrapper">
+        <header class="game-header">
+            <h1>🎄 Таємниця Зимового Кабінету</h1>
+            <div class="status-bar">
+                <span>⏱️ Час: <strong id="timer">00:00</strong></span>
+                <span>🔑 Знайдено ключів: <strong id="keys-count">0</strong> / 3</span>
+            </div>
+        </header>
+
+        <main class="room-view">
+            <p class="story-text" id="story-log">
+                Ви опинилися в затишному кабінеті Святого Миколая. Двері зачинені на три магічні замки. Дослідіть кімнату, щоб знайти коди та вибратися до опівночі!
+            </p>
+
+            <!-- Інтерактивна зона кімнати -->
+            <div class="room-scene">
+                <!-- Об'єкт 1: Ялинка -->
+                <div class="interactive-item tree-box" onclick="openPuzzle('tree')">
+                    <div class="icon">🎄</div>
+                    <div class="label">Святкова Ялинка</div>
+                    <div class="badge" id="badge-tree">🔒</div>
+                </div>
+
+                <!-- Об'єкт 2: Камін -->
+                <div class="interactive-item fireplace-box" onclick="openPuzzle('fireplace')">
+                    <div class="icon">🔥</div>
+                    <div class="label">Старий Камін</div>
+                    <div class="badge" id="badge-fireplace">🔒</div>
+                </div>
+
+                <!-- Об'єкт 3: Скриня з подарунками -->
+                <div class="interactive-item chest-box" onclick="openPuzzle('chest')">
+                    <div class="icon">🎁</div>
+                    <div class="label">Замкнена Скриня</div>
+                    <div class="badge" id="badge-chest">🔒</div>
+                </div>
+
+                <!-- Головні двері -->
+                <div class="interactive-item door-box" onclick="tryExit()">
+                    <div class="icon">🚪</div>
+                    <div class="label">Вихід з кімнати</div>
+                    <div class="badge" id="badge-door">Зачинено</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Інвентар -->
+        <footer class="inventory-bar">
+            <h3>Ваш інвентар:</h3>
+            <div class="inventory-slots" id="inventory">
+                <span class="empty-slot">Поки що порожньо...</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальне вікно для загадок -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✖</button>
+            <h2 id="modal-title">Загадка</h2>
+            <p id="modal-desc">Опис загадки</p>
+            <div id="modal-interactive-area"></div>
+            <p class="feedback-msg" id="modal-feedback"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
