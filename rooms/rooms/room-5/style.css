@@ -183,8 +183,8 @@ body {
 }
 
 .room-obj.solved {
-  border-color: rgba(34, 197, 94, 0.5);
-  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.09);
 }
 
 .door-obj {
@@ -275,10 +275,6 @@ body {
   z-index: 100;
 }
 
-.modal.hidden {
-  display: none;
-}
-
 .modal-card {
   position: relative;
   background: #0e1a30;
@@ -299,6 +295,10 @@ body {
   color: var(--muted);
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+.close-x:hover {
+  color: var(--text);
 }
 
 .modal-icon {
@@ -343,6 +343,12 @@ body {
   border-color: var(--gold);
 }
 
+.door-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .code-row {
   display: flex;
   justify-content: center;
@@ -372,6 +378,11 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   min-height: 20px;
+}
+
+/* Ставимо в кінці, щоб завжди перебивало flex/block */
+.hidden {
+  display: none !important;
 }
 
 @media (max-width: 720px) {
