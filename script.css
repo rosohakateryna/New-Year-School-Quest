@@ -1,0 +1,43 @@
+
+const pobazhannya = [
+    "Нехай кожен день буде сповнений щастям! ❤️",
+    "Бажаємо міцного здоров'я, любові та натхнення! ✨",
+    "Нехай учні радують своїми успіхами! 🎓",
+    "Нехай здійснюються найзаповітніші мрії! 🎁",
+    "Нехай у вашій оселі завжди панують тепло та затишок! 🏡",
+    "Нехай Новий рік подарує море усмішок! 🎄"
+];
+
+document.getElementById("wishButton")
+    .addEventListener("click", function() {
+        const random = Math.floor(
+            Math.random() * pobazhannya.length
+        );
+
+        document.getElementById("wish").textContent =
+            pobazhannya[random];
+    });
+
+// Створення новорічного снігу
+function stvorytySnizhynku() {
+    const snizhynka = document.createElement("div");
+
+    snizhynka.className = "snowflake";
+    snizhynka.textContent = "❄";
+
+    snizhynka.style.left = Math.random() * 100 + "vw";
+    snizhynka.style.fontSize =
+        (Math.random() * 15 + 10) + "px";
+
+    const tryvalist = Math.random() * 5 + 5;
+
+    snizhynka.style.animationDuration =
+        tryvalist + "s";
+
+    document.body.appendChild(snizhynka);
+
+    setTimeout(() => snizhynka.remove(),
+        tryvalist * 1000);
+}
+
+setInterval(stvorytySnizhynku, 180);
