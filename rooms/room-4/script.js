@@ -201,7 +201,10 @@ function tryExit() {
         const finalTime = document.getElementById('timer').textContent;
         title.textContent = '🎉 Вітаємо з перемогою!';
         desc.innerHTML = `Ви успішно розгадали всі таємниці Зимового Кабінету та вибралися за <strong>${finalTime}</strong>!<br><br>З прийдешнім Новим Роком! 🥂✨`;
-        area.innerHTML = `<button class="btn-action" onclick="location.reload()">Зіграти ще раз</button>`;
+        area.innerHTML = `
+            <a href="../rooms/room-5/index.html" class="btn-action">До кімнати №5 →</a>
+            <button class="btn-action" onclick="location.reload()">Зіграти ще раз</button>
+        `;
     }
 
     modal.style.display = 'flex';

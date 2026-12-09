@@ -411,6 +411,7 @@ function victory() {
                     <span class="cipher-text">ПЕДАГОГІЧНА-ЕЛІТА-2027</span>
                 </p>
             </div>
+            <a href="../../room-3/index.html" class="btn-primary">До кімнати №3 →</a>
             <button class="btn-primary" onclick="startGame()">ЗАПУСТИТИ КВЕСТ ЩЕ РАЗ 🎆</button>
         </div>
     `;
