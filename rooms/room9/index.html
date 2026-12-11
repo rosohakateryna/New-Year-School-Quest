@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новорічний Квест: Розклад</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0b1d3a 0%, #1a3c40 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Анімація снігу */
+        .snowflakes {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10vh;
+            color: #fff;
+            font-size: 1.5em;
+            animation: fall linear infinite, sway ease-in-out infinite alternate;
+        }
+        @keyframes fall {
+            100% { top: 110vh; }
+        }
+        @keyframes sway {
+            0% { transform: translateX(-20px); }
+            100% { transform: translateX(20px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 40px 20px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .hints {
+            color: #a8e6cf;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 15px 0;
+            list-style-position: inside;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .game-board {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .slots-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .slot {
+            width: 140px;
+            height: 100px;
+            border: 2px dashed #ffd700;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .slot::before {
+            content: attr(data-label);
+            color: rgba(255, 215, 0, 0.5);
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            position: absolute;
+            transform: translateY(-30px);
+            pointer-events: none;
+        }
+
+        /* Підсвітка зони при перетягуванні */
+        .slot.drag-over {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+
+        .subjects-pool {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            min-height: 80px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+
+        .subjects-pool.drag-over {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .subject {
+            background: linear-gradient(45deg, #d32f2f, #c62828);
+            border: 2px solid #ff5252;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: grab;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            user-select: none;
+            z-index: 2;
+        }
+
+        .subject:active {
+            cursor: grabbing;
+        }
+
+        .subject:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.6);
+        }
+
+        .slot .subject {
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-size: 0.95em;
+        }
+
+        .instruction {
+            font-size: 0.9em;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #checkBtn {
+            background: linear-gradient(45deg, #4caf50, #2e7d32);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-transform: uppercase;
+        }
+
+        #checkBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.7);
+        }
+
+        #nextBtn {
+            display: none;
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+            transition: transform 0.3s;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 215, 0, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
+        }
+
+        #successMessage {
+            display: none;
+            color: #a8e6cf;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(168, 230, 207, 0.5);
+        }
+
+        #errorMessage {
+            display: none;
+            color: #ff8a80;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 138, 128, 0.5);
+        }
+
+        .credits {
+            margin-bottom: 15px;
+            font-size: 0.75em;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Сніжинки -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <div class="container">
+        <h1>🎄 Таємниця Журналу</h1>
+        
+        <div class="story-box">
+            <p>Світлана Олександрівна в передсвятковій метушні випадково переплутала розклад на всі 6 уроків! Щоб свято відбулося, потрібно відновити правильний порядок.</p>
+            
+            <ul class="hints">
+                <li>❄️ Музика починає день.</li>
+                <li>❄️ Фізкультура йде одразу після музики.</li>
+                <li>❄️ Малювання — останній, шостий урок.</li>
+                <li>❄️ Математика стоїть рівно посередині між Фізкультурою та Малюванням.</li>
+                <li>❄️ Історія проводиться раніше за Українську мову.</li>
+            </ul>
+        </div>
+
+        <p class="instruction">Перетягніть предмети у відповідні слоти уроків.</p>
+
+        <div class="game-board">
+            <div class="slots-container">
+                <div class="slot" data-slot="1" data-label="Урок 1"></div>
+                <div class="slot" data-slot="2" data-label="Урок 2"></div>
+                <div class="slot" data-slot="3" data-label="Урок 3"></div>
+                <div class="slot" data-slot="4" data-label="Урок 4"></div>
+                <div class="slot" data-slot="5" data-label="Урок 5"></div>
+                <div class="slot" data-slot="6" data-label="Урок 6"></div>
+            </div>
+
+            <div class="subjects-pool" id="pool">
+                <div class="subject" draggable="true" data-id="math">Математика</div>
+                <div class="subject" draggable="true" data-id="pe">Фізкультура</div>
+                <div class="subject" draggable="true" data-id="music">Музика</div>
+                <div class="subject" draggable="true" data-id="art">Малювання</div>
+                <div class="subject" draggable="true" data-id="history">Історія</div>
+                <div class="subject" draggable="true" data-id="ukrainian">Укр. мова</div>
+            </div>
+        </div>
+
+        <div id="successMessage">✨ Розклад відновлено! Ви врятували свято! ✨</div>
+        <div id="errorMessage">❄️ Десь помилка! Спробуйте ще раз. ❄️</div>
+        
+        <div class="buttons-container">
+            <button id="checkBtn">Перевірити 🔍</button>
+            <button id="nextBtn" onclick="alert('Перехід до наступної кімнати...')">Далі 🎅</button>
+        </div>
+    </div>
+
+    <div class="credits">Кімнату робив: Геков Дмитро</div>
+
+    <script>
+        // Генерація сніжинок
+        const snowflakesContainer = document.getElementById('snowflakes');
+        for (let i = 0; i < 30; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 3 + 4) + 's, ' + (Math.random() * 2 + 2) + 's';
+            snowflake.style.animationDelay = (Math.random() * 5) + 's, ' + (Math.random() * 5) + 's';
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+            snowflakesContainer.appendChild(snowflake);
+        }
+
+        // Логіка Drag and Drop
+        const subjects = document.querySelectorAll('.subject');
+        const slots = document.querySelectorAll('.slot');
+        const pool = document.getElementById('pool');
+        const checkBtn = document.getElementById('checkBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const successMsg = document.getElementById('successMessage');
+        const errorMsg = document.getElementById('errorMessage');
+
+        let draggedItem = null;
+
+        // Налаштування елементів для перетягування
+        subjects.forEach(subject => {
+            subject.addEventListener('dragstart', function() {
+                draggedItem = this;
+                setTimeout(() => this.style.opacity = '0.5', 0);
+            });
+            
+            subject.addEventListener('dragend', function() {
+                setTimeout(() => {
+                    draggedItem.style.opacity = '1';
+                    draggedItem = null;
+                }, 0);
+            });
+        });
+
+        // Налаштування зон для скидання
+        const dropZones = [...slots, pool];
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => {
+                e.preventDefault(); // Дозволяємо скидання
+                zone.classList.add('drag-over');
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('drag-over');
+            });
+
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                if (draggedItem) {
+                    // Якщо кидаємо в слот, де вже є предмет, повертаємо старий предмет в пул
+                    if (this.classList.contains('slot') && this.children.length > 0) {
+                        pool.appendChild(this.children[0]);
+                    }
+                    this.appendChild(draggedItem);
+                }
+            });
+        });
+
+        // Правильний порядок: 1-Музика, 2-Фізкультура, 3-Історія, 4-Математика, 5-Укр. мова, 6-Малювання
+        const correctOrder = {
+            '1': 'music',
+            '2': 'pe',
+            '3': 'history',
+            '4': 'math',
+            '5': 'ukrainian',
+            '6': 'art'
+        };
+
+        // Логіка перевірки
+        checkBtn.addEventListener('click', () => {
+            let isWin = true;
+            let filledSlots = 0;
+
+            slots.forEach(slot => {
+                const slotNumber = slot.getAttribute('data-slot');
+                if (slot.children.length > 0) {
+                    filledSlots++;
+                    const subjectId = slot.children[0].getAttribute('data-id');
+                    if (correctOrder[slotNumber] !== subjectId) {
+                        isWin = false;
+                    }
+                } else {
+                    isWin = false;
+                }
+            });
+
+            if (filledSlots < 6) {
+                errorMsg.textContent = "❄️ Спочатку заповніть усі 6 уроків! ❄️";
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+            } else if (isWin) {
+                successMsg.style.display = 'block';
+                errorMsg.style.display = 'none';
+                nextBtn.style.display = 'block';
+                checkBtn.style.display = 'none';
+                
+                // Вимикаємо перетягування після перемоги
+                subjects.forEach(s => s.setAttribute('draggable', 'false'));
+                subjects.forEach(s => s.style.cursor = 'default');
+            } else {
+                errorMsg.textContent = "❄️ Десь помилка! Перечитайте підказки і спробуйте ще раз. ❄️";
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
