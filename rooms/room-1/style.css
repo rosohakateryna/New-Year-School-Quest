@@ -11,16 +11,16 @@
   --ruby-accent: #e11d48;
   --text-main: #f8fafc;
   --text-soft: #cbd5e1;
-  }
-  
-  {
+}
+
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   user-select: none;
-  }
-  
-  body {
+}
+
+body {
   background: radial-gradient(ellipse at top, #134e4a 0%, #06211e 60%, #031210 100%);
   color: var(--text-main);
   font-family: 'Montserrat', sans-serif;
@@ -32,36 +32,34 @@
   overflow-x: hidden;
   position: relative;
   padding: 36px 16px 28px;
-  }
-  
-  /* Декоративні світлові плями боке на фоні */
-  body::before, body::after {
+}
+
+body::before, body::after {
   content: '';
   position: fixed;
   border-radius: 50%;
   filter: blur(90px);
   z-index: 0;
   pointer-events: none;
-  }
-  
-  body::before {
+}
+
+body::before {
   width: 420px;
   height: 420px;
   background: rgba(245, 208, 118, 0.14);
   top: -100px;
   left: -80px;
-  }
-  
-  body::after {
+}
+
+body::after {
   width: 480px;
   height: 480px;
   background: rgba(45, 212, 191, 0.12);
   bottom: -120px;
   right: -100px;
-  }
-  
-  /* Канвас для золотого пилку та снігу */
-  #snow-canvas {
+}
+
+#snow-canvas {
   position: fixed;
   top: 0;
   left: 0;
@@ -69,10 +67,9 @@
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  }
-  
-  /* Декоративні ялинкові кульки зверху */
-  .top-ornaments {
+}
+
+.top-ornaments {
   position: fixed;
   top: 0;
   left: 0;
@@ -82,42 +79,41 @@
   padding: 0 4%;
   pointer-events: none;
   z-index: 6;
-  }
-  
-  .ornament-cluster {
+}
+
+.ornament-cluster {
   display: flex;
   gap: 18px;
   align-items: flex-start;
-  }
-  
-  .hanging-ball {
+}
+
+.hanging-ball {
   display: flex;
   flex-direction: column;
   align-items: center;
   animation: gentleSway 3.5s ease-in-out infinite alternate;
   transform-origin: top center;
-  }
-  
-  .hanging-ball:nth-child(2) { animation-delay: 0.8s; }
-  .hanging-ball:nth-child(3) { animation-delay: 1.5s; }
-  
-  .string {
+}
+
+.hanging-ball:nth-child(2) { animation-delay: 0.8s; }
+.hanging-ball:nth-child(3) { animation-delay: 1.5s; }
+
+.string {
   width: 1.5px;
   background: linear-gradient(to bottom, rgba(245, 208, 118, 0.2), var(--gold-primary));
-  }
-  
-  .ball-sphere {
+}
+
+.ball-sphere {
   border-radius: 50%;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset -4px -4px 10px rgba(0, 0, 0, 0.35), inset 3px 3px 8px rgba(255, 255, 255, 0.6);
-  }
-  
-  @keyframes gentleSway {
+}
+
+@keyframes gentleSway {
   0% { transform: rotate(-3deg); }
   100% { transform: rotate(3deg); }
-  }
-  
-  /* Головна картка квесту в стилі золотого запрошення */
-  .quest-card {
+}
+
+.quest-card {
   position: relative;
   z-index: 5;
   width: 100%;
@@ -126,37 +122,36 @@
   border: 1px solid rgba(245, 208, 118, 0.45);
   border-radius: 28px;
   box-shadow:
-  0 25px 60px rgba(0, 0, 0, 0.55),
-  0 0 0 6px rgba(245, 208, 118, 0.06),
-  inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    0 25px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 6px rgba(245, 208, 118, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
   padding: 32px 36px;
   backdrop-filter: blur(18px);
   transition: transform 0.3s ease;
-  }
-  
-  .quest-card.shake {
+}
+
+.quest-card.shake {
   animation: shakeAnim 0.45s ease-in-out;
-  }
-  
-  @keyframes shakeAnim {
+}
+
+@keyframes shakeAnim {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-8px); }
   40% { transform: translateX(8px); }
   60% { transform: translateX(-5px); }
   80% { transform: translateX(5px); }
-  }
-  
-  /* Верхня панель показників у вигляді плашок-капсул */
-  .hud-pills {
+}
+
+.hud-pills {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   margin-bottom: 22px;
-  }
-  
-  .pill {
+}
+
+.pill {
   background: rgba(4, 20, 18, 0.7);
   border: 1px solid rgba(245, 208, 118, 0.25);
   border-radius: 50px;
@@ -167,55 +162,46 @@
   font-size: 0.82rem;
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-  
-  .pill-icon {
-  font-size: 1rem;
-  }
-  
-  .pill-label {
-  color: var(--text-soft);
-  font-weight: 500;
-  }
-  
-  .pill-val-loc { color: var(--emerald-glow); }
-  .pill-val-charge { color: var(--gold-bright); }
-  .pill-val-timer { color: #fda4af; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
-  
-  /* Прогрес-бар станцій */
-  .progress-track {
+}
+
+.pill-icon { font-size: 1rem; }
+.pill-label { color: var(--text-soft); font-weight: 500; }
+.pill-val-loc { color: var(--emerald-glow); }
+.pill-val-charge { color: var(--gold-bright); }
+.pill-val-timer { color: #fda4af; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+
+.progress-track {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 26px;
   padding: 0 4px;
-  }
-  
-  .step-dot {
+}
+
+.step-dot {
   flex: 1;
   height: 6px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.12);
   transition: all 0.4s ease;
-  }
-  
-  .step-dot.active {
+}
+
+.step-dot.active {
   background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright));
   box-shadow: 0 0 12px rgba(245, 208, 118, 0.6);
-  }
-  
-  .step-dot.done {
+}
+
+.step-dot.done {
   background: var(--emerald-glow);
-  }
-  
-  /* Заголовок рівня */
-  .level-header {
+}
+
+.level-header {
   text-align: center;
   margin-bottom: 18px;
-  }
-  
-  .level-subtitle {
+}
+
+.level-subtitle {
   display: inline-block;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -223,33 +209,32 @@
   color: var(--gold-primary);
   margin-bottom: 6px;
   font-weight: 700;
-  }
-  
-  .level-title {
+}
+
+.level-title {
   font-family: 'Cormorant Garamond', serif;
   color: var(--champagne);
   font-size: 1.85rem;
   font-weight: 700;
   line-height: 1.2;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  }
-  
-  .level-story {
+}
+
+.level-story {
   color: var(--text-soft);
   font-size: 0.96rem;
   line-height: 1.65;
   text-align: center;
   max-width: 680px;
   margin: 0 auto 22px;
-  }
-  
-  .level-story strong {
+}
+
+.level-story strong {
   color: var(--gold-bright);
   font-weight: 600;
-  }
-  
-  /* Блок умови задачі */
-  .riddle-scroll {
+}
+
+.riddle-scroll {
   background: linear-gradient(145deg, rgba(8, 33, 29, 0.9), rgba(14, 52, 46, 0.85));
   border: 1px solid rgba(245, 208, 118, 0.35);
   border-radius: 18px;
@@ -257,9 +242,9 @@
   margin-bottom: 24px;
   position: relative;
   box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35);
-  }
-  
-  .riddle-scroll::before {
+}
+
+.riddle-scroll::before {
   content: '❄';
   position: absolute;
   top: -12px;
@@ -275,51 +260,37 @@
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
-  }
-  
-  .riddle-text {
+}
+
+.riddle-text {
   font-size: 0.95rem;
   line-height: 1.65;
   color: #f1f5f9;
-  }
-  
-  .riddle-question {
+}
+
+.riddle-question {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed rgba(245, 208, 118, 0.25);
   color: var(--gold-bright);
   font-weight: 700;
   font-size: 1rem;
-  }
-  
-  .riddle-note {
-  margin-top: 8px;
-  color: #5eead4;
-  font-size: 0.82rem;
-  font-style: italic;
-  }
-  
-  /* Варіанти відповідей з літерними медальйонами */
-  .options-grid {
+}
+
+.options-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
   margin-bottom: 22px;
-  }
-  
-  @media (max-width: 650px) {
-  .options-grid {
-  grid-template-columns: 1fr;
-  }
-  .quest-card {
-  padding: 22px 18px;
-  }
-  .level-title {
-  font-size: 1.5rem;
-  }
-  }
-  
-  .option-btn {
+}
+
+@media (max-width: 650px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .quest-card { padding: 22px 18px; }
+  .level-title { font-size: 1.5rem; }
+}
+
+.option-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(245, 208, 118, 0.22);
   border-radius: 16px;
@@ -335,9 +306,9 @@
   align-items: center;
   gap: 14px;
   line-height: 1.4;
-  }
-  
-  .option-badge {
+}
+
+.option-badge {
   flex-shrink: 0;
   width: 32px;
   height: 32px;
@@ -351,61 +322,60 @@
   align-items: center;
   justify-content: center;
   transition: all 0.25s ease;
-  }
-  
-  .option-btn:hover:not(:disabled) {
+}
+
+.option-btn:hover:not(:disabled) {
   background: rgba(245, 208, 118, 0.14);
   border-color: var(--gold-primary);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  }
-  
-  .option-btn:hover:not(:disabled) .option-badge {
+}
+
+.option-btn:hover:not(:disabled) .option-badge {
   background: var(--gold-primary);
   color: #06211e;
-  }
-  
-  .option-btn:disabled {
+}
+
+.option-btn:disabled {
   cursor: not-allowed;
   opacity: 0.65;
-  }
-  
-  .option-btn.correct {
+}
+
+.option-btn.correct {
   background: rgba(45, 212, 191, 0.2);
   border-color: var(--emerald-glow);
   box-shadow: 0 0 20px rgba(45, 212, 191, 0.25);
   opacity: 1;
-  }
-  
-  .option-btn.correct .option-badge {
+}
+
+.option-btn.correct .option-badge {
   background: var(--emerald-glow);
   border-color: var(--emerald-glow);
   color: #042f2e;
-  }
-  
-  .option-btn.wrong {
+}
+
+.option-btn.wrong {
   background: rgba(225, 29, 72, 0.2);
   border-color: var(--ruby-accent);
   color: #fecdd3;
-  }
-  
-  .option-btn.wrong .option-badge {
+}
+
+.option-btn.wrong .option-badge {
   background: var(--ruby-accent);
   border-color: var(--ruby-accent);
   color: #fff;
-  }
-  
-  /* Нижня панель кнопок */
-  .actions-bar {
+}
+
+.actions-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  }
-  
-  .hint-btn {
+}
+
+.hint-btn {
   background: linear-gradient(135deg, rgba(245, 208, 118, 0.18), rgba(184, 137, 40, 0.18));
   border: 1px solid rgba(245, 208, 118, 0.45);
   color: var(--gold-bright);
@@ -419,19 +389,19 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  }
-  
-  .hint-btn:hover:not(:disabled) {
+}
+
+.hint-btn:hover:not(:disabled) {
   background: rgba(245, 208, 118, 0.28);
   transform: translateY(-1px);
-  }
-  
-  .hint-btn:disabled {
+}
+
+.hint-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  }
-  
-  .sound-btn {
+}
+
+.sound-btn {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: var(--text-soft);
@@ -442,15 +412,14 @@
   font-weight: 500;
   cursor: pointer;
   transition: 0.2s;
-  }
-  
-  .sound-btn:hover {
+}
+
+.sound-btn:hover {
   color: #fff;
   border-color: var(--gold-primary);
-  }
-  
-  /* Блок підказки */
-  .hint-display {
+}
+
+.hint-display {
   display: none;
   background: rgba(245, 208, 118, 0.12);
   border-left: 3px solid var(--gold-primary);
@@ -460,15 +429,14 @@
   font-size: 0.88rem;
   color: var(--champagne);
   line-height: 1.55;
-  }
-  
-  .hint-display.visible {
+}
+
+.hint-display.visible {
   display: block;
   animation: fadeIn 0.35s ease;
-  }
-  
-  /* Сповіщення-телеграма внизу картки */
-  .telegram-banner {
+}
+
+.telegram-banner {
   background: rgba(4, 18, 16, 0.75);
   border: 1px solid rgba(245, 208, 118, 0.2);
   border-radius: 14px;
@@ -477,9 +445,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  }
-  
-  .telegram-tag {
+}
+
+.telegram-tag {
   background: rgba(245, 208, 118, 0.18);
   color: var(--gold-bright);
   padding: 4px 10px;
@@ -488,24 +456,23 @@
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  }
-  
-  .telegram-text {
+}
+
+.telegram-text {
   color: #a7f3d0;
   font-weight: 500;
-  }
-  
-  .telegram-text.error {
+}
+
+.telegram-text.error {
   color: #fda4af;
-  }
-  
-  /* Стартовий та Фінальний екрани */
-  .screen-overlay {
+}
+
+.screen-overlay {
   text-align: center;
   padding: 16px 8px;
-  }
-  
-  .ribbon-badge {
+}
+
+.ribbon-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -519,9 +486,9 @@
   padding: 7px 18px;
   border-radius: 50px;
   margin-bottom: 18px;
-  }
-  
-  .hero-title {
+}
+
+.hero-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.5rem;
   font-weight: 700;
@@ -530,21 +497,21 @@
   -webkit-text-fill-color: transparent;
   margin-bottom: 16px;
   line-height: 1.15;
-  }
-  
-  .hero-desc {
+}
+
+.hero-desc {
   color: var(--text-soft);
   font-size: 1rem;
   line-height: 1.7;
   max-width: 600px;
   margin: 0 auto 28px;
-  }
-  
-  .hero-desc strong {
+}
+
+.hero-desc strong {
   color: var(--gold-bright);
-  }
-  
-  .gold-action-btn {
+}
+
+.gold-action-btn {
   background: linear-gradient(135deg, #f5d076 0%, #d4af37 100%);
   color: #051c19;
   border: none;
@@ -561,15 +528,14 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  }
-  
-  .gold-action-btn:hover {
+}
+
+.gold-action-btn:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 14px 32px rgba(245, 208, 118, 0.5);
-  }
-  
-  /* Золотий сертифікат у фіналі */
-  .golden-ticket {
+}
+
+.golden-ticket {
   background: linear-gradient(145deg, rgba(16, 56, 49, 0.9), rgba(7, 29, 25, 0.95));
   border: 1.5px solid var(--gold-primary);
   border-radius: 20px;
@@ -579,9 +545,9 @@
   text-align: left;
   position: relative;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-  }
-  
-  .ticket-header {
+}
+
+.ticket-header {
   text-align: center;
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.35rem;
@@ -590,9 +556,9 @@
   border-bottom: 1px dashed rgba(245, 208, 118, 0.35);
   padding-bottom: 10px;
   margin-bottom: 14px;
-  }
-  
-  .cert-row {
+}
+
+.cert-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -600,13 +566,13 @@
   font-size: 0.9rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   gap: 12px;
-  }
-  
-  .cert-row:last-child {
+}
+
+.cert-row:last-child {
   border-bottom: none;
-  }
-  
-  @keyframes fadeIn {
+}
+
+@keyframes fadeIn {
   from { opacity: 0; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
-  }
+}
