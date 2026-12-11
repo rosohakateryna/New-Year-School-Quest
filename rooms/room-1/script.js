@@ -1,5 +1,3 @@
-const NEXT_ROOM_URL = "https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-2/index.html";
-
 const baseQuestLevels = [
   {
     hall: "Кабінет хімії 2026",
@@ -82,7 +80,7 @@ const baseQuestLevels = [
 ];
 
 const MAX_ATTEMPTS = 5;
-const INITIAL_TIME = 10 * 60; // 10 хвилин
+const INITIAL_TIME = 10 * 60; // 10 хвилин у секундах
 const LETTERS = ["А", "Б", "В", "Г"];
 
 let questLevels = [];
@@ -92,43 +90,22 @@ let timeLeft = INITIAL_TIME;
 let timerInterval = null;
 let hintUsed = false;
 let isLocked = false;
-let lastCorrectIndex = -1;
 
-// Надійне перемішування масиву через crypto.getRandomValues (без перекосів Math.random)
+// Алгоритм Фішера — Єйтса для перемішування масиву
 function shuffleArray(array) {
   const copy = [...array];
-  const randomBuffer = new Uint32Array(copy.length);
-  window.crypto.getRandomValues(randomBuffer);
-
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = randomBuffer[i] % (i + 1);
+    const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
-// Перемішуємо варіанти так, щоб правильний не випадав на одну й ту саму позицію поспіль
-function shuffleOptionsAvoidingSameSlot(options) {
-  let shuffled = shuffleArray(options);
-  let guard = 0;
-
-  while (
-    shuffled.findIndex((o) => o.correct) === lastCorrectIndex &&
-    guard < 10
-  ) {
-    shuffled = shuffleArray(options);
-    guard++;
-  }
-
-  lastCorrectIndex = shuffled.findIndex((o) => o.correct);
-  return shuffled;
-}
-
+// Підготовка питань з рандомізацією позицій варіантів та самих питань
 function prepareRandomizedQuest() {
-  lastCorrectIndex = -1;
   questLevels = shuffleArray(baseQuestLevels).map((level) => ({
     ...level,
-    options: shuffleOptionsAvoidingSameSlot(level.options)
+    options: shuffleArray(level.options)
   }));
 }
 
@@ -194,8 +171,6 @@ function renderLevel() {
   hintUsed = false;
 
   const level = questLevels[currentLevelIndex];
-  const currentOptions = shuffleOptionsAvoidingSameSlot(level.options);
-
   const hallEl = document.getElementById("hall-name");
   const stepEl = document.getElementById("step-label");
   const titleEl = document.getElementById("question-title");
@@ -224,7 +199,7 @@ function renderLevel() {
 
   if (optionsContainer) {
     optionsContainer.innerHTML = "";
-    currentOptions.forEach((opt, idx) => {
+    level.options.forEach((opt, idx) => {
       const btn = document.createElement("button");
       btn.className = "option-btn";
       btn.innerHTML = `
@@ -305,11 +280,12 @@ function finishQuest() {
   if (victoryScreen) victoryScreen.style.display = "block";
   if (finalTimeEl) finalTimeEl.textContent = formatTime(timeLeft);
 
+  // Гарантований перехід у room-2/index.html
   if (nextRoomBtn) {
-    nextRoomBtn.setAttribute("href", NEXT_ROOM_URL);
+    nextRoomBtn.setAttribute("href", "room-2/index.html");
     nextRoomBtn.onclick = (e) => {
       e.preventDefault();
-      window.location.href = NEXT_ROOM_URL;
+      window.location.href = "room-2/index.html";
     };
   }
 }
@@ -332,11 +308,7 @@ function restartQuest() {
 document.addEventListener("DOMContentLoaded", () => {
   const hintBtn = document.getElementById("hint-btn");
   const restartBtn = document.getElementById("restart-btn");
-  const nextRoomBtn = document.getElementById("next-room-btn");
 
-  if (nextRoomBtn) {
-    nextRoomBtn.setAttribute("href", NEXT_ROOM_URL);
-  }
   if (hintBtn) hintBtn.addEventListener("click", useHint);
   if (restartBtn) restartBtn.addEventListener("click", restartQuest);
 
