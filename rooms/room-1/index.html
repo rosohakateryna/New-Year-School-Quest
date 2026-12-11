@@ -3,18 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кімната №1 — Останній дзвінок року</title>
-    <link rel="stylesheet" href="../../style.css">
+    <title>Зимовий Експрес 2027 — Новорічний квест для вчителів</title>
+    <!-- Підключення елегантних шрифтів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Підключення файлу стилів -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Підключення Tone.js для святкових звукових ефектів -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 </head>
-<body class="finale-page">
-    <main class="finale-container">
-        <div class="finale-card">
-            <h1>Кімната №1</h1>
-            <p class="wish-text">До свята лишилося зовсім трохи. Розгадуйте загадки, щоб відчинити двері й вибратися зі школи!</p>
-            <div class="controls">
-                <a href="../room-2/123/index.html" class="btn primary">До кімнати №2 →</a>
+<body>
+
+    <!-- Декоративні ялинкові кульки зверху -->
+    <div class="top-ornaments" aria-hidden="true">
+        <div class="ornament-cluster">
+            <div class="hanging-ball">
+                <div class="string" style="height: 36px;"></div>
+                <div class="ball-sphere" style="width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #ffe6a3, #b88928);"></div>
+            </div>
+            <div class="hanging-ball">
+                <div class="string" style="height: 58px;"></div>
+                <div class="ball-sphere" style="width: 30px; height: 30px; background: radial-gradient(circle at 30% 30%, #fda4af, #be123c);"></div>
             </div>
         </div>
+        <div class="ornament-cluster">
+            <div class="hanging-ball">
+                <div class="string" style="height: 52px;"></div>
+                <div class="ball-sphere" style="width: 28px; height: 28px; background: radial-gradient(circle at 30% 30%, #5eead4, #0f766e);"></div>
+            </div>
+            <div class="hanging-ball">
+                <div class="string" style="height: 32px;"></div>
+                <div class="ball-sphere" style="width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #ffe6a3, #b88928);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Канвас для золотого снігу та конфеті -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Головна картка квесту -->
+    <main class="quest-card" id="terminal">
+        
+        <!-- Верхні плашки стану -->
+        <header class="hud-pills">
+            <div class="pill">
+                <span class="pill-icon">🏛️</span>
+                <span class="pill-label">Зала:</span>
+                <span class="pill-val-loc" id="ui-location">Вчительська 2026</span>
+            </div>
+            <div class="pill">
+                <span class="pill-icon">❤️</span>
+                <span class="pill-label">Спроби:</span>
+                <span class="pill-val-charge" id="ui-charge">❤️❤️❤️❤️❤️ (0/5)</span>
+            </div>
+            <div class="pill">
+                <span class="pill-icon">🎄</span>
+                <span class="pill-label">До Різдва:</span>
+                <span class="pill-val-timer" id="ui-timer">10:00</span>
+            </div>
+        </header>
+
+        <!-- Індикатор прогресу за етапами -->
+        <div class="progress-track" id="progress-track">
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+
+        <!-- Екран привітання -->
+        <section id="start-screen" class="screen-overlay">
+            <div class="ribbon-badge">🎄 Новорічна педрада 2026 → 2027</div>
+            <h1 class="hero-title">Зимовий Експрес у 2027 Рік</h1>
+            <p class="hero-desc">
+                Дорогі колеги! Навчальний 2026 рік добігає кінця, і попереду на нас чекає чарівна ніч та заслужені канікули. Щоб <strong>«Зимовий Експрес»</strong> доставив наш дружній колектив просто у щасливий <strong>2027 рік</strong>, пройдіть 6 святкових станцій із вчительськими загадками!
+            </p>
+            <button class="gold-action-btn" onclick="startGame()">
+                ✨ ВИРУШИТИ У ПОДОРОЖ
+            </button>
+        </section>
+
+        <!-- Ігровий екран -->
+        <section id="game-screen" style="display: none;">
+            <div class="level-header">
+                <span class="level-subtitle" id="q-step-label">СТАНЦІЯ 1 З 6</span>
+                <h2 class="level-title" id="q-title">Завантаження...</h2>
+            </div>
+
+            <p class="level-story" id="q-story">...</p>
+
+            <div class="riddle-scroll">
+                <div class="riddle-text" id="q-condition">...</div>
+                <div class="riddle-question" id="q-question">...</div>
+                <div class="riddle-note" id="q-warning"></div>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Кнопки відповідей генеруються через JS -->
+            </div>
+
+            <div class="hint-display" id="hint-box"></div>
+
+            <div class="actions-bar">
+                <button class="hint-btn" id="hint-btn" onclick="useHint()">
+                    🎁 Підказка Святого Миколая (-30 сек)
+                </button>
+                <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">
+                    🔔 Звук: Увімк.
+                </button>
+            </div>
+        </section>
+
+        <!-- Фінальний екран -->
+        <section id="end-screen" class="screen-overlay" style="display: none;">
+            <div class="ribbon-badge" id="end-badge">🥂 Станцію «2027 Рік» досягнуто!</div>
+            <h1 class="hero-title" id="end-title">З Новим 2027 Роком, Колеги!</h1>
+            <p class="hero-desc" id="end-desc">
+                Усі випробування пройдено блискуче! Нехай новий рік подарує натхнення, вдячних учнів, легкі звіти та море приводів для усмішок!
+            </p>
+
+            <div class="golden-ticket">
+                <div class="ticket-header">🎫 ЗОЛОТИЙ СЕРТИФІКАТ ПЕДАГОГА — 2027</div>
+                <div class="cert-row">
+                    <span style="color: var(--text-soft);">Допущено помилок:</span>
+                    <span style="color: var(--gold-bright); font-weight: 700;" id="res-charge">0 з 5</span>
+                </div>
+                <div class="cert-row">
+                    <span style="color: var(--text-soft);">Запас часу до Різдва:</span>
+                    <span style="color: #fda4af; font-weight: 700;" id="res-time">08:45</span>
+                </div>
+                <div class="cert-row">
+                    <span style="color: var(--text-soft);">Статус педагога:</span>
+                    <span style="color: var(--gold-primary); font-weight: 700;" id="res-rank">Відкрито доступ до Кімнати №2</span>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+                <a href="room-2/" class="gold-action-btn" id="next-room-btn" style="text-decoration: none;">
+                    🚪 ПЕРЕЙТИ В ДРУГУ КІМНАТУ (ROOM-2)
+                </a>
+                <button class="sound-btn" onclick="restartGame()" style="padding: 14px 24px; font-size: 0.9rem;">
+                    🔄 Пройти заново
+                </button>
+            </div>
+        </section>
+
+        <!-- Нижня святкова телеграма -->
+        <footer class="telegram-banner">
+            <span class="telegram-tag">🎄 ДЕПЕША 2027</span>
+            <span class="telegram-text" id="console-output">Зимовий експрес готовий до відправлення. Увага: після 5 помилок маршрут починається спочатку!</span>
+        </footer>
+
     </main>
+
+    <!-- Підключення логіки гри -->
+    <script src="script.js"></script>
 </body>
 </html>
