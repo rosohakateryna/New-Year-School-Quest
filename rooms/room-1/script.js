@@ -80,8 +80,9 @@ const baseQuestLevels = [
 ];
 
 const MAX_ATTEMPTS = 5;
-const INITIAL_TIME = 10 * 60; // 10 хвилин у секундах
+const INITIAL_TIME = 10 * 60;
 const LETTERS = ["А", "Б", "В", "Г"];
+const NEXT_ROOM_URL = "https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-2/index.html";
 
 let questLevels = [];
 let currentLevelIndex = 0;
@@ -90,8 +91,33 @@ let timeLeft = INITIAL_TIME;
 let timerInterval = null;
 let hintUsed = false;
 let isLocked = false;
+let soundEnabled = true;
 
-// Алгоритм Фішера — Єйтса для перемішування масиву
+function playSound(type) {
+  if (!soundEnabled || typeof Tone === "undefined") return;
+  try {
+    if (Tone.context.state !== "running") Tone.start();
+    const synth = new Tone.Synth().toDestination();
+    if (type === "correct") {
+      synth.triggerAttackRelease("C5", "16n");
+      setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 90);
+      setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
+    } else if (type === "wrong") {
+      synth.triggerAttackRelease("A2", "8n");
+    } else if (type === "win") {
+      synth.triggerAttackRelease("C5", "8n");
+      setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 150);
+      setTimeout(() => synth.triggerAttackRelease("C6", "4n"), 300);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("sound-toggle");
+  if (btn) btn.textContent = soundEnabled ? "🔔 Звук: Увімк." : "🔕 Звук: Вимк.";
+}
+
 function shuffleArray(array) {
   const copy = [...array];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -101,7 +127,6 @@ function shuffleArray(array) {
   return copy;
 }
 
-// Підготовка питань з рандомізацією позицій варіантів та самих питань
 function prepareRandomizedQuest() {
   questLevels = shuffleArray(baseQuestLevels).map((level) => ({
     ...level,
@@ -109,35 +134,31 @@ function prepareRandomizedQuest() {
   }));
 }
 
-function showToast(message) {
-  const toastEl = document.getElementById("toast");
-  if (!toastEl) return;
-  toastEl.textContent = message;
-  toastEl.classList.add("show");
-  clearTimeout(toastEl._hideTimeout);
-  toastEl._hideTimeout = setTimeout(() => {
-    toastEl.classList.remove("show");
-  }, 3000);
+function updateTelegram(message, isError = false) {
+  const el = document.getElementById("console-output");
+  if (!el) return;
+  el.textContent = message;
+  if (isError) {
+    el.classList.add("error");
+  } else {
+    el.classList.remove("error");
+  }
 }
 
 function updateAttemptsUI() {
-  const attemptsEl = document.getElementById("attempts-display");
-  if (!attemptsEl) return;
+  const el = document.getElementById("ui-charge");
+  if (!el) return;
   const remaining = Math.max(0, MAX_ATTEMPTS - mistakes);
   const hearts = "❤️".repeat(remaining) + "🖤".repeat(mistakes);
-  attemptsEl.textContent = `${hearts} (${remaining}/${MAX_ATTEMPTS})`;
+  el.textContent = `${hearts} (${remaining}/${MAX_ATTEMPTS})`;
 }
 
 function updateProgressUI() {
-  const progressBar = document.getElementById("progress-bar");
-  if (!progressBar) return;
-  progressBar.innerHTML = "";
-  questLevels.forEach((_, idx) => {
-    const seg = document.createElement("div");
-    seg.className = "progress-segment";
-    if (idx < currentLevelIndex) seg.classList.add("completed");
-    if (idx === currentLevelIndex) seg.classList.add("active");
-    progressBar.appendChild(seg);
+  const dots = document.querySelectorAll("#progress-track .step-dot");
+  dots.forEach((dot, idx) => {
+    dot.classList.remove("active", "done");
+    if (idx < currentLevelIndex) dot.classList.add("done");
+    if (idx === currentLevelIndex) dot.classList.add("active");
   });
 }
 
@@ -149,7 +170,7 @@ function formatTime(seconds) {
 
 function startTimer() {
   clearInterval(timerInterval);
-  const timerEl = document.getElementById("timer-display");
+  const timerEl = document.getElementById("ui-timer");
   if (timerEl) timerEl.textContent = formatTime(timeLeft);
 
   timerInterval = setInterval(() => {
@@ -158,8 +179,8 @@ function startTimer() {
       timeLeft = 0;
       if (timerEl) timerEl.textContent = "00:00";
       clearInterval(timerInterval);
-      showToast("⏰ Час до Різдва вийшов! Квест починається спочатку!");
-      setTimeout(() => restartQuest(), 1500);
+      updateTelegram("⏰ Час до Різдва вийшов! Квест починається спочатку!", true);
+      setTimeout(() => restartGame(), 1600);
       return;
     }
     if (timerEl) timerEl.textContent = formatTime(timeLeft);
@@ -171,45 +192,35 @@ function renderLevel() {
   hintUsed = false;
 
   const level = questLevels[currentLevelIndex];
-  const hallEl = document.getElementById("hall-name");
-  const stepEl = document.getElementById("step-label");
-  const titleEl = document.getElementById("question-title");
-  const introEl = document.getElementById("question-intro");
-  const textEl = document.getElementById("question-text");
+  document.getElementById("ui-location").textContent = level.hall;
+  document.getElementById("q-step-label").textContent = `СТАНЦІЯ ${currentLevelIndex + 1} З ${questLevels.length}`;
+  document.getElementById("q-title").textContent = level.title;
+  document.getElementById("q-story").textContent = level.intro;
+  document.getElementById("q-condition").textContent = level.text;
+  document.getElementById("q-question").textContent = "Оберіть правильний варіант відповіді:";
+
   const hintBox = document.getElementById("hint-box");
   const hintBtn = document.getElementById("hint-btn");
-  const optionsContainer = document.getElementById("options-container");
-
-  if (hallEl) hallEl.textContent = level.hall;
-  if (stepEl) stepEl.textContent = `СТАНЦІЯ ${currentLevelIndex + 1} З ${questLevels.length}`;
-  if (titleEl) titleEl.textContent = level.title;
-  if (introEl) introEl.textContent = level.intro;
-  if (textEl) textEl.textContent = level.text;
-
-  if (hintBox) {
-    hintBox.style.display = "none";
-    hintBox.textContent = "";
-  }
-  if (hintBtn) {
-    hintBtn.disabled = false;
-  }
+  hintBox.classList.remove("visible");
+  hintBox.textContent = "";
+  hintBtn.disabled = false;
 
   updateProgressUI();
   updateAttemptsUI();
 
-  if (optionsContainer) {
-    optionsContainer.innerHTML = "";
-    level.options.forEach((opt, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "option-btn";
-      btn.innerHTML = `
-        <span class="option-letter">${LETTERS[idx]}</span>
-        <span class="option-text">${opt.text}</span>
-      `;
-      btn.addEventListener("click", () => handleAnswer(btn, opt.correct));
-      optionsContainer.appendChild(btn);
-    });
-  }
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+  level.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.innerHTML = `
+      <span class="option-badge">${LETTERS[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    btn.onclick = () => handleAnswer(btn, opt.correct);
+    container.appendChild(btn);
+  });
 }
 
 function handleAnswer(selectedBtn, isCorrect) {
@@ -217,8 +228,9 @@ function handleAnswer(selectedBtn, isCorrect) {
   isLocked = true;
 
   if (isCorrect) {
+    playSound("correct");
     selectedBtn.classList.add("correct");
-    showToast("✨ Чудово! Вірна відповідь!");
+    updateTelegram("✨ Чудово! Вірна відповідь! Прямуємо до наступної станції...");
 
     setTimeout(() => {
       currentLevelIndex++;
@@ -229,18 +241,24 @@ function handleAnswer(selectedBtn, isCorrect) {
       }
     }, 900);
   } else {
+    playSound("wrong");
     selectedBtn.classList.add("wrong");
+    const card = document.getElementById("terminal");
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+
     mistakes++;
     updateAttemptsUI();
 
     if (mistakes >= MAX_ATTEMPTS) {
-      showToast("❌ Ви витратили всі 5 спроб! Квест починається спочатку...");
+      updateTelegram("❌ Ви витратили всі 5 спроб! Експрес повертається на старт...", true);
       setTimeout(() => {
-        restartQuest();
-      }, 1500);
+        restartGame();
+      }, 1600);
     } else {
       const left = MAX_ATTEMPTS - mistakes;
-      showToast(`⚠️ Помилка! Залишилось спроб: ${left}`);
+      updateTelegram(`⚠️ Помилка! Залишилось спроб: ${left}`, true);
       setTimeout(() => {
         selectedBtn.classList.remove("wrong");
         isLocked = false;
@@ -257,60 +275,109 @@ function useHint() {
 
   hintUsed = true;
   timeLeft = Math.max(0, timeLeft - 30);
+  document.getElementById("ui-timer").textContent = formatTime(timeLeft);
 
-  const timerEl = document.getElementById("timer-display");
-  if (timerEl) timerEl.textContent = formatTime(timeLeft);
-
-  if (hintBox) {
-    hintBox.textContent = `💡 Підказка: ${level.hint}`;
-    hintBox.style.display = "block";
-  }
-  if (hintBtn) hintBtn.disabled = true;
-  showToast("🎁 Підказку відкрито (-30 сек)");
+  hintBox.textContent = `💡 Підказка Святого Миколая: ${level.hint}`;
+  hintBox.classList.add("visible");
+  hintBtn.disabled = true;
+  updateTelegram("🎁 Підказку відкрито (-30 секунд від таймера).");
 }
 
 function finishQuest() {
   clearInterval(timerInterval);
-  const quizScreen = document.getElementById("quiz-screen");
-  const victoryScreen = document.getElementById("victory-screen");
-  const finalTimeEl = document.getElementById("final-time");
+  playSound("win");
+
+  document.querySelectorAll("#progress-track .step-dot").forEach((d) => {
+    d.classList.remove("active");
+    d.classList.add("done");
+  });
+
+  document.getElementById("ui-location").textContent = "Станція «2027 Рік»";
+  document.getElementById("game-screen").style.display = "none";
+  document.getElementById("end-screen").style.display = "block";
+  document.getElementById("res-charge").textContent = `${mistakes} з ${MAX_ATTEMPTS}`;
+  document.getElementById("res-time").textContent = formatTime(timeLeft);
+
   const nextRoomBtn = document.getElementById("next-room-btn");
-
-  if (quizScreen) quizScreen.style.display = "none";
-  if (victoryScreen) victoryScreen.style.display = "block";
-  if (finalTimeEl) finalTimeEl.textContent = formatTime(timeLeft);
-
-  // Гарантований перехід у room-2/index.html
   if (nextRoomBtn) {
-    nextRoomBtn.setAttribute("href", "room-2/index.html");
-    nextRoomBtn.onclick = (e) => {
-      e.preventDefault();
-      window.location.href = "room-2/index.html";
-    };
+    nextRoomBtn.href = NEXT_ROOM_URL;
   }
+  updateTelegram("🥂 Вітаємо! Доступ до другої кімнати квесту відкрито!");
 }
 
-function restartQuest() {
+function startGame() {
+  if (typeof Tone !== "undefined" && Tone.context.state !== "running") {
+    Tone.start();
+  }
   currentLevelIndex = 0;
   mistakes = 0;
   timeLeft = INITIAL_TIME;
 
-  const quizScreen = document.getElementById("quiz-screen");
-  const victoryScreen = document.getElementById("victory-screen");
-  if (victoryScreen) victoryScreen.style.display = "none";
-  if (quizScreen) quizScreen.style.display = "block";
+  document.getElementById("start-screen").style.display = "none";
+  document.getElementById("end-screen").style.display = "none";
+  document.getElementById("game-screen").style.display = "block";
 
   prepareRandomizedQuest();
   renderLevel();
   startTimer();
+  updateTelegram("🚂 Зимовий експрес вирушив! Оберіть правильну відповідь.");
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const hintBtn = document.getElementById("hint-btn");
-  const restartBtn = document.getElementById("restart-btn");
+function restartGame() {
+  clearInterval(timerInterval);
+  currentLevelIndex = 0;
+  mistakes = 0;
+  timeLeft = INITIAL_TIME;
 
-  if (hintBtn) hintBtn.addEventListener("click", useHint);
-  if (restartBtn) restartBtn.addEventListener("click", restartQuest);
+  document.getElementById("end-screen").style.display = "none";
+  document.getElementById("game-screen").style.display = "none";
+  document.getElementById("start-screen").style.display = "block";
+  document.getElementById("ui-location").textContent = "Вчительська 2026";
+  document.getElementById("ui-timer").textContent = formatTime(INITIAL_TIME);
 
-  restartQuest();
-});
+  document.querySelectorAll("#progress-track .step-dot").forEach((d) => {
+    d.classList.remove("active", "done");
+  });
+
+  updateAttemptsUI();
+  updateTelegram("Зимовий експрес готовий до відправлення. Увага: після 5 помилок маршрут починається спочатку!");
+}
+
+(function initSnow() {
+  const canvas = document.getElementById("snow-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const flakes = Array.from({ length: 65 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 2.5 + 1,
+    d: Math.random() * 0.8 + 0.3,
+    gold: Math.random() > 0.65
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    flakes.forEach((f) => {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = f.gold ? "rgba(245, 208, 118, 0.55)" : "rgba(255, 255, 255, 0.35)";
+      ctx.fill();
+      f.y += f.d;
+      f.x += Math.sin(f.y * 0.01) * 0.4;
+      if (f.y > height) {
+        f.y = -5;
+        f.x = Math.random() * width;
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
