@@ -1,204 +1,142 @@
-// Змінні стану квесту
-let currentStep = 0;
-let codes = [];
-let timerInterval;
-let timeLeft = 45 * 60; // 45 хвилин
-
-// Запуск снігопаду при завантаженні
-window.onload = function() {
-    createSnowflakes();
-    autoCalculateGreenLights();
+// База ускладнених завдань для квесту
+const puzzles = {
+    1: {
+        title: "🎄 Загадка Святкової Ялинки (Математика)",
+        text: "Для прикрашання шкільної ялинки закупили менше ніж 50 кульок. Якщо розкласти їх у коробки по 6 штук — залишиться 1 зайва кулька. Якщо розкласти по 8 штук — також залишиться 1 зайва кулька. Скільки всього десятків у цьому числі? (Знайдіть кількість кульок і впишіть лише першу цифру цього двоцифрового числа).",
+        answer: ["4", "чотири"],
+        hint: "Знайдіть число до 50, яке ділиться і на 6, і на 8 без остачі (найменше спільне кратне 6 і 8), а потім додайте 1. Відповіддю є перша цифра отриманого числа (кількість десятків).",
+        codeDigit: 4,
+        solved: false
+    },
+    2: {
+        title: "🕰️ Загадка Старовинного Годинника (Логіка часу)",
+        text: "Годинник у вчительській поспішає на 4 хвилини за кожну годину. О 12:00 дня його виставили точно. Котру годину покаже цей годинник, коли насправді буде 19:00? (Введіть лише число хвилин, яке показуватиме стрілка, поділене на 4).",
+        answer: ["7", "сім"],
+        hint: "З 12:00 до 19:00 минуло 7 годин. За кожну годину годинник втік уперед на 4 хвилини (7 × 4 = 28 хвилин). Тепер поділіть ці хвилини на 4.",
+        codeDigit: 7,
+        solved: false
+    },
+    3: {
+        title: "📜 Загадка Сувою з Шифром (Кмітливість та мова)",
+        text: "Розшифруйте анаграму новорічного слова: «А Н І Д М Н А Р». Скільки приголосних звуків у цьому слові? (Уважно порахуйте саме приголосні).",
+        answer: ["5", "п'ять"],
+        hint: "Слово — МАНДАРИН. Порахуйте приголосні літери в цьому слові.",
+        codeDigit: 5,
+        solved: false
+    },
+    4: {
+        title: "🕯️ Загадка Різдвяного Свічника (Комбінаторика)",
+        text: "На святковому столі стоїть свічник на 3 свічки (червону, зелену і золоту). Скількома різними способами можна розставити ці три свічки в ряд? Додайте до отриманої кількості способів ще 3.",
+        answer: ["9", "дев'ять"],
+        hint: "Три різні предмети в ряд можна розставити 6 способами (1×2×3 = 6). Не забудьте додати ще 3, як вказано в умові!",
+        codeDigit: 9,
+        solved: false
+    }
 };
 
-function createSnowflakes() {
-    const snowContainer = document.getElementById('snow-container');
-    const count = 35;
-    for (let i = 0; i < count; i++) {
-        const star = document.createElement('div');
-        star.classList.add('snowflake');
-        star.style.left = Math.random() * 100 + 'vw';
-        star.style.top = -10 + 'px';
-        const size = Math.random() * 6 + 4 + 'px';
-        star.style.width = size;
-        star.style.height = size;
-        star.style.animationDuration = Math.random() * 5 + 3 + 's';
-        star.style.animationDelay = Math.random() * 5 + 's';
-        snowContainer.appendChild(star);
-    }
-}
+let currentPuzzleId = null;
+let lockValues = [0, 0, 0, 0];
 
-// Автоматичний підрахунок зелених лампочок на гірлянді для завдання №4
-let correctGreenCount = 0;
-function autoCalculateGreenLights() {
-    const garlandItems = document.querySelectorAll('.garland li');
-    garlandItems.forEach((item, index) => {
-        // Парні індекси (0, 2, 4...) це зелені лампочки за CSS-правилами
-        if (index % 2 !== 0) {
-            correctGreenCount++;
-        }
-    });
-}
+// Фінальний код за віршованою загадкою: Свічник (9) -> Годинник (7) -> Сувій (5) -> Ялинка (4)
+const correctCode = [9, 7, 5, 4];
 
-function startQuest() {
-    document.getElementById('intro-screen').classList.remove('active');
-    document.getElementById('step-1').classList.add('active');
-    currentStep = 1;
-    startTimer();
-}
+// Відкриття модального вікна із завданням
+function openPuzzle(id) {
+    currentPuzzleId = id;
+    const puzzle = puzzles[id];
 
-function startTimer() {
-    const timerDisplay = document.getElementById('timer');
-    timerInterval = setInterval(() => {
-        if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            alert('Час вичерпано! Свято не врятовано 😢');
-            location.reload();
-            return;
-        }
-        timeLeft--;
-        let minutes = Math.floor(timeLeft / 60);
-        let seconds = timeLeft % 60;
-        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-    }, 1000);
-}
-
-// Дія при кліку на предмети у 1 етапі
-function inspectItem(itemType) {
-    if (itemType === 'cup') {
-        document.getElementById('riddle-1-box').style.display = 'block';
-        document.getElementById('msg-1').textContent = '';
-    } else {
-        const names = {
-            'journal': 'Журнал заповнено на оцінки, але підказки тут немає.',
-            'globe': 'Земна куля обертається, проте сейф відкриває інший предмет.',
-            'lamp': 'Настільна лампа світить яскраво, але шукати треба на дні посуду.'
-        };
-        document.getElementById('msg-1').style.color = '#7a0008';
-        document.getElementById('msg-1').textContent = names[itemType];
-    }
-}
-
-// Перевірка завдань
-function checkStep(stepNum) {
-    let userAns;
-    let msgEl = document.getElementById(`msg-${stepNum}`);
-
-    if (stepNum === 1) {
-        userAns = parseInt(document.getElementById('ans-1').value);
-        // Слово "кава" має 4 літери. 4 + 1 = 5
-        if (userAns === 5) {
-            codes.push(5);
-            nextStep(1, 2);
-        } else {
-            msgEl.textContent = '❌ Неправильно. Уважно прочитайте підказку про довжину слова!';
-        }
-    } 
-    else if (stepNum === 2) {
-        userAns = parseInt(document.getElementById('ans-2').value);
-        // Умова задачі: x - (x/3 - 2) - остача... В результаті виходить 30 зошитів спочатку. Остання цифра — 0.
-        if (userAns === 0) {
-            codes.push(0);
-            nextStep(2, 3);
-        } else {
-            msgEl.textContent = '❌ Помилка в рівнянні. Перерахуйте кількість зошитів ще раз!';
-        }
-    } 
-    else if (stepNum === 3) {
-        userAns = parseInt(document.getElementById('ans-3').value);
-        // "ФРЕХЛІ" розшифровується як "КУХНЯ" (або за зсувом -3: Ф(23)->В, Р(21)->О, Е(6)->Б... Або анаграма слова. Сума Ф(23) та І(11) = 34 -> 3+4 = 7)
-        if (userAns === 7) {
-            codes.push(7);
-            nextStep(3, 4);
-        } else {
-            msgEl.textContent = '❌ Невірна цифра. Перевірте суму букв за українським алфавітом.';
-        }
-    } 
-    else if (stepNum === 4) {
-        userAns = parseInt(document.getElementById('ans-4').value);
-        if (userAns === correctGreenCount) {
-            codes.push(correctGreenCount);
-            showSafeScreen();
-        } else {
-            msgEl.textContent = '❌ Помилка! Порахуйте зелені вогники на гірлянді зверху сторінки.';
-        }
-    }
-}
-
-function nextStep(current, next) {
-    document.getElementById(`step-${current}`).classList.remove('active');
-    document.getElementById(`step-${next}`).classList.add('active');
-}
-
-let selectedCode = [];
-
-function showSafeScreen() {
-    document.getElementById('step-4').classList.remove('active');
-    document.getElementById('safe-screen').classList.add('active');
+    document.getElementById("puzzle-title").innerText = puzzle.title;
+    document.getElementById("puzzle-text").innerText = puzzle.text;
+    document.getElementById("puzzle-answer").value = "";
     
-    // Перемішуємо знайдені цифри [5, 0, 7, 6], щоб гравець сам зібрав правильний порядок
-    const shuffled = [...codes].sort(() => Math.random() - 0.5);
+    const hintEl = document.getElementById("hint-text");
+    hintEl.innerText = "💡 Підказка: " + puzzle.hint;
+    hintEl.classList.add("hidden");
     
-    const hintsDisplay = document.getElementById('hints-display');
-    hintsDisplay.innerHTML = '';
-    
-    shuffled.forEach((digit, index) => {
-        const ball = document.createElement('div');
-        ball.classList.add('hint-digit');
-        ball.textContent = digit;
-        ball.id = `ball-${index}`;
-        ball.onclick = () => selectDigit(digit, ball.id);
-        hintsDisplay.appendChild(ball);
-    });
+    document.getElementById("feedback-text").innerText = "";
+    document.getElementById("puzzle-modal").classList.remove("hidden");
 }
 
-function selectDigit(digit, ballId) {
-    if (selectedCode.length >= 4) return;
-    
-    selectedCode.push(digit);
-    document.getElementById(ballId).classList.add('used');
-    updateSafeSlots();
-    document.getElementById('msg-safe').textContent = '';
+// Закриття модального вікна
+function closeModal() {
+    document.getElementById("puzzle-modal").classList.add("hidden");
 }
 
-function updateSafeSlots() {
-    const slots = document.querySelectorAll('#safe-slots .slot');
-    slots.forEach((slot, index) => {
-        slot.textContent = selectedCode[index] !== undefined ? selectedCode[index] : '?';
-    });
+// Показати підказку
+function showHint() {
+    document.getElementById("hint-text").classList.remove("hidden");
 }
 
-function resetSafeCode() {
-    selectedCode = [];
-    updateSafeSlots();
-    document.querySelectorAll('.hint-digit').forEach(ball => {
-        ball.classList.remove('remove', 'used');
-        ball.classList.remove('used');
-    });
-    document.getElementById('msg-safe').textContent = '';
-}
+// Перевірка відповіді на загадку
+function checkAnswer() {
+    const userAnswer = document.getElementById("puzzle-answer").value.trim().toLowerCase();
+    const puzzle = puzzles[currentPuzzleId];
+    const feedback = document.getElementById("feedback-text");
 
-function openSafe() {
-    const msgSafe = document.getElementById('msg-safe');
-
-    if (selectedCode.length < 4) {
-        msgSafe.textContent = '⚠️ Спочатку заповніть усі 4 комірки замка!';
-        return;
-    }
-
-    // Правильний порядок за підказкою: вогники (6), порожнеча (0), сімка (7), кава (5) -> 6075
-    const targetCode = `${codes[3]}${codes[1]}${codes[2]}${codes[0]}`;
-    const enteredCode = selectedCode.join('');
-
-    if (enteredCode === targetCode) {
-        clearInterval(timerInterval);
-        let elapsed = (45 * 60) - timeLeft;
-        let min = Math.floor(elapsed / 60);
-        let sec = elapsed % 60;
-        document.getElementById('final-time').textContent = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+    if (puzzle.answer.includes(userAnswer)) {
+        feedback.style.color = "#2ecc71";
+        feedback.innerText = `✨ Блискуче! Відповідь правильна! Ви отримали цифру: ${puzzle.codeDigit}`;
         
-        document.getElementById('safe-screen').classList.remove('active');
-        document.getElementById('win-screen').classList.add('active');
+        puzzle.solved = true;
+        
+        // Оновлюємо слот в інвентарі
+        const slot = document.getElementById(`slot-${currentPuzzleId}`);
+        slot.innerText = puzzle.codeDigit;
+        slot.classList.add("solved");
+
+        // Позначаємо предмет як пройдений
+        document.getElementById(`item-${currentPuzzleId}`).classList.add("done");
+
+        setTimeout(() => {
+            closeModal();
+        }, 1600);
     } else {
-        msgSafe.textContent = '❌ Невірна послідовність! Уважно перечитайте підказку та натисніть «Скинути».';
+        feedback.style.color = "#ff6b6b";
+        feedback.innerText = "❌ Поки що невірно. Перечитайте умову або скористайтеся підказкою!";
     }
 }
+
+// Керування інтерактивним кодовим замком
+function changeLockDigit(index, delta) {
+    lockValues[index] = (lockValues[index] + delta + 10) % 10;
+    document.getElementById(`lock-${index}`).innerText = lockValues[index];
+}
+
+// Перевірка фінального коду на дверях
+function checkFinalCode() {
+    const messageEl = document.getElementById("lock-message");
+    const nextBtn = document.getElementById("next-room-btn");
+
+    if (lockValues.join("") === correctCode.join("")) {
+        messageEl.style.color = "#2ecc71";
+        messageEl.innerText = "🎄 Браво! Ви розгадали і задачі, і секретний порядок! Шлях до 9-ї кімнати відкрито!";
+        nextBtn.classList.remove("hidden");
+    } else {
+        messageEl.style.color = "#ff6b6b";
+        messageEl.innerText = "🔒 Замок не піддається. Уважно прочитайте вірш-підказку про порядок цифр!";
+    }
+}
+
+// Генератор снігопаду на фоні
+function createSnowflakes() {
+    const snowContainer = document.getElementById("snow-container");
+    const snowflakeChars = ["❄", "❅", "❆", "✨"];
+
+    setInterval(() => {
+        const snowflake = document.createElement("div");
+        snowflake.classList.add("snowflake");
+        snowflake.innerText = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+        snowflake.style.left = Math.random() * 100 + "vw";
+        snowflake.style.fontSize = (Math.random() * 16 + 10) + "px";
+        snowflake.style.animationDuration = (Math.random() * 4 + 3) + "s";
+        snowflake.style.opacity = Math.random() * 0.8 + 0.2;
+
+        snowContainer.appendChild(snowflake);
+
+        setTimeout(() => {
+            snowflake.remove();
+        }, 7000);
+    }, 180);
+}
+
+createSnowflakes();
