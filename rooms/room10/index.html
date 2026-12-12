@@ -3,251 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Кімната №10 (room10) — Новорічний кросворд</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle at top, #173c36 0%, #0a1f1c 100%);
-      color: #f4f1ea;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .room-card {
-      width: 100%;
-      max-width: 960px;
-      background: linear-gradient(180deg, #102e29 0%, #0b221e 100%);
-      border: 2px solid #c9a24b;
-      border-radius: 24px;
-      padding: 26px 30px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(201, 162, 75, 0.12);
-    }
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .pill {
-      background: rgba(8, 25, 22, 0.85);
-      border: 1px solid rgba(201, 162, 75, 0.45);
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    .accent { color: #f3c862; }
-    .progress-segments {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .seg {
-      height: 6px;
-      border-radius: 4px;
-      background: #1d463f;
-      transition: background 0.3s ease;
-    }
-    .seg.active {
-      background: #22d3aa;
-      box-shadow: 0 0 10px rgba(34, 211, 170, 0.6);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(201, 162, 75, 0.14);
-      border: 1px solid rgba(201, 162, 75, 0.5);
-      color: #f3c862;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    #game-screen, #win-screen { text-align: center; }
-    h1 {
-      font-family: Georgia, serif;
-      font-size: 2.3rem;
-      color: #f5d076;
-      margin-bottom: 10px;
-    }
-    .subtitle {
-      color: #cddbd7;
-      max-width: 680px;
-      margin: 0 auto 24px;
-      line-height: 1.5;
-    }
-    .workspace {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 24px;
-      align-items: start;
-      text-align: left;
-      margin-bottom: 24px;
-    }
-    @media (max-width: 780px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-    .crossword-box, .clues-box {
-      background: rgba(8, 25, 22, 0.75);
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      max-width: 430px;
-      margin: 0 auto;
-    }
-    .cell-wrap { position: relative; aspect-ratio: 1 / 1; }
-    .cell-empty { aspect-ratio: 1 / 1; }
-    .cell-num {
-      position: absolute;
-      top: 2px;
-      left: 4px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #9e7a2b;
-      pointer-events: none;
-    }
-    .cell-input {
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      font-size: 1.15rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      border: 2px solid #c9a24b;
-      border-radius: 6px;
-      background: #fdfaf2;
-      color: #102e29;
-      outline: none;
-      transition: 0.2s;
-    }
-    .cell-input:focus {
-      border-color: #22d3aa;
-      box-shadow: 0 0 8px rgba(34, 211, 170, 0.6);
-    }
-    .cell-input.correct {
-      background: #d1fae5;
-      border-color: #10b981;
-      color: #065f46;
-    }
-    .cell-input.wrong {
-      background: #fee2e2;
-      border-color: #ef4444;
-      color: #991b1b;
-    }
-    .clues-box h3 { color: #f3c862; margin-bottom: 12px; font-size: 1.05rem; }
-    .clues-list {
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.92rem;
-      color: #e3ece9;
-      margin-bottom: 16px;
-    }
-    .hints-panel {
-      border-top: 1px dashed rgba(201, 162, 75, 0.35);
-      padding-top: 14px;
-    }
-    .hint-output { margin-top: 8px; font-size: 0.85rem; color: #9ad1c5; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 13px 26px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-gold {
-      background: linear-gradient(90deg, #e5b84b 0%, #f7d983 100%);
-      color: #16221e;
-      box-shadow: 0 6px 20px rgba(243, 200, 98, 0.35);
-    }
-    .btn-secondary {
-      background: #173d36;
-      color: #e5efec;
-      border: 1px solid rgba(201, 162, 75, 0.45);
-      padding: 10px 18px;
-      font-size: 0.88rem;
-    }
-    .certificate {
-      max-width: 560px;
-      margin: 0 auto 24px;
-      background: rgba(8, 25, 22, 0.85);
-      border: 1px solid #c9a24b;
-      border-radius: 16px;
-      padding: 20px 24px;
-      text-align: left;
-    }
-    .cert-title {
-      text-align: center;
-      color: #f3c862;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.3);
-    }
-    .cert-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
-      font-size: 0.95rem;
-    }
-    .dispatch {
-      background: rgba(7, 21, 19, 0.9);
-      border: 1px solid rgba(201, 162, 75, 0.35);
-      border-radius: 12px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.9rem;
-      text-align: left;
-    }
-    .dispatch-tag {
-      background: rgba(201, 162, 75, 0.18);
-      color: #f3c862;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .hidden { display: none !important; }
-    .shake { animation: shake 0.35s ease; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-  </style>
+  <title>Кімната №10 — Новорічний кросворд</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="room-card">
     <header class="status-bar">
-      <div class="pill">🏛️ Зала: <span class="accent">Кімната №10 (room10)</span></div>
+      <div class="pill">🏛️ Зала: <span class="accent">Кімната №10 (room-10)</span></div>
       <div class="pill">❤️ Спроби: <span id="hearts">❤️❤️❤️❤️❤️</span> <span id="attempts-text">(5/5)</span></div>
       <div class="pill">🎄 До Нового року: <span id="timer" class="accent">10:00</span></div>
     </header>
@@ -257,10 +19,10 @@
     </div>
 
     <main id="game-screen">
-      <div class="badge">🎄 НОВОРІЧНИЙ КВЕСТ • ROOM 10</div>
+      <div class="badge">🎄 НОВОРІЧНИЙ КВЕСТ • ROOM-10</div>
       <h1>Новорічний Кросворд</h1>
-      <p class="subtitle">
-        Ви потрапили до засніженої диспетчерської зали Кімнати №10. Щоб розблокувати гермодвері та пройти далі, відгадайте 5 новорічних слів!
+      <p id="scene" class="subtitle">
+        Ви перейшли з Кімнати №9 до засніженої диспетчерської зали Кімнати №10. Щоб розблокувати гермодвері та пройти далі, відгадайте 5 новорічних слів!
       </p>
 
       <div class="workspace">
@@ -276,9 +38,13 @@
             <li><strong>По вертикалі (4):</strong> Помаранчевий новорічний цитрус (8 літер)</li>
             <li><strong>По горизонталі (5):</strong> Різнокольорові вогні в нічному небі опівночі (5 літер)</li>
           </ol>
+
           <div class="hints-panel">
-            <button id="hint-btn" class="btn btn-secondary">💡 Використати підказку (залишилось: <span id="hints-left">2</span>)</button>
-            <p id="hint-text" class="hint-output">Натисніть на кнопку, щоб відкрити випадкову літеру в кросворді.</p>
+            <button id="hint-btn" class="btn btn-secondary">💡 Відкрити літеру (залишилось: <span id="hints-left">2</span>)</button>
+            <p id="hint" hidden class="hint-output">
+              Підказка: усі слова пов'язані з Новим роком (ЯЛИНКА, МОРОЗ, СНІГОВИК, МАНДАРИН, САЛЮТ).
+            </p>
+            <p id="hint-text" class="hint-output">Натисніть на кнопку, щоб відкрити випадкову літеру, або введіть 3 рази неправильно для підказки.</p>
           </div>
         </div>
       </div>
@@ -289,254 +55,27 @@
     </main>
 
     <section id="win-screen" class="hidden">
-      <div class="badge">🎄 КІМНАТУ №10 (ROOM10) ПРОЙДЕНО!</div>
-      <h1>З Новим 2027 Роком!</h1>
+      <div class="badge">🎄 КІМНАТУ №10 (ROOM-10) ПРОЙДЕНО!</div>
+      <h1>З Новим Роком!</h1>
       <p class="subtitle">Усі 5 слів розгадано блискуче! Двері до наступної кімнати відчинено.</p>
       <div class="certificate">
-        <div class="cert-title">🎫 ЗОЛОТИЙ КВИТОК МАНДРІВНИКА — ROOM 10</div>
+        <div class="cert-title">🎫 ЗОЛОТИЙ КВИТОК МАНДРІВНИКА — ROOM-10</div>
         <div class="cert-row"><span>Допущено помилок:</span> <strong id="final-mistakes">0 з 5</strong></div>
         <div class="cert-row"><span>Запас часу:</span> <strong id="final-time" class="accent">09:40</strong></div>
-        <div class="cert-row"><span>Статус дверей:</span> <strong class="accent">Відкрито доступ до Кімнати №11</strong></div>
+        <div class="cert-row"><span>Статус дверей:</span> <strong class="accent">Відкрито доступ далі</strong></div>
       </div>
       <div class="actions">
-        <a href="../room11/index.html" class="btn btn-gold">🚪 ПЕРЕЙТИ В КІМНАТУ №11 (ROOM11)</a>
+        <a id="next-link" href="../room-11/index.html" class="btn btn-gold">🚪 ПЕРЕЙТИ ДАЛІ (ROOM-11)</a>
         <button id="restart-btn" class="btn btn-secondary">🔄 Пройти заново</button>
       </div>
     </section>
 
     <footer class="dispatch">
-      <span class="dispatch-tag">🎄 ДЕПЕША ROOM10</span>
+      <span class="dispatch-tag">🎄 ДЕПЕША ROOM-10</span>
       <span id="dispatch-msg">🎄 Заповніть усі клітинки кросворда та натисніть «Перевірити відповіді».</span>
     </footer>
   </div>
 
-  <script>
-    const FINAL_ROWS = 10;
-    const FINAL_COLS = 10;
-
-    // 1. ЯЛИНКА (гор, рядок 1, кол 1..6) -> Я[1,1] Л[1,2] И[1,3] Н[1,4] К[1,5] А[1,6]
-    // 2. МОРОЗ (верт, кол 4, рядок 5..9) -> М[5,4] О[6,4] Р[7,4] О[8,4] З[9,4]
-    // 3. СНІГОВИК (гор, рядок 6, кол 0..7) -> С[6,0] Н[6,1] І[6,2] Г[6,3] О[6,4] В[6,5] И[6,6] К[6,7]
-    // 4. МАНДАРИН (верт, кол 6, рядок 0..7) -> М[0,6] А[1,6] Н[2,6] Д[3,6] А[4,6] Р[5,6] И[6,6] Н[7,6]
-    // 5. САЛЮТ (гор, рядок 4, кол 5..9) -> С[4,5] А[4,6] Л[4,7] Ю[4,8] Т[4,9]
-    const GRID_DATA = [
-      ['',  '',  '',  '',  '',  '',  'М', '',  '',  ''],
-      ['',  'Я', 'Л', 'И', 'Н', 'К', 'А', '',  '',  ''],
-      ['',  '',  '',  '',  '',  '',  'Н', '',  '',  ''],
-      ['',  '',  '',  '',  '',  '',  'Д', '',  '',  ''],
-      ['',  '',  '',  '',  '',  'С', 'А', 'Л', 'Ю', 'Т'],
-      ['',  '',  '',  '',  'М', '',  'Р', '',  '',  ''],
-      ['С', 'Н', 'І', 'Г', 'О', 'В', 'И', 'К', '',  ''],
-      ['',  '',  '',  '',  'Р', '',  'Н', '',  '',  ''],
-      ['',  '',  '',  '',  'О', '',  '',  '',  '',  ''],
-      ['',  '',  '',  '',  'З', '',  '',  '',  '',  '']
-    ];
-
-    const NUMBERS = { '1-1': '1', '5-4': '2', '6-0': '3', '0-6': '4', '4-5': '5' };
-    let attempts = 5, hintsLeft = 2, secondsLeft = 600, timerInterval = null;
-    let currentDir = 'H';
-    const inputsMap = {};
-
-    const gridEl = document.getElementById('crossword-grid');
-    const heartsEl = document.getElementById('hearts');
-    const attemptsTextEl = document.getElementById('attempts-text');
-    const timerEl = document.getElementById('timer');
-    const dispatchMsgEl = document.getElementById('dispatch-msg');
-    const hintBtn = document.getElementById('hint-btn');
-    const hintsLeftEl = document.getElementById('hints-left');
-    const hintTextEl = document.getElementById('hint-text');
-    const checkBtn = document.getElementById('check-btn');
-    const gameScreen = document.getElementById('game-screen');
-    const winScreen = document.getElementById('win-screen');
-    const restartBtn = document.getElementById('restart-btn');
-    const segments = document.querySelectorAll('.seg');
-
-    function detectDirection(r, c) {
-      const hasRight = Boolean(inputsMap[`${r}-${c + 1}`]);
-      const hasLeft = Boolean(inputsMap[`${r}-${c - 1}`]);
-      const hasDown = Boolean(inputsMap[`${r + 1}-${c}`]);
-      const hasUp = Boolean(inputsMap[`${r - 1}-${c}`]);
-
-      if ((hasRight || hasLeft) && !(hasDown || hasUp)) return 'H';
-      if ((hasDown || hasUp) && !(hasRight || hasLeft)) return 'V';
-      if (currentDir === 'H' && hasRight) return 'H';
-      if (currentDir === 'V' && hasDown) return 'V';
-      return hasRight ? 'H' : 'V';
-    }
-
-    function moveFocus(r, c, step) {
-      const nextR = currentDir === 'V' ? r + step : r;
-      const nextC = currentDir === 'H' ? c + step : c;
-      const nextInput = inputsMap[`${nextR}-${nextC}`];
-      if (nextInput) {
-        nextInput.focus();
-        nextInput.select();
-      }
-    }
-
-    function buildGrid() {
-      gridEl.innerHTML = '';
-      for (let r = 0; r < FINAL_ROWS; r++) {
-        for (let c = 0; c < FINAL_COLS; c++) {
-          const letter = GRID_DATA[r][c];
-          if (!letter) {
-            const empty = document.createElement('div');
-            empty.className = 'cell-empty';
-            gridEl.appendChild(empty);
-            continue;
-          }
-          const wrap = document.createElement('div');
-          wrap.className = 'cell-wrap';
-          if (NUMBERS[`${r}-${c}`]) {
-            const badge = document.createElement('span');
-            badge.className = 'cell-num';
-            badge.textContent = NUMBERS[`${r}-${c}`];
-            wrap.appendChild(badge);
-          }
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.maxLength = 1;
-          input.className = 'cell-input';
-
-          input.addEventListener('focus', () => {
-            currentDir = detectDirection(r, c);
-          });
-
-          input.addEventListener('input', (e) => {
-            e.target.classList.remove('wrong');
-            const clean = e.target.value.replace(/[^а-яА-ЯёЁіІїЇєЄґҐ]/g, '').toUpperCase();
-            e.target.value = clean;
-            updateProgressSegments();
-            if (clean.length === 1) {
-              moveFocus(r, c, 1);
-            }
-          });
-
-          input.addEventListener('keydown', (e) => {
-            if (e.key === 'Backspace' && !e.target.value) {
-              e.preventDefault();
-              moveFocus(r, c, -1);
-            } else if (e.key === 'ArrowRight') {
-              currentDir = 'H';
-              if (inputsMap[`${r}-${c + 1}`]) inputsMap[`${r}-${c + 1}`].focus();
-            } else if (e.key === 'ArrowLeft') {
-              currentDir = 'H';
-              if (inputsMap[`${r}-${c - 1}`]) inputsMap[`${r}-${c - 1}`].focus();
-            } else if (e.key === 'ArrowDown') {
-              currentDir = 'V';
-              if (inputsMap[`${r + 1}-${c}`]) inputsMap[`${r + 1}-${c}`].focus();
-            } else if (e.key === 'ArrowUp') {
-              currentDir = 'V';
-              if (inputsMap[`${r - 1}-${c}`]) inputsMap[`${r - 1}-${c}`].focus();
-            }
-          });
-
-          inputsMap[`${r}-${c}`] = input;
-          wrap.appendChild(input);
-          gridEl.appendChild(wrap);
-        }
-      }
-    }
-
-    function updateHearts() {
-      heartsEl.textContent = '❤️'.repeat(Math.max(0, attempts)) + '🖤'.repeat(Math.max(0, 5 - attempts));
-      attemptsTextEl.textContent = `(${attempts}/5)`;
-    }
-
-    function updateProgressSegments() {
-      const words = [
-        [[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]], // 1. ЯЛИНКА
-        [[5,4],[6,4],[7,4],[8,4],[9,4]],       // 2. МОРОЗ
-        [[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[6,7]], // 3. СНІГОВИК
-        [[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,6],[7,6]], // 4. МАНДАРИН
-        [[4,5],[4,6],[4,7],[4,8],[4,9]]        // 5. САЛЮТ
-      ];
-      words.forEach((coords, idx) => {
-        const isSolved = coords.every(([r, c]) => (inputsMap[`${r}-${c}`].value || '').toUpperCase() === GRID_DATA[r][c]);
-        segments[idx].classList.toggle('active', isSolved);
-      });
-    }
-
-    hintBtn.addEventListener('click', () => {
-      if (hintsLeft <= 0) return;
-      const unsolvedKeys = Object.keys(inputsMap).filter((key) => {
-        const [r, c] = key.split('-').map(Number);
-        return (inputsMap[key].value || '').toUpperCase() !== GRID_DATA[r][c];
-      });
-      if (!unsolvedKeys.length) return;
-      const randomKey = unsolvedKeys[Math.floor(Math.random() * unsolvedKeys.length)];
-      const [r, c] = randomKey.split('-').map(Number);
-      inputsMap[randomKey].value = GRID_DATA[r][c];
-      inputsMap[randomKey].classList.remove('wrong');
-      inputsMap[randomKey].classList.add('correct');
-      hintsLeft--;
-      hintsLeftEl.textContent = hintsLeft;
-      hintTextEl.textContent = `Відкрито літеру «${GRID_DATA[r][c]}»! Залишилось підказок: ${hintsLeft}.`;
-      if (hintsLeft === 0) hintBtn.disabled = true;
-      updateProgressSegments();
-    });
-
-    checkBtn.addEventListener('click', () => {
-      let allCorrect = true, emptyCount = 0;
-      Object.keys(inputsMap).forEach((key) => {
-        const [r, c] = key.split('-').map(Number);
-        const input = inputsMap[key];
-        const userVal = (input.value || '').trim().toUpperCase();
-        if (!userVal) {
-          emptyCount++; allCorrect = false; input.classList.remove('correct', 'wrong');
-        } else if (userVal === GRID_DATA[r][c]) {
-          input.classList.remove('wrong'); input.classList.add('correct');
-        } else {
-          allCorrect = false; input.classList.remove('correct'); input.classList.add('wrong');
-        }
-      });
-      updateProgressSegments();
-      if (allCorrect) {
-        clearInterval(timerInterval);
-        document.getElementById('final-mistakes').textContent = `${5 - attempts} з 5`;
-        document.getElementById('final-time').textContent = timerEl.textContent;
-        gameScreen.classList.add('hidden');
-        winScreen.classList.remove('hidden');
-        dispatchMsgEl.textContent = '🎄 Вітаємо! Кімнату №10 (room10) пройдено!';
-        return;
-      }
-      attempts--;
-      updateHearts();
-      gridEl.classList.remove('shake');
-      void gridEl.offsetWidth;
-      gridEl.classList.add('shake');
-      if (attempts <= 0) {
-        dispatchMsgEl.textContent = '❌ Спроби закінчилися! Поле скинуто — спробуйте ще раз.';
-        setTimeout(resetGame, 1500);
-      } else {
-        dispatchMsgEl.textContent = emptyCount > 0
-          ? `⚠️ Залишилось порожніх клітинок: ${emptyCount}. Спроб: ${attempts}.`
-          : `❌ Є помилки (підсвічено червоним). Спроб: ${attempts}.`;
-      }
-    });
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (secondsLeft <= 0) { clearInterval(timerInterval); resetGame(); return; }
-        secondsLeft--;
-        timerEl.textContent = `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
-      }, 1000);
-    }
-
-    function resetGame() {
-      attempts = 5; hintsLeft = 2; secondsLeft = 600;
-      hintsLeftEl.textContent = hintsLeft;
-      hintBtn.disabled = false;
-      hintTextEl.textContent = 'Натисніть на кнопку, щоб відкрити випадкову літеру в кросворді.';
-      dispatchMsgEl.textContent = '🎄 Заповніть усі клітинки кросворда та натисніть «Перевірити відповіді».';
-      winScreen.classList.add('hidden');
-      gameScreen.classList.remove('hidden');
-      updateHearts(); buildGrid(); updateProgressSegments(); startTimer();
-    }
-
-    restartBtn.addEventListener('click', resetGame);
-    buildGrid(); updateHearts(); startTimer();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
