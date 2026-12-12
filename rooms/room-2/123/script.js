@@ -2,13 +2,20 @@
 const state = {
     step: 0,
     lives: 3,
-    timeLeft: 900, // 15 хвилин
+    timeLeft: 300, // 5 хвилин
     timerInterval: null,
+    waveAnimId: null,
+    waveInterval: null,
     mistakes: 0,
-    fireworksIntensity: 0.03 // Фонова частота салютів
+    fireworksIntensity: 0.03,
+    // Стан міні-гри 2 (хвиля)
+    userFreq: 2,
+    userAmp: 20,
+    syncProgress: 0,
+    // Стан міні-гри 3 (барабани)
+    dials: [0, 0, 0]
 };
 
-// Елементи DOM
 const screen = document.getElementById('screen');
 const livesEl = document.getElementById('lives');
 const timerEl = document.getElementById('timer');
@@ -17,7 +24,7 @@ const locationEl = document.getElementById('location-name');
 const wrapper = document.querySelector('.terminal-wrapper');
 
 // ==========================================
-// ГЕНЕРАТОР НОВОРІЧНИХ ФЕЄРВЕРКІВ (CANVAS)
+// ГЕНЕРАТОР НОВОРІЧНИХ ФЕЄРВЕРКІВ
 // ==========================================
 const canvas = document.getElementById('fireworks-canvas');
 const ctx = canvas.getContext('2d');
@@ -77,11 +84,9 @@ function launchFirework(customX, customY) {
 
 function animateFireworks() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     if (Math.random() < state.fireworksIntensity) {
         launchFirework();
     }
-
     for (let i = particles.length - 1; i >= 0; i--) {
         particles[i].update();
         particles[i].draw();
@@ -92,102 +97,6 @@ function animateFireworks() {
     requestAnimationFrame(animateFireworks);
 }
 animateFireworks();
-
-// ==========================================
-// ПРЕДМЕТНІ ГОЛОВОЛОМКИ З ПАСТКАМИ
-// ==========================================
-const levels = [
-    {
-        location: "❄️ ЗАЛА №1: КРИЖАНИЙ ПОРТАЛ ФІЗИКИ",
-        title: "РІВЕНЬ 1. ФІЗИКА: ЗАГАДКА НОВОРІЧНОГО ПУНШУ",
-        story: "Для святкового фуршету підготували велику кришталеву чашу з прохолодним напоєм, у якій плаває величезна крижина. Але всередині крижини вмерзла <strong>сталева новорічна підкова</strong> (на щастя!).",
-        riddle: `Датчик рівня рідини налаштований на перелив: якщо рівень підніметься хоч на міліметр — напій проллється на скатертину!<br><br>
-                 Що станеться з рівнем рідини в чаші, коли вся крижина зі сталевою підковою всередині повністю розтане?<br>
-                 <small style="color:#ff3355">*Обережно: закон Архімеда підготував тут пастку!</small>`,
-        type: "options",
-        options: [
-            { text: "А) Рівень не зміниться (як зі звичайним льодом)", correct: false },
-            { text: "Б) Рівень рідини ЗНИЗИТЬСЯ", correct: true },
-            { text: "В) Рівень рідини ПІДНІМЕТЬСЯ і заллє стіл", correct: false },
-            { text: "Г) Залежить від густини шампанського", correct: false }
-        ],
-        hint: "Поки сталева підкова вмерзла в лід, вона витісняє об'єм рідини, рівний її ВАЗІ. Коли лід розтане, підкова впаде на дно і витіснить лише свій ОБ'ЄМ (який у 7.8 разів менший)."
-    },
-    {
-        location: "🧪 ЗАЛА №2: СНІГОВА ЛАБОРАТОРІЯ ХІМІЇ",
-        title: "РІВЕНЬ 2. ХІМІЯ: КОЛЬОРОВІ ВОГНІ ЯЛИНКИ",
-        story: "Щоб запалити хімічні бенгальські вогні, потрібен правильний реактив. Під ялинкою стоять 3 однакові скляні колби без етикеток, але ми знаємо, що в них: <strong>хлоридна кислота (HCl)</strong>, <strong>гідроксид натрію (NaOH)</strong> та <strong>чиста вода (H₂O)</strong>.",
-        riddle: `У Діда Мороза в кишені знайшовся лише один індикатор — <strong>фенолфталеїн</strong>. Він капнув його в усі три колби, і колба №2 стала яскраво-малиновою.<br><br>
-                 Як тепер, використовуючи <strong>лише ці три колби</strong>, безпомилково визначити, де кислота, а де вода?`,
-        type: "options",
-        options: [
-            { text: "А) Без лакмусу чи метилоранжу це неможливо", correct: false },
-            { text: "Б) Понюхати колби — кислота має різкий запах", correct: false },
-            { text: "В) Відлити малиновий розчин (№2) у колби №1 та №3: де колір зникне — там кислота", correct: true },
-            { text: "Г) Змішати колби №1 та №3 — піде білий дим", correct: false }
-        ],
-        hint: "Малиновий розчин (№2) — це луг із фенолфталеїном. При додаванні в кислоту відбудеться реакція нейтралізації, і розчин знебарвиться."
-    },
-    {
-        location: "🍊 ЗАЛА №3: ЗИМОВИЙ САД БІОЛОГІЇ",
-        title: "РІВЕНЬ 3. БІОЛОГІЯ: БОТАНІЧНИЙ ФЕЙС-КОНТРОЛЬ",
-        story: "Святковий стіл охороняє робот-ботанік. Він пропускає на банкет лише кошик, у якому лежать <strong>ВИКЛЮЧНО СПРАВЖНІ ЯГОДИ</strong> (з точки зору наукової ботаніки, а не кулінарії).",
-        riddle: `Оберіть єдиний правильний кошик, де <strong>ВСІ ТРИ плоди є справжніми ягодами</strong>:`,
-        type: "options",
-        options: [
-            { text: "А) Полуниця, малина, чорниця", correct: false },
-            { text: "Б) Вишня, смородина, виноград", correct: false },
-            { text: "В) Помідор, банан, ківі", correct: true },
-            { text: "Г) Ожина, суниця, аґрус", correct: false },
-            { text: "Д) Мандарин, журавлина, обліпиха", correct: false }
-        ],
-        hint: "Полуниця — багатогорішок, малина — багатокістянка, вишня — кістянка, мандарин — гесперидій. А томат, банан та ківі — справжні ягоди!"
-    },
-    {
-        location: "📜 ЗАЛА №4: МАШИНА ЧАСУ ІСТОРІЇ",
-        title: "РІВЕНЬ 4. ІСТОРІЯ: ПОМИЛКА В ЛІТОПИСІ",
-        story: "Снігуронька готувала історичний тост до Нового року, але в її картках закралася одна груба історична помилка (анахронізм). Знайдіть її, щоб відкрити скриню з подарунками!",
-        riddle: `Яке з цих тверджень про історію Нового року є <strong>ХИБНИМ</strong>?`,
-        type: "options",
-        options: [
-            { text: "А) У Давньому Римі рік починався 1 березня, тому грудень (December) буквально означає «десятий»", correct: false },
-            { text: "Б) Юлій Цезар переніс початок року на 1 січня на честь дволикого бога Януса", correct: false },
-            { text: "В) У Русі-Україні тривалий час Новий рік святкували 1 березня, а з XV ст. — 1 вересня", correct: false },
-            { text: "Г) Богдан Хмельницький у 1654 році видав указ прикрашати ялинки в Чигирині та святкувати Новий рік 1 січня", correct: true },
-            { text: "Д) Українська Центральна Рада у 1918 році запровадила григоріанський календар", correct: false }
-        ],
-        hint: "За часів Богдана Хмельницького Новий рік на українських землях відзначали 1 вересня, а новорічних ялинок тоді ще не ставили."
-    },
-    {
-        location: "🧭 ЗАЛА №5: ПОЛЯРНИЙ ЕКСПРЕС ГЕОГРАФІЇ",
-        title: "РІВЕНЬ 5. ГЕОГРАФІЯ: МАРШРУТ САНТИ",
-        story: "Сани Санта-Клауса збилися з курсу в сніговій бурі. За бортовим журналом вдалося відновити останні три відрізки його шляху.",
-        riddle: `Санта вилетів із точки А, пролетів:
-                 1) <strong>10 км строго на Південь</strong>,
-                 2) потім <strong>10 км строго на Схід</strong>,
-                 3) потім <strong>10 км строго на Північ</strong> — і повернувся точно в точку А! Там він зустрів ведмедя.<br><br>
-                 <strong>Де знаходиться точка А і якого кольору був ведмідь?</strong>`,
-        type: "options",
-        options: [
-            { text: "А) Північний полюс, білий ведмідь", correct: true },
-            { text: "Б) Південний полюс, білий ведмідь", correct: false },
-            { text: "В) Карпати, бурий ведмідь", correct: false },
-            { text: "Г) Острів Гренландія, білий ведмідь", correct: false }
-        ],
-        hint: "Єдина точка, з якої рух Південь -> Схід -> Північ повертає в старт, — це Північний полюс (на Південному ведмедів немає)."
-    },
-    {
-        location: "🎭 ФІНАЛЬНА ЗАЛА: ЗОЛОТИЙ ФОНД ЛІТЕРАТУРИ",
-        title: "ФІНАЛ. УКРАЇНСЬКА ЛІТЕРАТУРА: ХТО ЦЕ?",
-        story: "Залишився останній замок на головній ялинці школи! Щоб запустити святковий салют, вгадайте відомого героя української класики за жартівливим сучасним описом.",
-        riddle: `Вгадайте головного героя твору:<br>
-                 <em>«Хлопець зі складним минулим вирішив почати нове життя, стати успішним фермером і чесно працювати. Але коли несправедлива система відібрала в нього землю й зруйнувала мрії, він повернувся на кримінальну стежку й очолив банду».</em><br><br>
-                 Введіть ім'я або прізвище цього героя (одне слово):`,
-        type: "input",
-        answer: ["чіпка", "вареник", "варениченко"],
-        hint: "Головний герой роману Панаса Мирного «Хіба ревуть воли, як ясла повні?»."
-    }
-];
 
 // ==========================================
 // СНІГОПАД
@@ -208,14 +117,27 @@ function createSnow() {
 }
 
 // ==========================================
-// ЛОГІКА КВЕСТУ
+// ЗАГАЛЬНА ЛОГІКА
 // ==========================================
+function clearMinigameTimers() {
+    if (state.waveAnimId) {
+        cancelAnimationFrame(state.waveAnimId);
+        state.waveAnimId = null;
+    }
+    if (state.waveInterval) {
+        clearInterval(state.waveInterval);
+        state.waveInterval = null;
+    }
+}
+
 function startTimer() {
+    clearInterval(state.timerInterval);
     state.timerInterval = setInterval(() => {
         state.timeLeft--;
         updateTimerDisplay();
         if (state.timeLeft <= 0) {
             clearInterval(state.timerInterval);
+            clearMinigameTimers();
             gameOver("Годинник пробив північ, а ялинка так і не засвітилася!");
         }
     }, 1000);
@@ -239,21 +161,21 @@ function setLog(msg, type = '') {
 }
 
 function renderIntro() {
+    clearMinigameTimers();
     screen.innerHTML = `
         <div>
             <h1>🎄 НОВОРІЧНИЙ КВЕСТ ВЧИТЕЛІВ 2027 🎆</h1>
             <div class="story-box">
                 <p><strong>ШАНОВНІ КОЛЕГИ, СВЯТО ПІД ЗАГРОЗОЮ!</strong></p><br>
-                <p>Чарівний новорічний годинник зупинився за 15 хвилин до півночі! Щоб запалити головну ялинку, запустити феєрверки та відкрити доступ до святкового столу, вам потрібно пройти <strong>6 інтелектуальних випробувань</strong> зі шкільних предметів.</p><br>
-                <p style="color: var(--festive-gold);">✨ ПРАВИЛА ГРИ:</p>
+                <p>Святковий пульт заблоковано за 5 хвилин до півночі! Попереду <strong>3 інженерно-логічні випробування</strong>: дедуктивна комутація живлення, фазова синхронізація хвилі та кодовий сейф.</p><br>
+                <p style="color: var(--festive-gold);">✨ УМОВИ:</p>
                 <ul style="margin-left: 20px; margin-top: 8px; color: #d0d7de;">
-                    <li>У вас є <strong>15 хвилин</strong> до бою курантів.</li>
-                    <li>У вас є <strong>3 новорічні зірки (⭐⭐⭐)</strong>. Кожна помилка знімає 1 зірку та 60 секунд часу!</li>
-                    <li>У кожному питанні є підступна пастка — радьтеся з колегами-предметниками!</li>
+                    <li>Час на проходження: <strong>5 хвилин</strong>.</li>
+                    <li>Запас міцності: <strong>3 зірки (⭐⭐⭐)</strong>. Кожна помилка забирає <strong>1 зірку</strong> та <strong>30 секунд</strong>.</li>
                 </ul>
             </div>
         </div>
-        <button class="btn-primary" onclick="startGame()">ЗАПАЛИТИ СВЯТО! 🎇</button>
+        <button class="btn-primary" onclick="startGame()">ЗАПУСТИТИ КВЕСТ! 🎇</button>
     `;
 }
 
@@ -261,70 +183,28 @@ function startGame() {
     state.step = 0;
     state.lives = 3;
     state.mistakes = 0;
-    state.timeLeft = 900;
+    state.timeLeft = 300;
     state.fireworksIntensity = 0.02;
     updateLivesDisplay();
+    updateTimerDisplay();
     startTimer();
     launchFirework();
-    setLog("Святковий квест розпочато! Успіхів, колеги!", "log-success");
+    setLog("Квест запущено! Увімкніть логіку та уважність.", "log-success");
     renderLevel();
 }
 
 function renderLevel() {
-    if (state.step >= levels.length) {
-        victory();
-        return;
-    }
-
-    const lvl = levels[state.step];
-    locationEl.textContent = lvl.location;
-
-    let interactionHTML = '';
-
-    if (lvl.type === 'options') {
-        interactionHTML = `<div class="options-grid">
-            ${lvl.options.map((opt) => `
-                <button class="btn-option" onclick="checkOption(${opt.correct})">${opt.text}</button>
-            `).join('')}
-        </div>`;
-    } else if (lvl.type === 'input') {
-        interactionHTML = `
-            <div class="input-group">
-                <input type="text" id="user-answer" placeholder="Введіть відповідь..." autocomplete="off" onkeypress="if(event.key==='Enter') checkInput()">
-                <button class="btn-primary" onclick="checkInput()">ВІДПОВІСТИ ✨</button>
-            </div>
-        `;
-    }
-
-    screen.innerHTML = `
-        <div>
-            <h2>${lvl.title}</h2>
-            <p style="margin-bottom: 15px; color: #b8c7dc;">${lvl.story}</p>
-            <div class="riddle-box">${lvl.riddle}</div>
-            ${interactionHTML}
-        </div>
-        <div>
-            <button class="btn-hint" onclick="showHint()">🎁 Підказка від Діда Мороза (-30 сек)</button>
-            <p id="hint-text" style="color: var(--festive-gold); margin-top: 10px; font-size: 0.9rem; display: none;"></p>
-        </div>
-    `;
+    clearMinigameTimers();
+    if (state.step === 0) renderLogicMatrixLevel();
+    else if (state.step === 1) renderWaveSyncLevel();
+    else if (state.step === 2) renderLockLevel();
+    else victory();
 }
 
-function showHint() {
-    const hintEl = document.getElementById('hint-text');
-    if (hintEl.style.display === 'none') {
-        state.timeLeft = Math.max(10, state.timeLeft - 30);
-        updateTimerDisplay();
-        hintEl.textContent = "🎅 ПІДКАЗКА: " + levels[state.step].hint;
-        hintEl.style.display = 'block';
-        setLog("Використано новорічну підказку (-30 сек).", "log-error");
-    }
-}
-
-function handleMistake() {
+function handleMistake(reasonText) {
     state.lives--;
     state.mistakes++;
-    state.timeLeft = Math.max(0, state.timeLeft - 60);
+    state.timeLeft = Math.max(0, state.timeLeft - 30);
     updateLivesDisplay();
     updateTimerDisplay();
 
@@ -334,48 +214,310 @@ function handleMistake() {
 
     if (state.lives <= 0) {
         clearInterval(state.timerInterval);
-        gameOver("Усі новорічні зірки згасли! Ви потрапили у всі пастки квесту.");
+        clearMinigameTimers();
+        gameOver("Усі новорічні зірки згасли! Спробуйте ще раз.");
     } else {
-        setLog(`ОЙ! Це була пастка! Втрачено зірку та 60 секунд. Залишилось зірок: ${state.lives}`, "log-error");
+        setLog(`${reasonText} (-1 зірка, -30 сек). Зірок: ${state.lives}`, "log-error");
     }
 }
 
 function handleSuccess() {
+    clearMinigameTimers();
     state.step++;
-    // Запускаємо святковий залп салюту за правильну відповідь!
     launchFirework();
     setTimeout(launchFirework, 250);
-    setLog("ЧУДОВО! Правильна відповідь! Запущено святковий салют!", "log-success");
+    setLog("Етап пройдено! Запущено святковий салют!", "log-success");
     renderLevel();
 }
 
-function checkOption(isCorrect) {
-    if (isCorrect) {
-        handleSuccess();
-    } else {
-        handleMistake();
+function showHint(text) {
+    const hintEl = document.getElementById('hint-text');
+    if (hintEl && hintEl.style.display === 'none') {
+        state.timeLeft = Math.max(10, state.timeLeft - 15);
+        updateTimerDisplay();
+        hintEl.textContent = "🎅 ПІДКАЗКА: " + text;
+        hintEl.style.display = 'block';
+        setLog("Підказку відкрито (-15 сек).", "log-error");
     }
 }
 
-function checkInput() {
-    const input = document.getElementById('user-answer').value.trim().toLowerCase();
-    const validAnswers = levels[state.step].answer.map(a => a.toLowerCase());
-    
-    if (validAnswers.includes(input)) {
+// ==========================================
+// МІНІ-ГРА 1: ЛОГІЧНА КОМУТАЦІЯ ЖИВЛЕННЯ (ДЕДУКЦІЯ)
+// ==========================================
+// Правильна відповідь:
+// Канал А -> Зелений (50 Гц)
+// Канал Б -> Синій (12 В)
+// Канал В -> Червоний (220 В)
+// Канал Г -> Жовтий (24 В)
+function renderLogicMatrixLevel() {
+    locationEl.textContent = "🧩 ЕТАП 1/3: ДЕДУКТИВНА КОМУТАЦІЯ";
+
+    const optionsHTML = `
+        <option value="">-- Оберіть кабель --</option>
+        <option value="red">Червоний (220 В)</option>
+        <option value="blue">Синій (12 В)</option>
+        <option value="green">Зелений (50 Гц)</option>
+        <option value="yellow">Жовтий (24 В)</option>
+    `;
+
+    screen.innerHTML = `
+        <div>
+            <h2>ЕТАП 1. РОЗПОДІЛ КАБЕЛІВ ЖИВЛЕННЯ</h2>
+            <div class="riddle-box">
+                Підключіть 4 різні кабелі до каналів <strong>А, Б, В, Г</strong> (кожен кабель використовується <strong>рівно один раз</strong>), дотримуючись умов:<br>
+                1. <strong>Червоний (220 В)</strong> не можна підключати до крайніх каналів <strong>А</strong> та <strong>Г</strong>, і він стоїть правіше за <strong>Синій (12 В)</strong>.<br>
+                2. <strong>Зелений (50 Гц)</strong> підключено до каналу <strong>А</strong>.<br>
+                3. <strong>Жовтий (24 В)</strong> не сусідить із <strong>Синім (12 В)</strong>.
+            </div>
+            <div class="minigame-box">
+                <div class="matrix-grid">
+                    <div class="matrix-slot">
+                        <label for="slot-a">КАНАЛ А (верхівка)</label>
+                        <select id="slot-a">${optionsHTML}</select>
+                    </div>
+                    <div class="matrix-slot">
+                        <label for="slot-b">КАНАЛ Б (гірлянда)</label>
+                        <select id="slot-b">${optionsHTML}</select>
+                    </div>
+                    <div class="matrix-slot">
+                        <label for="slot-v">КАНАЛ В (прожектор)</label>
+                        <select id="slot-v">${optionsHTML}</select>
+                    </div>
+                    <div class="matrix-slot">
+                        <label for="slot-g">КАНАЛ Г (салют)</label>
+                        <select id="slot-g">${optionsHTML}</select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="checkLogicMatrix()">ПОДАТИ НАПРУГУ ⚡</button>
+            </div>
+        </div>
+        <div>
+            <button class="btn-hint" onclick="showHint('А = Зелений. Оскільки Червоний не в А і не в Г, і він правіше Синього, то Б = Синій, В = Червоний, а Г = Жовтий.')">🎁 Підказка (-15 сек)</button>
+            <p id="hint-text" style="color: var(--festive-gold); margin-top: 10px; font-size: 0.9rem; display: none;"></p>
+        </div>
+    `;
+}
+
+function checkLogicMatrix() {
+    const a = document.getElementById('slot-a').value;
+    const b = document.getElementById('slot-b').value;
+    const v = document.getElementById('slot-v').value;
+    const g = document.getElementById('slot-g').value;
+
+    if (!a || !b || !v || !g) {
+        setLog("Оберіть кабель для кожного з чотирьох каналів!", "log-error");
+        return;
+    }
+
+    if (a === 'green' && b === 'blue' && v === 'red' && g === 'yellow') {
         handleSuccess();
     } else {
-        handleMistake();
+        handleMistake("Коротке замикання! Перевірте логічні умови підключення.");
+    }
+}
+
+// ==========================================
+// МІНІ-ГРА 2: СИНХРОНІЗАТОР ХВИЛІ (ОСЦИЛОГРАФ)
+// ==========================================
+function renderWaveSyncLevel() {
+    locationEl.textContent = "📡 ЕТАП 2/3: СИНХРОНІЗАЦІЯ СИГНАЛУ";
+    state.userFreq = 2;
+    state.userAmp = 20;
+    state.syncProgress = 0;
+
+    // Задаємо цільову частоту та амплітуду
+    const targetFreq = 6;
+    const targetAmp = 48;
+
+    screen.innerHTML = `
+        <div>
+            <h2>ЕТАП 2. НАЛАШТУВАННЯ РАДІОСИГНАЛУ САЛЮТУ</h2>
+            <div class="riddle-box">
+                Сумістіть <strong>блакитну хвилю</strong> з <strong>золотою еталонною хвилею</strong> за допомогою повзунків <strong>Частоти</strong> та <strong>Амплітуди</strong>. Утримуйте точний збіг, доки шкала синхронізації не заповниться до <strong>100%</strong>!
+            </div>
+            <div class="minigame-box">
+                <canvas id="wave-canvas" class="wave-canvas" width="780" height="150"></canvas>
+                <div class="sliders-grid">
+                    <div class="slider-control">
+                        <label><span>Частота (Гц):</span> <strong id="freq-label" style="color:var(--ice-blue);">2</strong></label>
+                        <input type="range" id="freq-slider" min="1" max="10" step="1" value="2">
+                    </div>
+                    <div class="slider-control">
+                        <label><span>Амплітуда (мВ):</span> <strong id="amp-label" style="color:var(--ice-blue);">20</strong></label>
+                        <input type="range" id="amp-slider" min="10" max="60" step="2" value="20">
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+                    <span>СИНХРОНІЗАЦІЯ: <strong id="sync-val" style="color:var(--festive-gold);">0%</strong></span>
+                    <span id="sync-status" style="color:#9fb0c9;">Налаштуйте параметри...</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="sync-bar"></div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <button class="btn-hint" onclick="showHint('Виставте Частоту на 6, а Амплітуду на 48 і зачекайте 2–3 секунди.')">🎁 Підказка (-15 сек)</button>
+            <p id="hint-text" style="color: var(--festive-gold); margin-top: 10px; font-size: 0.9rem; display: none;"></p>
+        </div>
+    `;
+
+    const freqSlider = document.getElementById('freq-slider');
+    const ampSlider = document.getElementById('amp-slider');
+    const freqLabel = document.getElementById('freq-label');
+    const ampLabel = document.getElementById('amp-label');
+
+    freqSlider.addEventListener('input', () => {
+        state.userFreq = Number(freqSlider.value);
+        freqLabel.textContent = state.userFreq;
+    });
+
+    ampSlider.addEventListener('input', () => {
+        state.userAmp = Number(ampSlider.value);
+        ampLabel.textContent = state.userAmp;
+    });
+
+    const wCanvas = document.getElementById('wave-canvas');
+    const wCtx = wCanvas.getContext('2d');
+    let phase = 0;
+
+    function drawWaves() {
+        if (!document.getElementById('wave-canvas')) return;
+        wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+
+        // Сітка
+        wCtx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        wCtx.lineWidth = 1;
+        for (let x = 0; x < wCanvas.width; x += 40) {
+            wCtx.beginPath();
+            wCtx.moveTo(x, 0);
+            wCtx.lineTo(x, wCanvas.height);
+            wCtx.stroke();
+        }
+        wCtx.beginPath();
+        wCtx.moveTo(0, wCanvas.height / 2);
+        wCtx.lineTo(wCanvas.width, wCanvas.height / 2);
+        wCtx.stroke();
+
+        // Золота еталонна хвиля
+        wCtx.strokeStyle = '#ffd700';
+        wCtx.lineWidth = 3;
+        wCtx.beginPath();
+        for (let x = 0; x < wCanvas.width; x++) {
+            const y = wCanvas.height / 2 + Math.sin((x * 0.015 * targetFreq) + phase) * targetAmp;
+            if (x === 0) wCtx.moveTo(x, y);
+            else wCtx.lineTo(x, y);
+        }
+        wCtx.stroke();
+
+        // Блакитна хвиля гравця
+        const isMatched = (state.userFreq === targetFreq && Math.abs(state.userAmp - targetAmp) <= 2);
+        wCtx.strokeStyle = isMatched ? '#00e676' : '#40c4ff';
+        wCtx.lineWidth = 3;
+        wCtx.beginPath();
+        for (let x = 0; x < wCanvas.width; x++) {
+            const y = wCanvas.height / 2 + Math.sin((x * 0.015 * state.userFreq) + phase) * state.userAmp;
+            if (x === 0) wCtx.moveTo(x, y);
+            else wCtx.lineTo(x, y);
+        }
+        wCtx.stroke();
+
+        phase += 0.08;
+        state.waveAnimId = requestAnimationFrame(drawWaves);
+    }
+    drawWaves();
+
+    state.waveInterval = setInterval(() => {
+        const isMatched = (state.userFreq === targetFreq && Math.abs(state.userAmp - targetAmp) <= 2);
+        const statusEl = document.getElementById('sync-status');
+        const valEl = document.getElementById('sync-val');
+        const barEl = document.getElementById('sync-bar');
+        if (!statusEl || !valEl || !barEl) return;
+
+        if (isMatched) {
+            state.syncProgress = Math.min(100, state.syncProgress + 16);
+            statusEl.textContent = "Сигнал зафіксовано! Утримуйте...";
+            statusEl.style.color = "var(--festive-green)";
+        } else {
+            state.syncProgress = Math.max(0, state.syncProgress - 6);
+            statusEl.textContent = "Хвилі не збігаються...";
+            statusEl.style.color = "#9fb0c9";
+        }
+
+        valEl.textContent = `${state.syncProgress}%`;
+        barEl.style.width = `${state.syncProgress}%`;
+
+        if (state.syncProgress >= 100) {
+            handleSuccess();
+        }
+    }, 300);
+}
+
+// ==========================================
+// МІНІ-ГРА 3: КОДОВИЙ ЗАМОК (УСКЛАДНЕНІ ЗАГАДКИ)
+// ==========================================
+// Код: [8, 3, 5]
+// 1-ша цифра: порядковий номер Оксигену в таблиці Менделєєва -> 8
+// 2-га цифра: кількість сузір'їв у назві "Великий Віз" (або кубічний корінь з 27) -> 3
+// 3-тя цифра: остання цифра числа 2^2027 (цикл 2, 4, 8, 6 -> 2027 mod 4 = 3 -> 8? Стоп: нехай буде 2^2025 -> 2, або простіше: кількість граней правильного гексаедра (куба) мінус 1 -> 5)
+function renderLockLevel() {
+    locationEl.textContent = "🔐 ЕТАП 3/3: КОДОВИЙ СЕЙФ";
+    state.dials = [0, 0, 0];
+
+    screen.innerHTML = `
+        <div>
+            <h2>ЕТАП 3. ОБЧИСЛІТЬ КОД ДЛЯ БАРАБАНІВ</h2>
+            <div class="riddle-box">
+                Розв'яжіть три короткі задачі та виставте отримані цифри на барабанах:<br>
+                • <strong>1-ша цифра:</strong> порядковий номер <strong>Оксигену (O)</strong> у періодичній системі хімічних елементів.<br>
+                • <strong>2-га цифра:</strong> значення виразу кубічний корінь із двадцяти семи.<br>
+                • <strong>3-тя цифра:</strong> кількість вершин у правильної чотирикутної піраміди.
+            </div>
+            <div class="minigame-box" style="text-align:center;">
+                <div class="dials-row">
+                    ${[0, 1, 2].map(i => `
+                        <div class="dial-box">
+                            <button class="dial-arrow" onclick="changeDial(${i}, 1)">▲</button>
+                            <div class="dial-num" id="dial-${i}">0</div>
+                            <button class="dial-arrow" onclick="changeDial(${i}, -1)">▼</button>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-primary" onclick="checkLock()">ВІДКРИТИ ЗАМОК 🔓</button>
+            </div>
+        </div>
+        <div>
+            <button class="btn-hint" onclick="showHint('Оксиген — №8, кубічний корінь з 27 — це 3, а у чотирикутної піраміди 4 вершини в основі + 1 зверху = 5.')">🎁 Підказка (-15 сек)</button>
+            <p id="hint-text" style="color: var(--festive-gold); margin-top: 10px; font-size: 0.9rem; display: none;"></p>
+        </div>
+    `;
+}
+
+function changeDial(index, delta) {
+    state.dials[index] = (state.dials[index] + delta + 10) % 10;
+    const el = document.getElementById(`dial-${index}`);
+    if (el) el.textContent = state.dials[index];
+}
+
+function checkLock() {
+    const target = [8, 3, 5];
+    const ok = state.dials.every((val, idx) => val === target[idx]);
+    if (ok) {
+        handleSuccess();
+    } else {
+        handleMistake("Невірна комбінація на барабанах! Перевірте обчислення.");
     }
 }
 
 function gameOver(reason) {
+    clearMinigameTimers();
     locationEl.textContent = "СВЯТО ВІДКЛАДАЄТЬСЯ";
     screen.innerHTML = `
         <div style="text-align: center; padding: 30px 0;">
             <h1 style="background: linear-gradient(90deg, #ff3355, #ff8a80); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">❄️ СПРОБА НЕ ВДАЛАСЯ ❄️</h1>
             <div class="story-box" style="border-color: var(--festive-red);">
                 <p style="font-size: 1.2rem; margin-bottom: 15px;">${reason}</p>
-                <p>Не засмучуйтеся! У новорічну ніч трапляються дива — спробуйте пройти квест ще раз!</p>
+                <p>Не засмучуйтеся! Спробуйте пройти квест ще раз!</p>
             </div>
             <button class="btn-primary" onclick="startGame()">СПРОБУВАТИ ЩЕ РАЗ 🎄</button>
         </div>
@@ -385,9 +527,9 @@ function gameOver(reason) {
 
 function victory() {
     clearInterval(state.timerInterval);
+    clearMinigameTimers();
     locationEl.textContent = "🎆 З НОВИМ 2027 РОКОМ! 🎆";
-    
-    // Вмикаємо безперервне шоу феєрверків на весь екран!
+
     state.fireworksIntensity = 0.22;
     for (let i = 0; i < 6; i++) {
         setTimeout(launchFirework, i * 200);
@@ -400,7 +542,7 @@ function victory() {
         <div style="text-align: center;">
             <h1>🎉 З НОВИМ РОКОМ, НАЙКРАЩІ ВЧИТЕЛІ! 🥂</h1>
             <div class="story-box" style="border-color: var(--festive-gold);">
-                <p style="font-size: 1.15rem; margin-bottom: 15px;">Ви блискуче впоралися з усіма предметними головоломками, оминули всі пастки та запалили головну ялинку!</p>
+                <p style="font-size: 1.15rem; margin-bottom: 15px;">Ви розплутали комутацію, синхронізували сигнал і зламали кодовий сейф!</p>
                 <p><strong>Ваш святковий результат:</strong></p>
                 <p style="color: var(--festive-green); margin-top: 8px; font-weight: bold;">
                     Залишок часу: ${minsLeft} хв ${secsLeft} сек | Помилок: ${state.mistakes}
@@ -412,12 +554,10 @@ function victory() {
                 </p>
             </div>
             <a href="../../room-3/index.html" class="btn-primary">До кімнати №3 →</a>
-            <button class="btn-primary" onclick="startGame()">ЗАПУСТИТИ КВЕСТ ЩЕ РАЗ 🎆</button>
         </div>
     `;
     setLog("З Новим роком! Нехай у 2027 році будуть лише вдячні учні та високі зарплати!", "log-success");
 }
 
-// Запуск при завантаженні
 createSnow();
 renderIntro();
