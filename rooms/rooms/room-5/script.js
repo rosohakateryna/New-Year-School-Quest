@@ -1,475 +1,313 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+const rooms = [
+  {
+    title: "Таємниця святкової зали",
+    icon: "🕯️",
+    diary: "«Чотири коробки стоять у ряд. Не поспішайте: важлива кожна умова».",
 
-:root {
-  --panel: rgba(15, 43, 39, .92);
-  --panel2: rgba(21, 57, 49, .88);
-  --gold: #e7bd70;
-  --cream: #f4f0e5;
-  --muted: #b9c9bd;
+    content: `
+      <h3>Загадка чотирьох подарунків</h3>
+
+      <p>У святковій залі на полиці стоять чотири подарункові коробки:
+      синя, червона, зелена та золота.</p>
+
+      <div class="clue-box">
+        <b>Відомо:</b>
+        <ol>
+          <li>Золота коробка не стоїть ані першою, ані останньою.</li>
+          <li>Синя коробка стоїть безпосередньо перед зеленою.</li>
+          <li>Червона коробка розташована правіше за золоту.</li>
+        </ol>
+      </div>
+
+      <p><b>Запитання:</b> на якому місці стоїть золота коробка?
+      Введіть лише номер.</p>
+    `,
+
+    answer: ["3"],
+
+    hints: [
+      "Синя та зелена коробки мають стояти поруч саме в такому порядку: синя → зелена.",
+      "Якщо синя й зелена займають місця 1 і 2, золота має бути правіше за них, але не останньою."
+    ],
+
+    success: "Замок полиці клацнув. Усередині ви знайшли аркуш із рівняннями — шлях до кабінету математики відкрито."
+  },
+
+  {
+    title: "Код кабінету математики",
+    icon: "📐",
+    diary: "«Ельфи рахували пакунки, але переплутали цифри».",
+
+    content: `
+      <h3>Задача ельфів</h3>
+
+      <p>Троє ельфів підготували подарунки.
+      Кількість пакунків у кожного пов'язана так:</p>
+
+      <div class="clue-box">
+        <ul>
+          <li>Перший ельф підготував удвічі більше пакунків, ніж другий.</li>
+          <li>Третій ельф підготував на 3 пакунки більше, ніж другий.</li>
+          <li>Разом вони підготували 19 пакунків.</li>
+        </ul>
+      </div>
+
+      <p>Знайдіть кількість пакунків у кожного ельфа.</p>
+
+      <p>Код — це три цифри у порядку:
+      <b>перший, другий, третій.</b></p>
+    `,
+
+    answer: ["847"],
+
+    hints: [
+      "Позначте кількість пакунків другого ельфа літерою x. Тоді перший має 2x, а третій — x + 3.",
+      "Складіть рівняння: 2x + x + (x + 3) = 19. Спочатку знайдіть x, а потім запишіть три числа."
+    ],
+
+    success: "Рівняння розв'язано! У шухляді лежить записка з дивним написом."
+  },
+
+  {
+    title: "Зашифроване послання",
+    icon: "📜",
+    diary: "«Іноді відповідь лежить перед очима, але дивиться в протилежний бік».",
+
+    content: `
+      <h3>Записка від Святого Миколая</h3>
+
+      <p>На старій дошці крейдою написано:</p>
+
+      <div class="clue-box"
+      style="text-align:center;font-size:30px;letter-spacing:8px;color:#f0dba9;font-weight:800">
+        АКНИЛЯ
+      </div>
+
+      <p>Поруч є коротка інструкція:</p>
+
+      <p><i>«Я поспішав і записав слово навпаки.
+      Почни читати з останньої літери».</i></p>
+
+      <p><b>Запитання:</b> яке слово було зашифроване?
+      Введіть його українською мовою.</p>
+    `,
+
+    answer: ["ялинка"],
+
+    hints: [
+      "Не потрібно змінювати літери або шукати шифр. Просто зміни напрямок читання.",
+      "Почни з останньої літери й прочитай усе слово у зворотному напрямку."
+    ],
+
+    success: "Послання прочитано! За дошкою ви знайшли останній аркуш."
+  },
+
+  {
+    title: "Останній механізм",
+    icon: "⚙️",
+    diary: "«Механізм не любить випадкових чисел. Знайдіть закономірність — і двері відчиняться».",
+
+    content: `
+      <h3>Послідовність часу</h3>
+
+      <p>На панелі запуску вигравіювано ряд чисел:</p>
+
+      <div class="clue-box"
+      style="text-align:center;font-size:25px;letter-spacing:4px;color:#f0dba9;font-weight:800">
+        2 · 6 · 12 · 20 · 30 · ?
+      </div>
+
+      <p>Під рядом є напис:</p>
+
+      <p><i>«Кожне наступне число зростає не випадково.
+      Порівняй різницю між сусідніми числами».</i></p>
+
+      <p><b>Запитання:</b> яке число має стояти замість знака питання?</p>
+    `,
+
+    answer: ["42"],
+
+    hints: [
+      "Знайди різницю між кожною парою сусідніх чисел: 6 − 2, 12 − 6, 20 − 12, 30 − 20.",
+      "Різниці утворюють послідовність парних чисел. Якою буде наступна різниця? Додай її до 30."
+    ],
+
+    success: "Механізм запущено! Головні двері школи повільно відчиняються."
+  }
+];
+
+let currentRoom = 0;
+let hintsUsed = 0;
+
+const intro = document.getElementById("intro");
+const game = document.getElementById("game");
+const ending = document.getElementById("ending");
+
+const roomTitle = document.getElementById("roomTitle");
+const roomIcon = document.getElementById("roomIcon");
+const roomEyebrow = document.getElementById("roomEyebrow");
+
+const puzzleContent = document.getElementById("puzzleContent");
+const diaryText = document.getElementById("diaryText");
+
+const answerInput = document.getElementById("answerInput");
+const feedback = document.getElementById("feedback");
+
+const hintBox = document.getElementById("hintBox");
+const hintCount = document.getElementById("hintCount");
+
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  intro.classList.add("hidden");
+  game.classList.remove("hidden");
+  renderRoom();
+});
+
+document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+
+document.getElementById("hintBtn").addEventListener("click", showHint);
+
+document.getElementById("restartBtn").addEventListener("click", restart);
+
+answerInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    checkAnswer();
+  }
+});
+
+function renderRoom() {
+  const room = rooms[currentRoom];
+
+  hintsUsed = 0;
+
+  roomEyebrow.textContent = `КІМНАТА ${currentRoom + 1} / 4`;
+
+  roomTitle.textContent = room.title;
+  roomIcon.textContent = room.icon;
+
+  puzzleContent.innerHTML = room.content;
+  diaryText.textContent = room.diary;
+
+  answerInput.value = "";
+
+  answerInput.placeholder =
+    currentRoom === 2
+      ? "Введіть слово..."
+      : "Введіть відповідь...";
+
+  feedback.textContent = "";
+  feedback.className = "feedback";
+
+  hintBox.textContent = "";
+  hintBox.classList.add("hidden");
+
+  hintCount.textContent = "Підказки: 0/2";
+
+  progressText.textContent =
+    `Завдання ${currentRoom} із 4`;
+
+  progressBar.style.width =
+    `${(currentRoom / rooms.length) * 100}%`;
+
+  answerInput.focus();
 }
 
-* {
-  box-sizing: border-box;
+function normalize(value) {
+  return value
+    .trim()
+    .toLocaleLowerCase("uk-UA")
+    .replace(/\s+/g, "");
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--cream);
-  font-family: Manrope, Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% -20%, #28564a 0, transparent 48%),
-    linear-gradient(145deg, #071514, #102d28 55%, #071715);
-  overflow-x: hidden;
-}
+function checkAnswer() {
+  const value = normalize(answerInput.value);
 
-.snow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .28;
-  z-index: 0;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
-    radial-gradient(1px 1px at 80px 90px, white 99%, transparent),
-    radial-gradient(2px 2px at 150px 160px, white 99%, transparent);
-  background-size: 210px 210px;
-  animation: drift 18s linear infinite;
-}
+  if (!value) {
+    feedback.textContent = "Спочатку введіть відповідь.";
+    feedback.className = "feedback bad";
+    answerInput.focus();
+    return;
+  }
 
-@keyframes drift {
-  to {
-    background-position: 0 210px;
+  const room = rooms[currentRoom];
+
+  if (room.answer.includes(value)) {
+
+    feedback.textContent =
+      "Правильно! " + room.success;
+
+    feedback.className = "feedback good";
+
+    const checkBtn = document.getElementById("checkBtn");
+
+    checkBtn.disabled = true;
+    checkBtn.textContent = "Правильно ✓";
+
+    setTimeout(() => {
+      checkBtn.disabled = false;
+      checkBtn.textContent = "Перевірити";
+
+      currentRoom++;
+
+      if (currentRoom >= rooms.length) {
+        showEnding();
+      } else {
+        renderRoom();
+      }
+
+    }, 1700);
+
+  } else {
+
+    feedback.textContent =
+      "Не зовсім. Перевірте умови й спробуйте ще раз.";
+
+    feedback.className = "feedback bad";
+
+    answerInput.select();
   }
 }
 
-.topbar, .container, footer {
-  position: relative;
-  z-index: 1;
-}
+function showHint() {
+  const room = rooms[currentRoom];
 
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 22px max(5vw, 20px);
-  border-bottom: 1px solid #ffffff18;
-}
+  if (hintsUsed >= room.hints.length) {
+    hintBox.textContent =
+      "На цьому підказки закінчилися. Спробуйте розв'язати завдання самостійно.";
 
-.brand {
-  color: var(--gold);
-  font-weight: 800;
-  letter-spacing: 2px;
-  font-size: 13px;
-}
-
-.progress-wrap {
-  width: min(260px, 45vw);
-  color: var(--muted);
-  font-size: 11px;
-  text-align: right;
-}
-
-.progress {
-  height: 5px;
-  background: #ffffff20;
-  border-radius: 9px;
-  margin-top: 8px;
-  overflow: hidden;
-}
-
-.progress div {
-  height: 100%;
-  width: 0;
-  background: var(--gold);
-  transition: width .4s ease;
-}
-
-.container {
-  width: min(1050px, 90vw);
-  margin: 55px auto 70px;
-}
-
-.hero, .ending {
-  max-width: 760px;
-  margin: auto;
-  text-align: center;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 14px;
-}
-
-h1, h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-}
-
-h1 {
-  font-size: clamp(42px, 7vw, 76px);
-  line-height: 1.02;
-  margin: 0 0 22px;
-}
-
-h1 span {
-  color: var(--gold);
-}
-
-.lead {
-  max-width: 650px;
-  margin: 0 auto 30px;
-  color: #d1ded4;
-  line-height: 1.8;
-  font-size: 16px;
-}
-
-.story-card {
-  display: flex;
-  gap: 20px;
-  text-align: left;
-  background: var(--panel);
-  border: 1px solid #e7bd7040;
-  padding: 23px;
-  border-radius: 16px;
-  margin: 30px 0 20px;
-}
-
-.story-icon {
-  font-size: 35px;
-}
-
-.story-card h2 {
-  font-size: 23px;
-  margin: 0 0 8px;
-  color: var(--gold);
-}
-
-.story-card p, .rules {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 13px;
-  margin: 0;
-}
-
-.rules {
-  text-align: left;
-  background: #ffffff08;
-  border-radius: 12px;
-  padding: 18px 22px;
-  margin-bottom: 27px;
-}
-
-.rules strong {
-  color: var(--cream);
-}
-
-.rules ul {
-  margin: 8px 0 0;
-  padding-left: 20px;
-}
-
-.rules li {
-  margin: 5px 0;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-  border: 0;
-  transition: transform .15s, filter .15s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-}
-
-.primary {
-  background: linear-gradient(135deg, #e9c77f, #c99b4e);
-  color: #17231d;
-  padding: 13px 22px;
-  border-radius: 9px;
-  font-weight: 800;
-  box-shadow: 0 8px 24px #0003;
-}
-
-.secondary {
-  background: #ffffff10;
-  color: var(--gold);
-  border: 1px solid #e7bd7060;
-  padding: 10px 15px;
-  border-radius: 9px;
-  font-weight: 700;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.room-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 25px;
-}
-
-.room-heading h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  margin: 0;
-}
-
-.room-icon {
-  font-size: 42px;
-  background: #ffffff0c;
-  border: 1px solid #ffffff18;
-  border-radius: 15px;
-  padding: 12px 17px;
-}
-
-.room-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(220px, .8fr);
-  gap: 20px;
-}
-
-.puzzle-card, .side-card {
-  background: var(--panel);
-  border: 1px solid #ffffff20;
-  border-radius: 16px;
-  padding: 26px;
-  box-shadow: 0 20px 60px #0002;
-}
-
-.puzzle-label {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: 800;
-  margin-bottom: 18px;
-}
-
-#puzzleContent {
-  color: #e4eee5;
-  line-height: 1.75;
-  font-size: 14px;
-}
-
-#puzzleContent h3 {
-  color: var(--gold);
-  font-size: 18px;
-  margin: 0 0 10px;
-}
-
-#puzzleContent ul, #puzzleContent ol {
-  padding-left: 22px;
-}
-
-#puzzleContent li {
-  margin: 7px 0;
-}
-
-.clue-box {
-  background: #ffffff09;
-  border-left: 3px solid var(--gold);
-  padding: 13px 16px;
-  margin: 15px 0;
-  border-radius: 0 9px 9px 0;
-}
-
-.answer-area {
-  margin-top: 26px;
-  border-top: 1px solid #ffffff1c;
-  padding-top: 20px;
-}
-
-.answer-area label {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 9px;
-}
-
-.answer-row {
-  display: flex;
-  gap: 9px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  background: #071b18;
-  border: 1px solid #ffffff35;
-  color: white;
-  padding: 13px 14px;
-  border-radius: 9px;
-  font: inherit;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px #e7bd7020;
-}
-
-.feedback {
-  min-height: 20px;
-  font-size: 12px;
-  margin: 9px 0 0;
-  color: var(--muted);
-}
-
-.feedback.good {
-  color: #8bd39e;
-}
-
-.feedback.bad {
-  color: #ff9a8e;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
-  color: #91a99a;
-  font-size: 11px;
-}
-
-.hint-box {
-  margin-top: 14px;
-  padding: 13px 15px;
-  background: #d9b66a12;
-  border: 1px solid #d9b66a55;
-  color: #f0dba9;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.side-card {
-  background: var(--panel2);
-  align-self: start;
-  text-align: center;
-}
-
-.side-icon {
-  font-size: 31px;
-}
-
-.side-card h3 {
-  font-family: 'Playfair Display', serif;
-  color: var(--gold);
-  font-size: 21px;
-  margin: 12px 0;
-}
-
-.side-card p {
-  color: #c2d0c5;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.side-card .small {
-  color: #8fa99a;
-  font-size: 11px;
-}
-
-.seal {
-  color: var(--gold);
-  letter-spacing: 8px;
-  margin: 20px 0;
-}
-
-.ending {
-  padding: 45px 20px;
-  background: var(--panel);
-  border: 1px solid #e7bd7040;
-  border-radius: 20px;
-}
-
-.ending-icon {
-  font-size: 60px;
-  margin-bottom: 15px;
-}
-
-.ending h2 {
-  font-size: clamp(38px, 6vw, 58px);
-  margin: 0 0 15px;
-  color: var(--gold);
-}
-
-.ending p {
-  color: #d1ded4;
-  line-height: 1.8;
-}
-
-.final-note {
-  margin: 25px auto;
-  padding: 20px;
-  max-width: 570px;
-  border: 1px solid #e7bd7055;
-  border-radius: 12px;
-  color: #f0dba9;
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-}
-
-.congrats {
-  font-weight: 800;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  border-top: 1px solid #ffffff15;
-  color: #789184;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-@media (max-width: 720px) {
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
+    hintBox.classList.remove("hidden");
+    return;
   }
 
-  .progress-wrap {
-    width: 100%;
-    text-align: left;
-  }
+  hintBox.textContent =
+    `Підказка ${hintsUsed + 1}: ${room.hints[hintsUsed]}`;
 
-  .container {
-    margin: 35px auto 50px;
-  }
+  hintBox.classList.remove("hidden");
 
-  .room-layout {
-    grid-template-columns: 1fr;
-  }
+  hintsUsed++;
 
-  .puzzle-card, .side-card {
-    padding: 20px;
-  }
+  hintCount.textContent =
+    `Підказки: ${hintsUsed}/2`;
+}
 
-  .answer-row {
-    flex-direction: column;
-  }
+function showEnding() {
+  game.classList.add("hidden");
+  ending.classList.remove("hidden");
 
-  .answer-row button {
-    width: 100%;
-  }
+  progressText.textContent =
+    "Завдання 4 із 4 — виконано";
 
-  .room-heading {
-    align-items: flex-start;
-  }
+  progressBar.style.width = "100%";
+}
 
-  .room-icon {
-    font-size: 30px;
-    padding: 8px 12px;
-  }
+function restart() {
+  currentRoom = 0;
+
+  ending.classList.add("hidden");
+  game.classList.remove("hidden");
+
+  renderRoom();
 }
