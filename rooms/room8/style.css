@@ -1,383 +1,427 @@
-:root {
-    --primary-red: #b3000c;
-    --dark-red: #7a0008;
-    --accent-green: #1b4d3e;
-    --light-green: #2e8b57;
-    --gold: #ffd700;
-    --snow-white: #f9f9f9;
-    --card-bg: rgba(255, 255, 255, 0.95);
-}
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    background: linear-gradient(135deg, var(--dark-red), var(--accent-green));
-    color: #333;
+    background: radial-gradient(circle at top, #14452f 0%, #0b2b1d 55%, #3d0c11 100%);
+    color: #fff;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     overflow-x: hidden;
     position: relative;
-    padding: 20px;
 }
 
-/* Снігопад */
-#snow-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
+/* Верхня декоративна панель */
+.top-decor {
+    background: #2b090c;
+    border-bottom: 3px solid #ffd700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 3;
 }
 
-.snowflake {
-    position: absolute;
-    background: #fff;
-    border-radius: 50%;
-    opacity: 0.8;
-    animation: fall linear infinite;
-}
-
-@keyframes fall {
-    0% { transform: translateY(-10px) translateX(0); }
-    100% { transform: translateY(105vh) translateX(20px); }
-}
-
-/* Новорічна гірлянда */
 .garland {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 30px;
-    padding: 0;
-    list-style: none;
     display: flex;
     justify-content: space-around;
-    z-index: 10;
-    pointer-events: none;
+    padding: 10px 0;
 }
 
-.garland li {
-    position: relative;
-    width: 12px;
+.garland span {
+    width: 16px;
     height: 16px;
     border-radius: 50%;
-    animation: flash 1.5s infinite alternate;
+    animation: blink 1.2s infinite alternate;
 }
 
-.garland li:nth-child(odd) {
-    background-color: var(--gold);
-    box-shadow: 0px 4px 12px var(--gold);
-    animation-delay: 0.3s;
+.garland span:nth-child(odd) { background: #ff2a3c; box-shadow: 0 0 12px #ff2a3c; }
+.garland span:nth-child(even) { background: #2ecc71; box-shadow: 0 0 12px #2ecc71; animation-delay: 0.6s; }
+.garland span:nth-child(3n) { background: #ffd700; box-shadow: 0 0 12px #ffd700; animation-delay: 0.9s; }
+
+@keyframes blink {
+    0% { opacity: 0.4; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1.15); }
 }
 
-.garland li:nth-child(even) {
-    background-color: #00ff66; /* Яскравий зелений вогник */
-    box-shadow: 0px 4px 12px #00ff66;
-    animation-delay: 0.8s;
-}
-
-@keyframes flash {
-    0% { opacity: 0.3; transform: scale(0.9); }
-    100% { opacity: 1; transform: scale(1.1); }
-}
-
-/* Основний контейнер */
-.container {
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    max-width: 650px;
-}
-
-header {
+.holly-bar {
     text-align: center;
-    margin-bottom: 20px;
-    color: #fff;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    padding: 4px 0 8px;
+    font-size: 18px;
+    letter-spacing: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Кутові прикраси */
+.corner-decor {
+    position: fixed;
+    font-size: 38px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px rgba(0,0,0,0.6));
+}
+.top-left { top: 75px; left: 15px; }
+.top-right { top: 75px; right: 15px; }
+.bottom-left { bottom: 15px; left: 15px; }
+.bottom-right { bottom: 15px; right: 15px; }
+
+/* Контейнер гри */
+.game-container {
+    max-width: 920px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.wreath-badge {
+    font-size: 42px;
+    margin-bottom: -10px;
 }
 
 header h1 {
-    font-family: 'Cinzel', serif;
-    font-size: 1.8rem;
-    margin-bottom: 5px;
-    color: var(--gold);
+    color: #ffd700;
+    text-shadow: 2px 2px 6px #780000;
+    margin-bottom: 12px;
+    font-size: 32px;
 }
 
-.subtitle {
-    font-size: 0.95rem;
-    opacity: 0.9;
-    margin-bottom: 10px;
-}
-
-.timer-box {
-    display: inline-block;
-    background: rgba(0, 0, 0, 0.4);
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-weight: 600;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-}
-
-/* Картки квесту */
-.card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    border: 3px solid var(--primary-red);
-    display: none;
-    animation: fadeIn 0.5s ease-in-out;
-}
-
-.card.active {
-    display: block;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.step-badge {
-    display: inline-block;
-    background: var(--light-green);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 15px;
-}
-
-.card h2 {
-    color: var(--primary-red);
-    margin-bottom: 15px;
-    font-family: 'Cinzel', serif;
-}
-
-.card p {
-    margin-bottom: 15px;
+.story {
+    background: rgba(120, 14, 24, 0.75);
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 3px solid #ffd700;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    margin-bottom: 22px;
     line-height: 1.5;
-    font-size: 0.95rem;
+    font-size: 16px;
 }
 
-/* Інтерактивний кабінет */
-.room-preview {
-    font-style: italic;
-    color: #666;
-    margin-bottom: 10px;
+/* Інвентар знайдених цифр */
+.inventory {
+    background: linear-gradient(145deg, #1b4d36, #0f3021);
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 3px solid #d62828;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
+    display: inline-block;
+    margin-bottom: 25px;
 }
 
-.interactive-desk {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin: 20px 0;
+.inventory span {
+    font-weight: bold;
+    color: #ffd700;
 }
 
-.desk-item {
-    background: #f1f1f1;
-    border: 2px dashed #ccc;
-    padding: 15px;
-    text-align: center;
+.code-slots {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.slot-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.slot-box small {
+    color: #ffeaa7;
+    font-size: 12px;
+}
+
+.slot {
+    width: 54px;
+    height: 60px;
+    background: #2b090c;
+    border: 2px dashed #ffd700;
     border-radius: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffd700;
+}
+
+.slot.solved {
+    border-style: solid;
+    border-color: #2ecc71;
+    background: #145a32;
+    color: #fff;
+    box-shadow: 0 0 10px #2ecc71;
+}
+
+/* Ігрова кімната */
+.room {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    background: rgba(15, 48, 33, 0.85);
+    padding: 30px;
+    border-radius: 18px;
+    border: 4px solid #b81d24;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.6), 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.item {
+    background: linear-gradient(180deg, #8b131b, #5c090f);
+    padding: 20px 15px;
+    border-radius: 14px;
     cursor: pointer;
-    font-weight: 600;
-    transition: all 0.2s ease;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid #ffd700;
+    position: relative;
 }
 
-.desk-item:hover {
-    background: #e2f0d9;
-    border-color: var(--light-green);
-    transform: translateY(-2px);
+.ornament-pin {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 14px;
 }
 
-.hidden-riddle {
-    display: none;
-    background: #fff8e8;
-    border-left: 4px solid var(--gold);
-    padding: 15px;
+.item:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    background: linear-gradient(180deg, #a81822, #700b12);
+}
+
+.item.done {
+    background: linear-gradient(180deg, #1e6b47, #11422b);
+    border-color: #2ecc71;
+    opacity: 0.9;
+}
+
+.emoji {
+    font-size: 58px;
+    margin-bottom: 10px;
+    filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.4));
+}
+
+.label {
+    font-weight: bold;
+    color: #fff8e7;
+}
+
+/* Секція дверей та інтерактивного замка */
+.door-section {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #4a090e, #1a3c2b);
+    padding: 25px;
+    border-radius: 15px;
     margin-top: 15px;
-    border-radius: 4px;
+    border: 3px solid #ffd700;
 }
 
-/* Елементи форм */
-input[type="number"], .code-input {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #ccc;
-    border-radius: 8px;
-    font-size: 1rem;
-    margin-bottom: 15px;
-    text-align: center;
-    font-weight: 600;
-    outline: none;
-    transition: border-color 0.3s;
+.door-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 12px;
 }
 
-input[type="number"]:focus, .code-input:focus {
-    border-color: var(--light-green);
+.door-header h3 {
+    color: #ffd700;
+    font-size: 22px;
 }
 
-.code-input {
-    letter-spacing: 8px;
-    font-size: 1.5rem;
+/* Блок фінальної загадки */
+.final-riddle {
+    background: rgba(0, 0, 0, 0.35);
+    border: 2px dashed #ffd700;
+    border-radius: 12px;
+    padding: 15px;
+    max-width: 520px;
+    margin: 15px auto;
 }
 
-/* Кнопки */
-.btn {
-    background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 25px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(179, 0, 12, 0.4);
-    transition: all 0.2s ease;
-    width: 100%;
-    text-transform: uppercase;
+.riddle-title {
+    color: #ffd700;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 17px;
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(179, 0, 12, 0.6);
+.riddle-poem {
+    font-style: italic;
+    line-height: 1.6;
+    color: #fff8e7;
+    font-size: 15px;
 }
 
-.btn-gold {
-    background: linear-gradient(135deg, #ffd700, #ffaa00);
-    color: #333;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+.riddle-poem strong {
+    color: #2ecc71;
 }
 
-.error-msg {
-    color: var(--primary-red);
-    font-weight: 600;
-    margin-top: 10px;
-    min-height: 20px;
-}
-
-.riddle-box {
-    background: #222;
-    color: var(--gold);
-    padding: 12px;
-    text-align: center;
-    border-radius: 6px;
-    font-family: monospace;
-    font-size: 1.2rem;
-    margin: 15px 0;
-    letter-spacing: 2px;
-}
-
-/* Фінальний екран та зібрані підказки */
-.collected-hints {
+.interactive-lock {
     display: flex;
     justify-content: center;
     gap: 15px;
     margin: 20px 0;
 }
 
-.hint-digit {
-    background: var(--light-green);
-    color: white;
-    width: 45px;
-    height: 45px;
+.lock-digit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #780000;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.lock-digit span {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 6px 0;
+    color: #ffd700;
+}
+
+.lock-digit button {
+    background: #1b4d36;
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    padding: 5px 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.lock-digit button:hover { background: #276e4d; }
+
+/* Кнопки */
+button, .btn-next {
+    padding: 12px 26px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-check {
+    background: #d62828;
+    color: #fff;
+    border: 2px solid #ffd700;
+}
+.btn-check:hover {
+    background: #f03232;
+    transform: scale(1.04);
+}
+
+.btn-next {
+    background: linear-gradient(90deg, #1e8449, #2ecc71);
+    color: #fff;
+    border: 2px solid #ffd700;
+    margin-top: 18px;
+    font-size: 19px;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.7);
+}
+.btn-next:hover {
+    transform: scale(1.05);
+}
+
+#lock-message {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.hidden { display: none !important; }
+
+/* Модальне вікно */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.82);
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    font-weight: bold;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 10;
 }
 
-.win-card {
+.modal-content {
+    background: linear-gradient(160deg, #16422e, #590b11);
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 92%;
+    border: 3px solid #ffd700;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.35);
+}
+
+.modal-decor {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 16px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #ffd700;
+}
+
+.modal-content h2 { color: #ffd700; margin-bottom: 15px; font-size: 22px; }
+.modal-content p { margin-bottom: 18px; font-size: 17px; line-height: 1.5; }
+
+input[type="text"] {
+    width: 82%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #ffd700;
+    background: #fff8e7;
+    color: #2b090c;
+    font-weight: bold;
+    margin-bottom: 16px;
     text-align: center;
 }
 
-.bell-icon {
-    font-size: 4rem;
-    margin: 15px 0;
-    animation: ring 1s infinite alternate;
-}
+.modal-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-submit { background: #2ecc71; color: #0b2b1d; border: 2px solid #fff; }
+.btn-hint { background: #ffd700; color: #3d0c11; border: 2px solid #fff; }
 
-@keyframes ring {
-    0% { transform: rotate(-15deg); }
-    100% { transform: rotate(15deg); }
-}
-
-.wish {
+.hint {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border-left: 4px solid #ffd700;
+    border-radius: 6px;
     font-style: italic;
-    color: var(--accent-green);
-    font-weight: 600;
-    margin: 15px 0;
+    color: #ffeaa7;
 }
-/* Інтерактивні кульки та слоти сейфа */
-.hint-digit {
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s, opacity 0.2s;
+
+.feedback { margin-top: 12px; font-weight: bold; font-size: 16px; }
+
+/* Сніжинки */
+.snowflake {
+    position: fixed;
+    top: -15px;
+    color: white;
     user-select: none;
-    border: 2px solid var(--gold);
-}
-
-.hint-digit:hover {
-    transform: scale(1.15);
-    background: var(--primary-red);
-}
-
-.hint-digit.used {
-    opacity: 0.35;
     pointer-events: none;
-    transform: scale(0.9);
+    z-index: 1;
+    animation: fall linear infinite;
 }
 
-.safe-slots {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 20px 0;
+@keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
 }
 
-.slot {
-    width: 55px;
-    height: 65px;
-    background: #1a1a1a;
-    color: var(--gold);
-    border: 2px solid var(--gold);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    font-weight: 700;
-    font-family: monospace;
-    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
-}
-
-.safe-controls {
-    display: flex;
-    gap: 12px;
-}
-
-.btn-reset {
-    background: #555;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-.btn-reset:hover {
-    background: #333;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+@media (max-width: 600px) {
+    .corner-decor { display: none; }
 }
