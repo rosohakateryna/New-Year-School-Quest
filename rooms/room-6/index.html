@@ -1,23 +1,505 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кімната №6</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новорічне розслідування 🎄</title>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#071e2d,#10583f,#092c29);
+ color:white;
+ text-align:center;
+ min-height:100vh;
+}
+
+.container {
+ max-width:850px;
+ margin:20px auto;
+ padding:25px;
+ background:#ffffff15;
+ border:2px solid #eacb73;
+ border-radius:22px;
+}
+
+h1,h2 {color:#ffdc80}
+p {font-size:18px;line-height:1.6}
+
+.clue {
+ background:#fff0c4;
+ color:#49351c;
+ padding:20px;
+ border-radius:15px;
+ margin:15px 0;
+ font-size:18px;
+ line-height:1.6;
+}
+
+button {
+ background:#bd2929;
+ color:white;
+ border:2px solid #ffdc80;
+ border-radius:12px;
+ padding:13px 20px;
+ margin:7px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button:hover {background:#e44b4b}
+
+input {
+ padding:13px;
+ border-radius:10px;
+ border:2px solid #eacb73;
+ font-size:18px;
+ width:85%;
+ max-width:400px;
+ margin:10px;
+}
+
+.students {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:12px;
+}
+
+.student {
+ background:white;
+ color:#174534;
+ border-radius:13px;
+ padding:12px;
+}
+
+.face {font-size:42px}
+.student p {font-size:14px}
+
+.evidence {
+ padding:15px;
+ background:#164c3b;
+ border:1px solid #eacb73;
+ border-radius:12px;
+ margin:10px 0;
+ text-align:left;
+}
+
+.choice {
+ display:block;
+ width:90%;
+ max-width:450px;
+ margin:10px auto;
+}
+
+.result {
+ font-size:19px;
+ margin:15px;
+ color:#ffdc80;
+}
+
+.section {
+ margin-top:30px;
+ padding-top:20px;
+ border-top:2px solid #eacb73;
+}
+
+</style>
 </head>
+
 <body>
-  <main>
-    <h1>Кімната №6</h1>
-    <!-- Замініть вступ і загадку своєю історією. -->
-    <p>На дверях висить записка від завгоспа. Розв’яжіть загадку, щоб відкрити двері.</p>
-    <form id="lock">
-      <label for="answer">Скільки місяців у році мають 28-й день?</label>
-      <input id="answer" name="answer" inputmode="numeric" autocomplete="off" required>
-      <button type="submit">Перевірити</button>
-    </form>
-    <p id="feedback" role="status"></p>
-  </main>
+
+<div class="container">
+
+<h1>🎄 НОВОРІЧНЕ РОЗСЛІДУВАННЯ</h1>
+<h2>Справа про викрадений дзвоник</h2>
+
+<div class="clue">
+🎅 Надзвичайна ситуація!
+
+Чарівний дзвоник Діда Мороза зник!
+
+П'ятеро учнів залишалися в класі.
+Один із них приховав дзвоник і намагався
+відволікти всіх під час уроку.
+
+Щоб розкрити справу, потрібно пройти
+п'ять складних випробувань.
+</div>
+
+<!-- ПІДОЗРЮВАНІ -->
+
+<div class="section">
+
+<h2>🕵️ П'ЯТЕРО ПІДОЗРЮВАНИХ</h2>
+
+<p>Уважно ознайомтеся з характеристиками кожного учня.</p>
+
+<div class="students">
+
+<div class="student">
+<div class="face">👦</div>
+<h3>Артем</h3>
+<p>📍 Перша парта</p>
+<p>🎒 Червоний рюкзак</p>
+<p>📚 Читає книжки</p>
+</div>
+
+<div class="student">
+<div class="face">👧</div>
+<h3>Софія</h3>
+<p>📍 Друга парта</p>
+<p>🎒 Рожевий рюкзак</p>
+<p>📖 Любить математику</p>
+</div>
+
+<div class="student">
+<div class="face">👦</div>
+<h3>Максим</h3>
+<p>📍 Третя парта</p>
+<p>🎒 Синій рюкзак</p>
+<p>🎨 Малює в зошиті</p>
+<p>✏️ Має кольорові олівці</p>
+</div>
+
+<div class="student">
+<div class="face">👧</div>
+<h3>Анна</h3>
+<p>📍 Четверта парта</p>
+<p>🎒 Жовтий рюкзак</p>
+<p>📝 Виконує вправи</p>
+</div>
+
+<div class="student">
+<div class="face">👦</div>
+<h3>Данило</h3>
+<p>📍 П'ята парта</p>
+<p>🎒 Зелений рюкзак</p>
+<p>📚 Розв'язує задачі</p>
+</div>
+
+</div>
+</div>
+
+<!-- ЗАВДАННЯ 1 -->
+
+<div class="section">
+
+<h2>🔐 ЗАВДАННЯ 1. ТАЄМНИЙ ШИФР</h2>
+
+<div class="clue">
+У листі Діда Мороза написано:
+
+<h2 style="color:#49351c">
+17 – 1 – 15 – 22 – 11 – 17
+</h2>
+
+Кожне число відповідає порядковому номеру
+літери в українському алфавіті.
+
+Підказка: використовуйте алфавіт із літерою Ґ.
+</div>
+
+<p>Яке ім'я зашифровано?</p>
+
+<input id="a1" placeholder="Введіть ім'я">
+
+<br>
+
+<button onclick="answer('a1','максим','r1')">
+Перевірити відповідь
+</button>
+
+<div id="r1" class="result"></div>
+
+</div>
+
+<!-- ЗАВДАННЯ 2 -->
+
+<div class="section">
+
+<h2>🧩 ЗАВДАННЯ 2. ЛОГІЧНИЙ ЛАНЦЮЖОК</h2>
+
+<div class="clue">
+Дід Мороз залишив три твердження:
+
+<br><br>
+
+1. Підозрюваний сидить не на першій,
+другій або п'ятій парті.
+
+<br><br>
+
+2. Його рюкзак синього кольору.
+
+<br><br>
+
+3. Він часто малює замість того,
+щоб слухати вчителя.
+</div>
+
+<p>Хто відповідає всім трьом ознакам?</p>
+
+<button class="choice" onclick="wrong('r2')">Артем</button>
+<button class="choice" onclick="wrong('r2')">Софія</button>
+<button class="choice" onclick="answerButton('r2')">Максим</button>
+<button class="choice" onclick="wrong('r2')">Анна</button>
+<button class="choice" onclick="wrong('r2')">Данило</button>
+
+<div id="r2" class="result"></div>
+
+</div>
+
+<!-- ЗАВДАННЯ 3 -->
+
+<div class="section">
+
+<h2>❄️ ЗАВДАННЯ 3. МАТЕМАТИЧНИЙ КОД</h2>
+
+<div class="clue">
+Щоб відкрити скриньку з доказами,
+розв'яжіть приклади:
+
+<br><br>
+
+(8 × 4) − 29 = ?
+
+<br>
+(36 ÷ 6) + 17 = ?
+
+<br>
+(7 × 5) − 26 = ?
+
+<br><br>
+
+Додайте всі три результати.
+</div>
+
+<p>Яке число ви отримали?</p>
+
+<input id="a3" type="number" placeholder="Введіть число">
+
+<br>
+
+<button onclick="answer('a3','35','r3')">
+Відкрити скриньку
+</button>
+
+<div id="r3" class="result"></div>
+
+</div>
+
+<!-- ЗАВДАННЯ 4 -->
+
+<div class="section">
+
+<h2>🕵️ ЗАВДАННЯ 4. СВІДЧЕННЯ</h2>
+
+<div class="clue">
+Троє учнів залишили свідчення:
+
+<br><br>
+
+<strong>Артем:</strong>
+«Порушник сидить за третьою партою».
+
+<br><br>
+
+<strong>Софія:</strong>
+«Порушник має синій рюкзак».
+
+<br><br>
+
+<strong>Данило:</strong>
+«Порушник сидить за п'ятою партою».
+
+<br><br>
+
+Відомо, що перші два свідчення правдиві,
+а третє — неправдиве.
+</div>
+
+<p>Чиї свідчення допомогли знайти порушника?</p>
+
+<button class="choice" onclick="wrong('r4')">Лише Артема</button>
+
+<button class="choice" onclick="wrong('r4')">Лише Софії</button>
+
+<button class="choice" onclick="answerButton('r4')">
+Артема та Софії
+</button>
+
+<button class="choice" onclick="wrong('r4')">
+Данила та Артема
+</button>
+
+<div id="r4" class="result"></div>
+
+</div>
+
+<!-- ЗАВДАННЯ 5 -->
+
+<div class="section">
+
+<h2>🎁 ЗАВДАННЯ 5. ОСТАННЯ ТАЄМНИЦЯ</h2>
+
+<div class="clue">
+На дошці з'явився останній напис:
+
+<br><br>
+
+«Шукай там, де народжуються малюнки,
+але не шукай у підручниках.
+
+Дзвінок захований серед кольорових олівців».
+</div>
+
+<p>Який предмет потрібно перевірити?</p>
+
+<button class="choice" onclick="wrong('r5')">
+Підручник
+</button>
+
+<button class="choice" onclick="wrong('r5')">
+Шкільний щоденник
+</button>
+
+<button class="choice" onclick="answerButton('r5')">
+Пенал із кольоровими олівцями
+</button>
+
+<div id="r5" class="result"></div>
+
+</div>
+
+<!-- ФІНАЛ -->
+
+<div class="section">
+
+<h2>🏆 ФІНАЛЬНЕ РОЗСЛІДУВАННЯ</h2>
+
+<div class="clue">
+Усі докази зібрані!
+</div>
+
+<div class="evidence">
+✔ Підозрюваний сидить за третьою партою.
+</div>
+
+<div class="evidence">
+✔ Має синій рюкзак.
+</div>
+
+<div class="evidence">
+✔ Малює замість того, щоб слухати вчителя.
+</div>
+
+<div class="evidence">
+✔ Має кольорові олівці, серед яких захований дзвоник.
+</div>
+
+<p>Хто викрав чарівний дзвоник?</p>
+
+<button onclick="finalAnswer()">👦 Максим</button>
+<button onclick="wrong('rf')">👦 Артем</button>
+<button onclick="wrong('rf')">👧 Софія</button>
+<button onclick="wrong('rf')">👧 Анна</button>
+<button onclick="wrong('rf')">👦 Данило</button>
+
+<div id="rf" class="result"></div>
+
+</div>
+
+<!-- ПЕРЕМОГА -->
+
+<div id="win" class="section" style="display:none">
+
+<h1>🎉 СПРАВУ РОЗКРИТО! 🎉</h1>
+
+<p style="font-size:65px">🎅🔔🎄</p>
+
+<h2>Це був Максим!</h2>
+
+<div class="clue">
+Усі докази збіглися!
+
+Саме Максим сидить за третьою партою,
+має синій рюкзак і малює на уроках.
+
+Чарівний дзвоник знайшли серед
+його кольорових олівців!
+</div>
+
+<h2>✨ Новорічне диво врятовано! ✨</h2>
+
+<p>
+Дід Мороз дякує вам за чудове розслідування!
+Максим обіцяє бути уважнішим на уроках.
+</p>
+
+<button onclick="location.reload()">
+Пройти квест ще раз 🔄
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Неправильна відповідь
+function wrong(id) {
+ document.getElementById(id).innerText =
+ '❄️ Неправильно! Перечитайте умову та спробуйте ще раз.';
+}
+
+// Перевірка текстової та числової відповіді
+function answer(inputId,correct,feedback) {
+
+ let value = document.getElementById(inputId)
+ .value.trim().toLowerCase();
+
+ if(value === correct.toLowerCase()) {
+
+   document.getElementById(feedback).innerText =
+   '🎉 Правильно! Доказ знайдено!';
+
+ } else {
+
+   wrong(feedback);
+
+ }
+
+}
+
+// Перевірка варіантів відповіді
+function answerButton(feedback) {
+
+ document.getElementById(feedback).innerText =
+ '🎉 Правильно! Ви знайшли новий доказ!';
+
+}
+
+// Фінальна відповідь
+function finalAnswer() {
+
+ document.getElementById('rf').innerText =
+ '🏆 Правильно! Ви розкрили справу!';
+
+ document.getElementById('win').style.display = 'block';
+
+ document.getElementById('win').scrollIntoView({
+   behavior:'smooth',
+   block:'center'
+ });
+
+}
+
+</script>
+
 </body>
 </html>
