@@ -1,131 +1,166 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Room 5: Новорічна Квест-Кімната</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Останній дзвінок Різдва</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="snow"></div>
 
-  <canvas id="snow-canvas"></canvas>
-  <div class="garland" aria-hidden="true"></div>
-
-  <main class="game-wrapper">
-    <header class="hud">
-      <div class="hud-left">
-        <span class="room-tag">🎄 ROOM 5 • ESCAPE QUEST</span>
-        <h1>Замкнена Майстерня Санти</h1>
+  <header class="topbar">
+    <div class="brand">❄️ ЗИМОВИЙ КВЕСТ</div>
+    <div class="progress-wrap">
+      <span id="progressText">Завдання 0 із 4</span>
+      <div class="progress">
+        <div id="progressBar"></div>
       </div>
+    </div>
+  </header>
 
-      <div class="hud-right">
-        <div class="timer-box">⏳ <span id="timer">10:00</span></div>
-        <button id="hint-btn" type="button" class="btn btn-outline">💡 Підказка</button>
-      </div>
-    </header>
+  <main class="container">
 
-    <section class="room-scene">
-      <p class="story-line" id="story-text">
-        Двері Room 5 зачинилися на кодовий замок! Оглянь предмети в кімнаті, знайди 3 цифри коду та відкрий вихід.
+    <section class="hero" id="intro">
+      <div class="eyebrow">НОВОРІЧНА СПЕЦОПЕРАЦІЯ</div>
+
+      <h1>Останній дзвінок<br><span>Різдва</span></h1>
+
+      <p class="lead">
+        До опівночі залишилося зовсім мало часу.
+        Школу замело снігом, двері заблоковано,
+        а святковий механізм зупинився.
       </p>
 
-      <div class="objects-grid">
-        <button type="button" class="room-obj" data-obj="fireplace">
-          <span class="obj-icon">🔥</span>
-          <span class="obj-name">Старий Камін</span>
-          <span class="obj-status" id="status-fireplace">Не оглянуто</span>
-        </button>
-
-        <button type="button" class="room-obj" data-obj="tree">
-          <span class="obj-icon">🎄</span>
-          <span class="obj-name">Новорічна Ялинка</span>
-          <span class="obj-status" id="status-tree">Не оглянуто</span>
-        </button>
-
-        <button type="button" class="room-obj" data-obj="chest">
-          <span class="obj-icon">🎁</span>
-          <span class="obj-name">Замкнена Скриня</span>
-          <span class="obj-status" id="status-chest">Потрібен ключ</span>
-        </button>
-
-        <button type="button" class="room-obj" data-obj="clock">
-          <span class="obj-icon">🕰️</span>
-          <span class="obj-name">Старовинний Годинник</span>
-          <span class="obj-status" id="status-clock">Не оглянуто</span>
-        </button>
-
-        <button type="button" class="room-obj" data-obj="letter">
-          <span class="obj-icon">📜</span>
-          <span class="obj-name">Записка Кондуктора</span>
-          <span class="obj-status" id="status-letter">Не оглянуто</span>
-        </button>
-
-        <button type="button" class="room-obj door-obj" data-obj="door">
-          <span class="obj-icon">🚪</span>
-          <span class="obj-name">Вихід із Room 5</span>
-          <span class="obj-status" id="status-door">Замкнено (3 цифри)</span>
-        </button>
+      <div class="story-card">
+        <div class="story-icon">🎄</div>
+        <div>
+          <h2>Ваша місія</h2>
+          <p>
+            Ви — команда вчителів, яка залишилася після
+            святкового концерту. Щоб відчинити головні
+            двері, потрібно пройти чотири випробування,
+            знайти код різдвяного механізму та запустити його.
+          </p>
+        </div>
       </div>
 
-      <div class="bottom-panel">
-        <div class="panel-box">
-          <h3>🎒 Інвентар</h3>
-          <div id="inventory-list" class="inventory-items">
-            <span class="empty-note">Поки порожньо — натискай на предмети в кімнаті</span>
-          </div>
-        </div>
+      <div class="rules">
+        <strong>Правила:</strong>
+        <ul>
+          <li>Розв'язуйте завдання по черзі.</li>
+          <li>Наступна кімната відкриється після правильної відповіді.</li>
+          <li>Відповіді вводьте без зайвих символів.</li>
+          <li>Використовуйте підказки, якщо виникнуть труднощі.</li>
+        </ul>
+      </div>
 
-        <div class="panel-box">
-          <h3>📓 Знайдені підказки до коду</h3>
-          <ul id="clues-log" class="clues-log">
-            <li>1-ша цифра: ще не знайдено</li>
-            <li>2-га цифра: ще не знайдено</li>
-            <li>3-тя цифра: ще не знайдено</li>
-          </ul>
+      <button class="primary" id="startBtn">
+        Розпочати квест →
+      </button>
+    </section>
+
+    <section class="game hidden" id="game">
+
+      <div class="room-heading">
+        <div>
+          <div class="eyebrow" id="roomEyebrow">КІМНАТА 1</div>
+          <h2 id="roomTitle">Таємниця святкової зали</h2>
         </div>
+        <div class="room-icon" id="roomIcon">🕯️</div>
+      </div>
+
+      <div class="room-layout">
+
+        <article class="puzzle-card">
+          <div class="puzzle-label">ВАШЕ ЗАВДАННЯ</div>
+
+          <div id="puzzleContent"></div>
+
+          <div class="answer-area">
+            <label for="answerInput">Ваша відповідь</label>
+
+            <div class="answer-row">
+              <input
+                id="answerInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Введіть відповідь..."
+              >
+
+              <button class="primary" id="checkBtn">
+                Перевірити
+              </button>
+            </div>
+
+            <p class="feedback" id="feedback"></p>
+          </div>
+
+          <div class="actions">
+            <button class="secondary" id="hintBtn">
+              💡 Отримати підказку
+            </button>
+
+            <span id="hintCount">Підказки: 0/2</span>
+          </div>
+
+          <div class="hint-box hidden" id="hintBox"></div>
+        </article>
+
+        <aside class="side-card">
+          <div class="side-icon">🔐</div>
+          <h3>Щоденник охоронця</h3>
+
+          <p id="diaryText">
+            «Не довіряй першому враженню.
+            У кожній кімнаті є деталь, яку легко не помітити».
+          </p>
+
+          <div class="seal">✦ ✦ ✦</div>
+
+          <p class="small">
+            Звертайте увагу на кожну умову.
+            Усі вони важливі.
+          </p>
+        </aside>
+
       </div>
     </section>
+
+    <section class="ending hidden" id="ending">
+
+      <div class="ending-icon">🎆</div>
+      <div class="eyebrow">МІСІЮ ВИКОНАНО</div>
+
+      <h2>Школу врятовано!</h2>
+
+      <p>
+        Різдвяний механізм знову працює,
+        замки відчинилися, а в коридорах
+        засяяли святкові вогники.
+      </p>
+
+      <div class="final-note">
+        «Справжнє диво створюють ті,
+        хто не здається перед складними загадками».
+      </div>
+
+      <p class="congrats">
+        Вітаємо! Ви успішно вибралися зі школи. 🎄
+      </p>
+
+      <button class="secondary" id="restartBtn">
+        Пройти квест ще раз ↻
+      </button>
+
+    </section>
+
   </main>
 
-  <!-- Модальне вікно взаємодії з предметом -->
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button id="close-modal" type="button" class="close-x" aria-label="Закрити">✕</button>
-      <div id="modal-icon" class="modal-icon">🔍</div>
-      <h2 id="modal-title"></h2>
-      <p id="modal-desc" class="modal-desc"></p>
-
-      <div id="modal-puzzle" class="modal-puzzle hidden">
-        <input type="text" id="puzzle-answer" placeholder="Введи відповідь..." autocomplete="off" />
-        <button id="puzzle-submit" type="button" class="btn btn-gold">Перевірити</button>
-      </div>
-
-      <div id="door-lock" class="door-lock hidden">
-        <div class="code-row">
-          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Перша цифра" />
-          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Друга цифра" />
-          <input type="text" maxlength="1" class="code-digit" inputmode="numeric" aria-label="Третя цифра" />
-        </div>
-        <button id="unlock-door-btn" type="button" class="btn btn-gold">🔓 Відкрити двері</button>
-      </div>
-
-      <p id="modal-feedback" class="modal-feedback"></p>
-    </div>
-  </div>
-
-  <!-- Екран перемоги -->
-  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card win-card">
-      <div class="modal-icon">🎉</div>
-      <h2>Кімната №5 пройдена!</h2>
-      <p id="win-text" class="modal-desc"></p>
-      <a href="../../room8/index.html" class="btn btn-gold">До кімнати №8 →</a>
-      <button id="restart-game-btn" type="button" class="btn btn-gold">🔄 Зіграти ще раз</button>
-    </div>
-  </div>
+  <footer>
+    Новорічний квест • Кімната 5 • Гарних свят! ✨
+  </footer>
 
   <script src="script.js"></script>
 </body>
