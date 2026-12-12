@@ -1,0 +1,304 @@
+// Сетка 9x9 с пересекающимися 5 новогодними словами:
+// 1 (горизонтально, строка 1): Ё Л К А
+// 2 (вертикально, столбец 4): М О Р О З (пересекается с ЁЛКА на букве О? Нет, М-О-Р-О-З пересекает СНЕГОВИК на О и САЛЮТ на О? Сделаем точные пересечения!)
+
+/*
+  Точная сетка 9x9:
+  Строка 0: . . . М . . . . .   (2. МОРОЗ вниз: [0,3]=М, [1,3]=О, [2,3]=Р, [3,3]=О, [4,3]=З)
+  Строка 1: . Ё Л О Ч К А . . -> сделаем 4 буквы: Ё Л К А на строке 1, пересекается по К?
+  Проверим пересечения:
+  - Слово 1 (гор, строка 1, кол 1..4): Ё Л К А -> [1,3] = К (не подходит для МОРОЗ).
+  Сделаем идеально согласованную сетку:
+  - Слово 2 (верт, кол 3, стр 0..4): М О Р О З
+      [0,3]=М
+      [1,3]=О
+      [2,3]=Р
+      [3,3]=О
+      [4,3]=З
+  - Слово 1 (гор, стр 0, кол 3..6): М О Р О З? Нет, надо ЁЛКА (4 буквы):
+      Пусть Ё Л К А будет на стр 2, кол 0..3: Ё Л К А? Нет, [2,3]=Р.
+      Пусть Ё Л К А будет на стр 1, кол 2..5: Ё [1,2], О [1,3] -> не подходит.
+      Поставим Ё Л К А на стр 3, кол 2..5: Л О С Ь? Нет!
+      Давайте просто:
+      1) Ё Л К А (гор, стр 1, кол 0..3): Ё[1,0] Л[1,1] К[1,2] А[1,3]
+      2) М О Р О З (верт, кол 2, стр 0..4) — пересечение на К? Нет, О!
+         Значит 1) Ё Л К А на стр 1, кол 0..3 -> [1,3]='А'.
+         А 4) М А Н Д А Р И Н (верт, кол 3, стр 0..7):
+            [0,3]='М'
+            [1,3]='А'  <-- пересекается с Ё Л К [А]!
+            [2,3]='Н'
+            [3,3]='Д'
+            [4,3]='А'
+            [5,3]='Р'
+            [6,3]='И'
+            [7,3]='Н'
+      3) С Н Е Г О В И К (гор, стр 5, кол 0..7):
+            [5,0]='С'
+            [5,1]='Н'
+            [5,2]='Е'
+            [5,3]='Г' -> не Р! Сдвинем СНЕГОВИК на кол 1..8:
+            [5,1]='С', [5,2]='Н', [5,3]='Е' -> нет, в МАНДАРИН [5,3]='Р'.
+            В слове СНЕГОВИК нет 'Р', зато есть 'И' ([6,3]='И')!
+            Поставим 3) С Н Е Г О В И К на стр 6, кол 0..7:
+            [6,0]='С', [6,1]='Н', [6,2]='Е', [6,3]='Г'? Нет, 'И' предпоследняя!
+            Сдвинем влево: если [6,3]='И', то слово начнется за пределами сетки.
+            Поставим МАНДАРИН в столбец 6 (стр 0..7)!
+            Тогда:
+            - 4) М А Н Д А Р И Н (верт, кол 6, стр 0..7):
+              [0,6]='М', [1,6]='А', [2,6]='Н', [3,6]='Д', [4,6]='А', [5,6]='Р', [6,6]='И', [7,6]='Н'
+            - 1) Ё Л К А (гор, стр 1, кол 3..6):
+              [1,3]='Ё', [1,4]='Л', [1,5]='К', [1,6]='А' (пересечение на 'А'!)
+            - 3) С Н Е Г О В И К (гор, стр 6, кол 0..7):
+              [6,0]='С', [6,1]='Н', [6,2]='Е', [6,3]='Г', [6,4]='О', [6,5]='В', [6,6]='И', [6,7]='К' (пересечение на 'И'!)
+            - 2) М О Р О З (верт, кол 4, стр 3..7):
+              [3,4]='М', [4,4]='О', [5,4]='Р', [6,4]='О', [7,4]='З' (пересечение со СНЕГОВИК на 'О' в [6,4]!)
+            - 5) С А Л Ю Т (гор, стр 4, кол 4..8):
+              [4,4]='С'? Нет, [4,4]='О'.
+              Поставим 5) С А Л Ю Т на стр 3, кол 3..7:
+              [3,3]='С', [3,4]='А'? Нет, [3,4]='М'.
+              Поставим 5) С А Л Ю Т на стр 4, кол 2..6:
+              [4,2]='С', [4,3]='А', [4,4]='Л'? Нет, [4,4]='О'.
+              Сделаем 5) С А Л Ю Т на стр 7, кол 4..8: [7,4]='З'.
+              А если 5) С А Л Ю Т на стр 4, кол 5..9 (расширим сетку до 10 колонок!):
+              [4,5]='С', [4,6]='А', [4,7]='Л', [4,8]='Ю', [4,9]='Т' (пересечение с МАНДАРИН на 'А' в [4,6]!)
+*/
+
+const ROWS = 8;
+const COLS = 10;
+
+const SOLUTION = [
+  ['',  '',  '',  '',  '',  '',  'М', '',  '',  ''],
+  ['',  '',  '',  'Ё', 'Л', 'К', 'А', '',  '',  ''],
+  ['',  '',  '',  '',  '',  '',  'Н', '',  '',  ''],
+  ['',  '',  '',  '',  'М', '',  'Д', '',  '',  ''],
+  ['',  '',  '',  '',  'О', 'С', 'А', 'Л', 'Ю', 'Т'],
+  ['',  '',  '',  '',  'Р', '',  'Р', '',  '',  ''],
+  ['С', 'Н', 'Е', 'Г', 'О', 'В', 'И', 'К', '',  ''],
+  ['',  '',  '',  '',  'З', '',  'Н', '',  '',  '']
+];
+
+const NUMBERS = {
+  '1-3': '1', // ЁЛКА
+  '3-4': '2', // МОРОЗ
+  '6-0': '3', // СНЕГОВИК
+  '0-6': '4', // МАНДАРИН
+  '4-5': '5'  // САЛЮТ
+};
+
+let attempts = 5;
+let hintsLeft = 2;
+let secondsLeft = 600; // 10 минут
+let timerInterval = null;
+const inputsMap = {};
+
+const gridEl = document.getElementById('crossword-grid');
+const heartsEl = document.getElementById('hearts');
+const attemptsTextEl = document.getElementById('attempts-text');
+const timerEl = document.getElementById('timer');
+const dispatchMsgEl = document.getElementById('dispatch-msg');
+const hintBtn = document.getElementById('hint-btn');
+const hintsLeftEl = document.getElementById('hints-left');
+const hintTextEl = document.getElementById('hint-text');
+const checkBtn = document.getElementById('check-btn');
+const gameScreen = document.getElementById('game-screen');
+const winScreen = document.getElementById('win-screen');
+const restartBtn = document.getElementById('restart-btn');
+const segments = document.querySelectorAll('.seg');
+
+// Настраиваем сетку 10 колонок
+gridEl.style.gridTemplateColumns = `repeat(${COLS}, 1fr)`;
+gridEl.style.maxWidth = '430px';
+
+function buildGrid() {
+  gridEl.innerHTML = '';
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const letter = SOLUTION[r][c];
+      if (!letter) {
+        const empty = document.createElement('div');
+        empty.className = 'cell-empty';
+        gridEl.appendChild(empty);
+        continue;
+      }
+
+      const wrap = document.createElement('div');
+      wrap.className = 'cell-wrap';
+
+      const num = NUMBERS[`${r}-${c}`];
+      if (num) {
+        const badge = document.createElement('span');
+        badge.className = 'cell-num';
+        badge.textContent = num;
+        wrap.appendChild(badge);
+      }
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = 1;
+      input.className = 'cell-input';
+      input.dataset.row = r;
+      input.dataset.col = c;
+
+      input.addEventListener('input', (e) => {
+        e.target.classList.remove('wrong');
+        e.target.value = e.target.value.replace(/[^а-яА-ЯёЁ]/g, '').toUpperCase();
+        updateProgressSegments();
+      });
+
+      inputsMap[`${r}-${c}`] = input;
+      wrap.appendChild(input);
+      gridEl.appendChild(wrap);
+    }
+  }
+}
+
+function updateHearts() {
+  const full = '❤️'.repeat(Math.max(0, attempts));
+  const empty = '🖤'.repeat(Math.max(0, 5 - attempts));
+  heartsEl.textContent = full + empty;
+  attemptsTextEl.textContent = `(${attempts}/5)`;
+}
+
+function updateProgressSegments() {
+  const words = [
+    [[1,3],[1,4],[1,5],[1,6]], // 1. ЁЛКА
+    [[3,4],[4,4],[5,4],[6,4],[7,4]], // 2. МОРОЗ
+    [[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[6,7]], // 3. СНЕГОВИК
+    [[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,6],[7,6]], // 4. МАНДАРИН
+    [[4,5],[4,6],[4,7],[4,8],[4,9]] // 5. САЛЮТ
+  ];
+
+  words.forEach((coords, idx) => {
+    const isSolved = coords.every(([r, c]) => {
+      const val = (inputsMap[`${r}-${c}`].value || '').toUpperCase();
+      return val === SOLUTION[r][c];
+    });
+    segments[idx].classList.toggle('active', isSolved);
+  });
+}
+
+// Подсказки (2 штуки)
+hintBtn.addEventListener('click', () => {
+  if (hintsLeft <= 0) return;
+
+  const unsolvedKeys = Object.keys(inputsMap).filter((key) => {
+    const [r, c] = key.split('-').map(Number);
+    return (inputsMap[key].value || '').toUpperCase() !== SOLUTION[r][c];
+  });
+
+  if (unsolvedKeys.length === 0) {
+    hintTextEl.textContent = 'Все буквы уже заполнены правильно!';
+    return;
+  }
+
+  const randomKey = unsolvedKeys[Math.floor(Math.random() * unsolvedKeys.length)];
+  const [r, c] = randomKey.split('-').map(Number);
+  const input = inputsMap[randomKey];
+
+  input.value = SOLUTION[r][c];
+  input.classList.remove('wrong');
+  input.classList.add('correct');
+
+  hintsLeft--;
+  hintsLeftEl.textContent = hintsLeft;
+  hintTextEl.textContent = `Открыта буква «${SOLUTION[r][c]}»! Осталось подсказок: ${hintsLeft}.`;
+  dispatchMsgEl.textContent = `💡 Использована подсказка. Открыта буква «${SOLUTION[r][c]}».`;
+
+  if (hintsLeft === 0) {
+    hintBtn.disabled = true;
+  }
+
+  updateProgressSegments();
+});
+
+// Проверка ответов
+checkBtn.addEventListener('click', () => {
+  let allCorrect = true;
+  let emptyCount = 0;
+
+  Object.keys(inputsMap).forEach((key) => {
+    const [r, c] = key.split('-').map(Number);
+    const input = inputsMap[key];
+    const userVal = (input.value || '').trim().toUpperCase();
+
+    if (!userVal) {
+      emptyCount++;
+      allCorrect = false;
+      input.classList.remove('correct', 'wrong');
+    } else if (userVal === SOLUTION[r][c]) {
+      input.classList.remove('wrong');
+      input.classList.add('correct');
+    } else {
+      allCorrect = false;
+      input.classList.remove('correct');
+      input.classList.add('wrong');
+    }
+  });
+
+  updateProgressSegments();
+
+  if (allCorrect) {
+    clearInterval(timerInterval);
+    document.getElementById('final-mistakes').textContent = `${5 - attempts} из 5`;
+    document.getElementById('final-time').textContent = timerEl.textContent;
+    gameScreen.classList.add('hidden');
+    winScreen.classList.remove('hidden');
+    dispatchMsgEl.textContent = '🎄 Поздравляем! Доступ ко второй комнате квеста открыт!';
+    return;
+  }
+
+  // Обработка ошибки
+  attempts--;
+  updateHearts();
+  gridEl.classList.remove('shake');
+  void gridEl.offsetWidth;
+  gridEl.classList.add('shake');
+
+  if (attempts <= 0) {
+    dispatchMsgEl.textContent = '❌ Попытки закончились! Поле сброшено — попробуйте ещё раз.';
+    setTimeout(resetGame, 1500);
+  } else if (emptyCount > 0) {
+    dispatchMsgEl.textContent = `⚠️ Заполнены не все клетки (осталось пустых: ${emptyCount}). Осталось попыток: ${attempts}.`;
+  } else {
+    dispatchMsgEl.textContent = `❌ Есть ошибки (подсвечены красным). Осталось попыток: ${attempts}.`;
+  }
+});
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      dispatchMsgEl.textContent = '⏰ Время вышло! Начинаем испытание заново.';
+      resetGame();
+      return;
+    }
+    secondsLeft--;
+    const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+    const secs = String(secondsLeft % 60).padStart(2, '0');
+    timerEl.textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+
+function resetGame() {
+  attempts = 5;
+  hintsLeft = 2;
+  secondsLeft = 600;
+  hintsLeftEl.textContent = hintsLeft;
+  hintBtn.disabled = false;
+  hintTextEl.textContent = 'Нажмите на кнопку, чтобы открыть случайную букву в кроссворде.';
+  dispatchMsgEl.textContent = '🎄 Заполните все клетки кроссворда и нажмите «Проверить ответы».';
+  winScreen.classList.add('hidden');
+  gameScreen.classList.remove('hidden');
+  updateHearts();
+  buildGrid();
+  updateProgressSegments();
+  startTimer();
+}
+
+restartBtn.addEventListener('click', resetGame);
+
+// Старт
+buildGrid();
+updateHearts();
+startTimer();
