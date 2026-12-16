@@ -126,7 +126,16 @@ document.getElementById("hintBtn")
 
   });
 
-// Перезапуск квесту
+// Перехід до кімнати 6
+
+document.getElementById("nextRoomBtn")
+  .addEventListener("click", () => {
+
+    window.location.href = "../room-6/";
+
+  });
+
+// Повторне проходження кімнати 5
 
 document.getElementById("restartBtn")
   .addEventListener("click", () => {
