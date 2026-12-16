@@ -11,61 +11,61 @@
     <!-- Підключення таблиці стилів -->
     <link rel="stylesheet" href="style.css">
     <!-- Підключення Tone.js для синтезу звукових ефектів без зовнішніх аудіофайлів -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 
     <!-- Декоративні ялинкові кульки зверху екрана -->
     <div class="top-ornaments" aria-hidden="true">
         <div class="ornament-cluster">
-            <div class="hanging-ball">
-                <div class="string" style="height: 36px;"></div>
-                <div class="ball-sphere" style="width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #ffe6a3, #b88928);"></div>
+            <div class="hanging-ball ball-1">
+                <div class="string"></div>
+                <div class="ball-sphere"></div>
             </div>
-            <div class="hanging-ball">
-                <div class="string" style="height: 58px;"></div>
-                <div class="ball-sphere" style="width: 30px; height: 30px; background: radial-gradient(circle at 30% 30%, #fda4af, #be123c);"></div>
+            <div class="hanging-ball ball-2">
+                <div class="string"></div>
+                <div class="ball-sphere"></div>
             </div>
         </div>
         <div class="ornament-cluster">
-            <div class="hanging-ball">
-                <div class="string" style="height: 52px;"></div>
-                <div class="ball-sphere" style="width: 28px; height: 28px; background: radial-gradient(circle at 30% 30%, #5eead4, #0f766e);"></div>
+            <div class="hanging-ball ball-3">
+                <div class="string"></div>
+                <div class="ball-sphere"></div>
             </div>
-            <div class="hanging-ball">
-                <div class="string" style="height: 32px;"></div>
-                <div class="ball-sphere" style="width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #ffe6a3, #b88928);"></div>
+            <div class="hanging-ball ball-4">
+                <div class="string"></div>
+                <div class="ball-sphere"></div>
             </div>
         </div>
     </div>
 
     <!-- Анімований снігопад -->
-    <canvas id="snow-canvas"></canvas>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
     <!-- Основний контейнер квесту -->
     <main class="quest-card" id="terminal">
-        
+
         <!-- Верхня панель статусу -->
         <header class="hud-pills">
             <div class="pill">
-                <span class="pill-icon">🏛️</span>
+                <span class="pill-icon" aria-hidden="true">🏛️</span>
                 <span class="pill-label">Зала:</span>
                 <span class="pill-val-loc" id="ui-location">Вчительська 2026</span>
             </div>
             <div class="pill">
-                <span class="pill-icon">✨</span>
+                <span class="pill-icon" aria-hidden="true">✨</span>
                 <span class="pill-label">Помилки:</span>
                 <span class="pill-val-charge" id="ui-charge">0</span>
             </div>
             <div class="pill">
-                <span class="pill-icon">🎄</span>
+                <span class="pill-icon" aria-hidden="true">🎄</span>
                 <span class="pill-label">До Різдва:</span>
                 <span class="pill-val-timer" id="ui-timer">10:00</span>
             </div>
         </header>
 
         <!-- Прогрес-бар для 2 станцій розігріву -->
-        <div class="progress-track" id="progress-track">
+        <div class="progress-track" id="progress-track" aria-hidden="true">
             <div class="step-dot"></div>
             <div class="step-dot"></div>
         </div>
@@ -83,7 +83,7 @@
         </section>
 
         <!-- Ігровий екран із запитаннями -->
-        <section id="game-screen" style="display: none;">
+        <section id="game-screen" class="is-hidden">
             <div class="level-header">
                 <span class="level-subtitle" id="q-step-label">СТАНЦІЯ 1 З 2</span>
                 <h2 class="level-title" id="q-title">Завантаження...</h2>
@@ -98,7 +98,7 @@
 
             <div class="options-grid" id="options-container"></div>
 
-            <div class="hint-display" id="hint-box"></div>
+            <div class="hint-display" id="hint-box" role="status" aria-live="polite"></div>
 
             <div class="actions-bar">
                 <button type="button" class="hint-btn" id="hint-btn" onclick="useHint()">
@@ -111,7 +111,7 @@
         </section>
 
         <!-- Фінальний екран із сертифікатом -->
-        <section id="end-screen" class="screen-overlay" style="display: none;">
+        <section id="end-screen" class="screen-overlay is-hidden">
             <div class="ribbon-badge">🥂 Станцію «2027 Рік» досягнуто!</div>
             <h1 class="hero-title">З Новим 2027 Роком, Колеги!</h1>
             <p class="hero-desc">
@@ -121,21 +121,24 @@
             <div class="golden-ticket">
                 <div class="ticket-header">🎫 ЗОЛОТИЙ СЕРТИФІКАТ ПЕДАГОГА — 2027</div>
                 <div class="cert-row">
-                    <span style="color: var(--text-soft);">Допущено помилок:</span>
-                    <span style="color: var(--gold-bright); font-weight: 700;" id="res-charge">0</span>
+                    <span class="cert-label">Допущено помилок:</span>
+                    <span class="cert-val-charge" id="res-charge">0</span>
                 </div>
                 <div class="cert-row">
-                    <span style="color: var(--text-soft);">Запас часу до Різдва:</span>
-                    <span style="color: #fda4af; font-weight: 700;" id="res-time">08:45</span>
+                    <span class="cert-label">Запас часу до Різдва:</span>
+                    <span class="cert-val-time" id="res-time">08:45</span>
                 </div>
                 <div class="cert-row">
-                    <span style="color: var(--text-soft);">Статус педагога:</span>
-                    <span style="color: var(--gold-primary); font-weight: 700;">Відкрито доступ до Кімнати №2</span>
+                    <span class="cert-label">Статус педагога:</span>
+                    <span class="cert-val-status">Відкрито доступ до Кімнати №2</span>
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: center;">
-                <a href="https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-2/index.html" class="gold-action-btn" id="next-room-btn" style="text-decoration: none;">
+            <div class="next-room-wrap">
+                <a href="https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-2/index.html"
+                   class="gold-action-btn next-room-link"
+                   id="next-room-btn"
+                   rel="noopener noreferrer">
                     🚪 ПЕРЕЙТИ В ДРУГУ КІМНАТУ (ROOM-2)
                 </a>
             </div>
@@ -144,7 +147,7 @@
         <!-- Нижній інформаційний рядок -->
         <footer class="telegram-banner">
             <span class="telegram-tag">🎄 ДЕПЕША 2027</span>
-            <span class="telegram-text" id="console-output">Зимовий експрес готовий до відправлення на святковий розігрів!</span>
+            <span class="telegram-text" id="console-output" role="status" aria-live="polite">Зимовий експрес готовий до відправлення на святковий розігрів!</span>
         </footer>
 
     </main>
