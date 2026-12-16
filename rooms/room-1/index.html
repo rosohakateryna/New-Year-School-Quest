@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Зимовий Експрес 2027 — Новорічний квест для вчителів</title>
+    <!-- Підключення святкових шрифтів Cormorant Garamond та Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Підключення таблиці стилів -->
     <link rel="stylesheet" href="style.css">
+    <!-- Підключення Tone.js для синтезу звукових ефектів без зовнішніх аудіофайлів -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 </head>
 <body>
 
+    <!-- Декоративні ялинкові кульки зверху екрана -->
     <div class="top-ornaments" aria-hidden="true">
         <div class="ornament-cluster">
             <div class="hanging-ball">
@@ -35,10 +39,13 @@
         </div>
     </div>
 
+    <!-- Анімований снігопад -->
     <canvas id="snow-canvas"></canvas>
 
+    <!-- Основний контейнер квесту -->
     <main class="quest-card" id="terminal">
         
+        <!-- Верхня панель статусу -->
         <header class="hud-pills">
             <div class="pill">
                 <span class="pill-icon">🏛️</span>
@@ -46,9 +53,9 @@
                 <span class="pill-val-loc" id="ui-location">Вчительська 2026</span>
             </div>
             <div class="pill">
-                <span class="pill-icon">❤️</span>
-                <span class="pill-label">Спроби:</span>
-                <span class="pill-val-charge" id="ui-charge">❤️❤️❤️❤️❤️ (5/5)</span>
+                <span class="pill-icon">✨</span>
+                <span class="pill-label">Помилки:</span>
+                <span class="pill-val-charge" id="ui-charge">0</span>
             </div>
             <div class="pill">
                 <span class="pill-icon">🎄</span>
@@ -57,29 +64,28 @@
             </div>
         </header>
 
+        <!-- Прогрес-бар для 2 станцій розігріву -->
         <div class="progress-track" id="progress-track">
-            <div class="step-dot"></div>
-            <div class="step-dot"></div>
-            <div class="step-dot"></div>
-            <div class="step-dot"></div>
             <div class="step-dot"></div>
             <div class="step-dot"></div>
         </div>
 
+        <!-- Стартовий екран -->
         <section id="start-screen" class="screen-overlay">
             <div class="ribbon-badge">🎄 Новорічна педрада 2026 → 2027</div>
             <h1 class="hero-title">Зимовий Експрес у 2027 Рік</h1>
             <p class="hero-desc">
-                Дорогі колеги! Навчальний 2026 рік добігає кінця, і попереду на нас чекає чарівна ніч та заслужені канікули. Щоб <strong>«Зимовий Експрес»</strong> доставив наш дружній колектив просто у щасливий <strong>2027 рік</strong>, пройдіть 6 святкових станцій із вчительськими загадками!
+                Дорогі колеги! Навчальний 2026 рік добігає кінця, і попереду на нас чекає чарівна ніч та заслужені канікули. Щоб <strong>«Зимовий Експрес»</strong> доставив наш дружній колектив у щасливий <strong>2027 рік</strong>, пройдіть 2 святкові зупинки для розігріву!
             </p>
             <button type="button" class="gold-action-btn" id="start-btn" onclick="startGame()">
                 ✨ ВИРУШИТИ У ПОДОРОЖ
             </button>
         </section>
 
+        <!-- Ігровий екран із запитаннями -->
         <section id="game-screen" style="display: none;">
             <div class="level-header">
-                <span class="level-subtitle" id="q-step-label">СТАНЦІЯ 1 З 6</span>
+                <span class="level-subtitle" id="q-step-label">СТАНЦІЯ 1 З 2</span>
                 <h2 class="level-title" id="q-title">Завантаження...</h2>
             </div>
 
@@ -104,18 +110,19 @@
             </div>
         </section>
 
+        <!-- Фінальний екран із сертифікатом -->
         <section id="end-screen" class="screen-overlay" style="display: none;">
             <div class="ribbon-badge">🥂 Станцію «2027 Рік» досягнуто!</div>
             <h1 class="hero-title">З Новим 2027 Роком, Колеги!</h1>
             <p class="hero-desc">
-                Усі випробування пройдено блискуче! Нехай новий рік подарує натхнення, вдячних учнів, легкі звіти та море приводів для усмішок!
+                Розігрів пройдено блискуче! Нехай новий рік подарує натхнення, вдячних учнів, легкі звіти та море приводів для усмішок!
             </p>
 
             <div class="golden-ticket">
                 <div class="ticket-header">🎫 ЗОЛОТИЙ СЕРТИФІКАТ ПЕДАГОГА — 2027</div>
                 <div class="cert-row">
                     <span style="color: var(--text-soft);">Допущено помилок:</span>
-                    <span style="color: var(--gold-bright); font-weight: 700;" id="res-charge">0 з 5</span>
+                    <span style="color: var(--gold-bright); font-weight: 700;" id="res-charge">0</span>
                 </div>
                 <div class="cert-row">
                     <span style="color: var(--text-soft);">Запас часу до Різдва:</span>
@@ -127,23 +134,22 @@
                 </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
-                <a href="../room-2/123/index.html" class="gold-action-btn" id="next-room-btn" style="text-decoration: none;">
+            <div style="display: flex; justify-content: center;">
+                <a href="https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-2/index.html" class="gold-action-btn" id="next-room-btn" style="text-decoration: none;">
                     🚪 ПЕРЕЙТИ В ДРУГУ КІМНАТУ (ROOM-2)
                 </a>
-                <button type="button" class="sound-btn" onclick="restartGame()" style="padding: 14px 24px; font-size: 0.9rem;">
-                    🔄 Пройти заново
-                </button>
             </div>
         </section>
 
+        <!-- Нижній інформаційний рядок -->
         <footer class="telegram-banner">
             <span class="telegram-tag">🎄 ДЕПЕША 2027</span>
-            <span class="telegram-text" id="console-output">Зимовий експрес готовий до відправлення. Увага: після 5 помилок маршрут починається спочатку!</span>
+            <span class="telegram-text" id="console-output">Зимовий експрес готовий до відправлення на святковий розігрів!</span>
         </footer>
 
     </main>
 
+    <!-- Підключення логіки гри -->
     <script src="script.js"></script>
 </body>
 </html>
