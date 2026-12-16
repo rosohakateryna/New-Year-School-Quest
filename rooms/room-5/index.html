@@ -8,12 +8,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <div class="snow"></div>
 
   <header class="topbar">
     <div class="brand">❄️ ЗИМОВИЙ КВЕСТ</div>
+
     <div class="progress-wrap">
-      <span id="progressText">Завдання 0 із 4</span>
+      <span id="progressText">Завдання 0 із 1</span>
       <div class="progress">
         <div id="progressBar"></div>
       </div>
@@ -23,6 +25,7 @@
   <main class="container">
 
     <section class="hero" id="intro">
+
       <div class="eyebrow">НОВОРІЧНА СПЕЦОПЕРАЦІЯ</div>
 
       <h1>Останній дзвінок<br><span>Різдва</span></h1>
@@ -35,119 +38,188 @@
 
       <div class="story-card">
         <div class="story-icon">🎄</div>
+
         <div>
           <h2>Ваша місія</h2>
+
           <p>
             Ви — команда вчителів, яка залишилася після
-            святкового концерту. Щоб відчинити головні
-            двері, потрібно пройти чотири випробування,
-            знайти код різдвяного механізму та запустити його.
+            святкового концерту. Щоб вибратися зі школи,
+            вам потрібно розгадати останню загадку
+            та знайти правильне місце ключа.
           </p>
         </div>
       </div>
 
       <div class="rules">
         <strong>Правила:</strong>
+
         <ul>
-          <li>Розв'язуйте завдання по черзі.</li>
-          <li>Наступна кімната відкриється після правильної відповіді.</li>
-          <li>Відповіді вводьте без зайвих символів.</li>
-          <li>Використовуйте підказки, якщо виникнуть труднощі.</li>
+          <li>Уважно прочитайте всі умови загадки.</li>
+          <li>Введіть відповідь у поле.</li>
+          <li>Якщо виникнуть труднощі, скористайтеся підказками.</li>
+          <li>Після правильної відповіді двері відчиняться.</li>
         </ul>
       </div>
 
       <button class="primary" id="startBtn">
         Розпочати квест →
       </button>
+
     </section>
 
     <section class="game hidden" id="game">
 
       <div class="room-heading">
+
         <div>
-          <div class="eyebrow" id="roomEyebrow">КІМНАТА 1</div>
-          <h2 id="roomTitle">Таємниця святкової зали</h2>
+          <div class="eyebrow">ОСТАННЄ ВИПРОБУВАННЯ</div>
+          <h2>Таємниця святкової зали</h2>
         </div>
-        <div class="room-icon" id="roomIcon">🕯️</div>
+
+        <div class="room-icon">🕯️</div>
+
       </div>
 
       <div class="room-layout">
 
         <article class="puzzle-card">
+
           <div class="puzzle-label">ВАШЕ ЗАВДАННЯ</div>
 
-          <div id="puzzleContent"></div>
+          <div id="puzzleContent">
+
+            <h3>Загадка чотирьох подарунків</h3>
+
+            <p>
+              У святковій залі на полиці стоять чотири
+              подарункові коробки: синя, червона,
+              зелена та золота.
+            </p>
+
+            <p>
+              Кожна коробка займає окреме місце —
+              від 1 до 4, зліва направо.
+            </p>
+
+            <div class="clue-box">
+
+              <b>Відомо:</b>
+
+              <ol>
+                <li>
+                  Золота коробка не стоїть ані першою,
+                  ані останньою.
+                </li>
+
+                <li>
+                  Синя коробка стоїть безпосередньо
+                  перед зеленою.
+                </li>
+
+                <li>
+                  Червона коробка розташована
+                  правіше за золоту.
+                </li>
+              </ol>
+
+            </div>
+
+            <p>
+              <b>Запитання:</b> на якому місці стоїть
+              золота коробка?
+            </p>
+
+            <p>
+              Введіть лише номер місця.
+            </p>
+
+          </div>
 
           <div class="answer-area">
+
             <label for="answerInput">Ваша відповідь</label>
 
             <div class="answer-row">
+
               <input
                 id="answerInput"
                 type="text"
                 autocomplete="off"
-                placeholder="Введіть відповідь..."
+                placeholder="Введіть номер..."
               >
 
               <button class="primary" id="checkBtn">
                 Перевірити
               </button>
+
             </div>
 
             <p class="feedback" id="feedback"></p>
+
           </div>
 
           <div class="actions">
+
             <button class="secondary" id="hintBtn">
               💡 Отримати підказку
             </button>
 
             <span id="hintCount">Підказки: 0/2</span>
+
           </div>
 
           <div class="hint-box hidden" id="hintBox"></div>
+
         </article>
 
         <aside class="side-card">
+
           <div class="side-icon">🔐</div>
+
           <h3>Щоденник охоронця</h3>
 
-          <p id="diaryText">
-            «Не довіряй першому враженню.
-            У кожній кімнаті є деталь, яку легко не помітити».
+          <p>
+            «Чотири коробки приховують секрет.
+            Не поспішайте з висновками.
+            Лише уважність допоможе знайти ключ».
           </p>
 
           <div class="seal">✦ ✦ ✦</div>
 
           <p class="small">
-            Звертайте увагу на кожну умову.
-            Усі вони важливі.
+            Усі три умови важливі.
+            Не пропустіть жодної деталі!
           </p>
+
         </aside>
 
       </div>
+
     </section>
 
     <section class="ending hidden" id="ending">
 
       <div class="ending-icon">🎆</div>
+
       <div class="eyebrow">МІСІЮ ВИКОНАНО</div>
 
       <h2>Школу врятовано!</h2>
 
       <p>
-        Різдвяний механізм знову працює,
-        замки відчинилися, а в коридорах
-        засяяли святкові вогники.
+        Ви знайшли правильну коробку та отримали ключ
+        від головних дверей.
+        Замки відчинилися, а в коридорах засяяли
+        святкові вогники.
       </p>
 
       <div class="final-note">
         «Справжнє диво створюють ті,
-        хто не здається перед складними загадками».
+        хто не здається перед труднощами».
       </div>
 
       <p class="congrats">
-        Вітаємо! Ви успішно вибралися зі школи. 🎄
+        Вітаємо! Ви успішно вибралися зі школи! 🎄
       </p>
 
       <button class="secondary" id="restartBtn">
@@ -158,10 +230,15 @@
 
   </main>
 
+  <div class="authors">
+    Автори: Калугін, Кайдалов, Галстян
+  </div>
+
   <footer>
-    Новорічний квест • Кімната 5 • Гарних свят! ✨
+    Новорічний квест • Гарних свят! ✨
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
