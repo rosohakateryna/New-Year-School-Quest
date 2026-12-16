@@ -30,7 +30,7 @@ const baseQuestLevels = [
 
 const INITIAL_TIME = 10 * 60;
 const LETTERS = ["А", "Б", "В", "Г"];
-const NEXT_ROOM_URL = "https://github.com/rosohakateryna/New-Year-School-Quest/tree/main/rooms/room-2/123/index.html";
+const NEXT_ROOM_URL = "https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-2/123/index.html";
 
 let questLevels = [];
 let currentLevelIndex = 0;
