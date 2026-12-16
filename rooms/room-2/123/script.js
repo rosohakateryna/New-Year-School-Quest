@@ -1,6 +1,5 @@
 // Стан гри
 const state = {
-    step: 0,
     lives: 3,
     timeLeft: 300, // 5 хвилин
     timerInterval: null,
@@ -8,12 +7,10 @@ const state = {
     waveInterval: null,
     mistakes: 0,
     fireworksIntensity: 0.03,
-    // Стан міні-гри 2 (хвиля)
+    // Стан міні-гри (хвиля)
     userFreq: 2,
     userAmp: 20,
-    syncProgress: 0,
-    // Стан міні-гри 3 (барабани)
-    dials: [0, 0, 0]
+    syncProgress: 0
 };
 
 const screen = document.getElementById('screen');
@@ -138,7 +135,7 @@ function startTimer() {
         if (state.timeLeft <= 0) {
             clearInterval(state.timerInterval);
             clearMinigameTimers();
-            gameOver("Годинник пробив північ, а ялинка так і не засвітилася!");
+            gameOver("Годинник пробив північ, а сигнал салюту так і не налаштували!");
         }
     }, 1000);
 }
@@ -167,20 +164,19 @@ function renderIntro() {
             <h1>🎄 НОВОРІЧНИЙ КВЕСТ ВЧИТЕЛІВ 2027 🎆</h1>
             <div class="story-box">
                 <p><strong>ШАНОВНІ КОЛЕГИ, СВЯТО ПІД ЗАГРОЗОЮ!</strong></p><br>
-                <p>Святковий пульт заблоковано за 5 хвилин до півночі! Попереду <strong>3 інженерно-логічні випробування</strong>: дедуктивна комутація живлення, фазова синхронізація хвилі та кодовий сейф.</p><br>
+                <p>Радіопередавач святкового салюту збився за 5 хвилин до півночі! Щоб запустити новорічний феєрверк та відкрити шлях далі, вам потрібно синхронізувати частоту та амплітуду сигналу на осцилографі.</p><br>
                 <p style="color: var(--festive-gold);">✨ УМОВИ:</p>
                 <ul style="margin-left: 20px; margin-top: 8px; color: #d0d7de;">
-                    <li>Час на проходження: <strong>5 хвилин</strong>.</li>
-                    <li>Запас міцності: <strong>3 зірки (⭐⭐⭐)</strong>. Кожна помилка забирає <strong>1 зірку</strong> та <strong>30 секунд</strong>.</li>
+                    <li>Час на налаштування: <strong>5 хвилин</strong>.</li>
+                    <li>Запас міцності: <strong>3 зірки (⭐⭐⭐)</strong>.</li>
                 </ul>
             </div>
         </div>
-        <button class="btn-primary" onclick="startGame()">ЗАПУСТИТИ КВЕСТ! 🎇</button>
+        <button class="btn-primary" onclick="startGame()">НАЛАШТУВАТИ СИГНАЛ! 📡</button>
     `;
 }
 
 function startGame() {
-    state.step = 0;
     state.lives = 3;
     state.mistakes = 0;
     state.timeLeft = 300;
@@ -189,45 +185,8 @@ function startGame() {
     updateTimerDisplay();
     startTimer();
     launchFirework();
-    setLog("Квест запущено! Увімкніть логіку та уважність.", "log-success");
-    renderLevel();
-}
-
-function renderLevel() {
-    clearMinigameTimers();
-    if (state.step === 0) renderLogicMatrixLevel();
-    else if (state.step === 1) renderWaveSyncLevel();
-    else if (state.step === 2) renderLockLevel();
-    else victory();
-}
-
-function handleMistake(reasonText) {
-    state.lives--;
-    state.mistakes++;
-    state.timeLeft = Math.max(0, state.timeLeft - 30);
-    updateLivesDisplay();
-    updateTimerDisplay();
-
-    wrapper.classList.remove('shake');
-    void wrapper.offsetWidth;
-    wrapper.classList.add('shake');
-
-    if (state.lives <= 0) {
-        clearInterval(state.timerInterval);
-        clearMinigameTimers();
-        gameOver("Усі новорічні зірки згасли! Спробуйте ще раз.");
-    } else {
-        setLog(`${reasonText} (-1 зірка, -30 сек). Зірок: ${state.lives}`, "log-error");
-    }
-}
-
-function handleSuccess() {
-    clearMinigameTimers();
-    state.step++;
-    launchFirework();
-    setTimeout(launchFirework, 250);
-    setLog("Етап пройдено! Запущено святковий салют!", "log-success");
-    renderLevel();
+    setLog("Радіомодуль активовано! Сумістіть хвилі.", "log-success");
+    renderWaveSyncLevel();
 }
 
 function showHint(text) {
@@ -242,96 +201,21 @@ function showHint(text) {
 }
 
 // ==========================================
-// МІНІ-ГРА 1: ЛОГІЧНА КОМУТАЦІЯ ЖИВЛЕННЯ (ДЕДУКЦІЯ)
-// ==========================================
-// Правильна відповідь:
-// Канал А -> Зелений (50 Гц)
-// Канал Б -> Синій (12 В)
-// Канал В -> Червоний (220 В)
-// Канал Г -> Жовтий (24 В)
-function renderLogicMatrixLevel() {
-    locationEl.textContent = "🧩 ЕТАП 1/3: ДЕДУКТИВНА КОМУТАЦІЯ";
-
-    const optionsHTML = `
-        <option value="">-- Оберіть кабель --</option>
-        <option value="red">Червоний (220 В)</option>
-        <option value="blue">Синій (12 В)</option>
-        <option value="green">Зелений (50 Гц)</option>
-        <option value="yellow">Жовтий (24 В)</option>
-    `;
-
-    screen.innerHTML = `
-        <div>
-            <h2>ЕТАП 1. РОЗПОДІЛ КАБЕЛІВ ЖИВЛЕННЯ</h2>
-            <div class="riddle-box">
-                Підключіть 4 різні кабелі до каналів <strong>А, Б, В, Г</strong> (кожен кабель використовується <strong>рівно один раз</strong>), дотримуючись умов:<br>
-                1. <strong>Червоний (220 В)</strong> не можна підключати до крайніх каналів <strong>А</strong> та <strong>Г</strong>, і він стоїть правіше за <strong>Синій (12 В)</strong>.<br>
-                2. <strong>Зелений (50 Гц)</strong> підключено до каналу <strong>А</strong>.<br>
-                3. <strong>Жовтий (24 В)</strong> не сусідить із <strong>Синім (12 В)</strong>.
-            </div>
-            <div class="minigame-box">
-                <div class="matrix-grid">
-                    <div class="matrix-slot">
-                        <label for="slot-a">КАНАЛ А (верхівка)</label>
-                        <select id="slot-a">${optionsHTML}</select>
-                    </div>
-                    <div class="matrix-slot">
-                        <label for="slot-b">КАНАЛ Б (гірлянда)</label>
-                        <select id="slot-b">${optionsHTML}</select>
-                    </div>
-                    <div class="matrix-slot">
-                        <label for="slot-v">КАНАЛ В (прожектор)</label>
-                        <select id="slot-v">${optionsHTML}</select>
-                    </div>
-                    <div class="matrix-slot">
-                        <label for="slot-g">КАНАЛ Г (салют)</label>
-                        <select id="slot-g">${optionsHTML}</select>
-                    </div>
-                </div>
-                <button class="btn-primary" onclick="checkLogicMatrix()">ПОДАТИ НАПРУГУ ⚡</button>
-            </div>
-        </div>
-        <div>
-            <button class="btn-hint" onclick="showHint('А = Зелений. Оскільки Червоний не в А і не в Г, і він правіше Синього, то Б = Синій, В = Червоний, а Г = Жовтий.')">🎁 Підказка (-15 сек)</button>
-            <p id="hint-text" style="color: var(--festive-gold); margin-top: 10px; font-size: 0.9rem; display: none;"></p>
-        </div>
-    `;
-}
-
-function checkLogicMatrix() {
-    const a = document.getElementById('slot-a').value;
-    const b = document.getElementById('slot-b').value;
-    const v = document.getElementById('slot-v').value;
-    const g = document.getElementById('slot-g').value;
-
-    if (!a || !b || !v || !g) {
-        setLog("Оберіть кабель для кожного з чотирьох каналів!", "log-error");
-        return;
-    }
-
-    if (a === 'green' && b === 'blue' && v === 'red' && g === 'yellow') {
-        handleSuccess();
-    } else {
-        handleMistake("Коротке замикання! Перевірте логічні умови підключення.");
-    }
-}
-
-// ==========================================
-// МІНІ-ГРА 2: СИНХРОНІЗАТОР ХВИЛІ (ОСЦИЛОГРАФ)
+// СИНХРОНІЗАТОР ХВИЛІ (ОСЦИЛОГРАФ)
 // ==========================================
 function renderWaveSyncLevel() {
-    locationEl.textContent = "📡 ЕТАП 2/3: СИНХРОНІЗАЦІЯ СИГНАЛУ";
+    clearMinigameTimers();
+    locationEl.textContent = "📡 СИНХРОНІЗАЦІЯ РАДІОСИГНАЛУ";
     state.userFreq = 2;
     state.userAmp = 20;
     state.syncProgress = 0;
 
-    // Задаємо цільову частоту та амплітуду
     const targetFreq = 6;
     const targetAmp = 48;
 
     screen.innerHTML = `
         <div>
-            <h2>ЕТАП 2. НАЛАШТУВАННЯ РАДІОСИГНАЛУ САЛЮТУ</h2>
+            <h2>НАЛАШТУВАННЯ РАДІОСИГНАЛУ САЛЮТУ</h2>
             <div class="riddle-box">
                 Сумістіть <strong>блакитну хвилю</strong> з <strong>золотою еталонною хвилею</strong> за допомогою повзунків <strong>Частоти</strong> та <strong>Амплітуди</strong>. Утримуйте точний збіг, доки шкала синхронізації не заповниться до <strong>100%</strong>!
             </div>
@@ -448,65 +332,9 @@ function renderWaveSyncLevel() {
         barEl.style.width = `${state.syncProgress}%`;
 
         if (state.syncProgress >= 100) {
-            handleSuccess();
+            victory();
         }
     }, 300);
-}
-
-// ==========================================
-// МІНІ-ГРА 3: КОДОВИЙ ЗАМОК (УСКЛАДНЕНІ ЗАГАДКИ)
-// ==========================================
-// Код: [8, 3, 5]
-// 1-ша цифра: порядковий номер Оксигену в таблиці Менделєєва -> 8
-// 2-га цифра: кількість сузір'їв у назві "Великий Віз" (або кубічний корінь з 27) -> 3
-// 3-тя цифра: остання цифра числа 2^2027 (цикл 2, 4, 8, 6 -> 2027 mod 4 = 3 -> 8? Стоп: нехай буде 2^2025 -> 2, або простіше: кількість граней правильного гексаедра (куба) мінус 1 -> 5)
-function renderLockLevel() {
-    locationEl.textContent = "🔐 ЕТАП 3/3: КОДОВИЙ СЕЙФ";
-    state.dials = [0, 0, 0];
-
-    screen.innerHTML = `
-        <div>
-            <h2>ЕТАП 3. ОБЧИСЛІТЬ КОД ДЛЯ БАРАБАНІВ</h2>
-            <div class="riddle-box">
-                Розв'яжіть три короткі задачі та виставте отримані цифри на барабанах:<br>
-                • <strong>1-ша цифра:</strong> порядковий номер <strong>Оксигену (O)</strong> у періодичній системі хімічних елементів.<br>
-                • <strong>2-га цифра:</strong> значення виразу кубічний корінь із двадцяти семи.<br>
-                • <strong>3-тя цифра:</strong> кількість вершин у правильної чотирикутної піраміди.
-            </div>
-            <div class="minigame-box" style="text-align:center;">
-                <div class="dials-row">
-                    ${[0, 1, 2].map(i => `
-                        <div class="dial-box">
-                            <button class="dial-arrow" onclick="changeDial(${i}, 1)">▲</button>
-                            <div class="dial-num" id="dial-${i}">0</div>
-                            <button class="dial-arrow" onclick="changeDial(${i}, -1)">▼</button>
-                        </div>
-                    `).join('')}
-                </div>
-                <button class="btn-primary" onclick="checkLock()">ВІДКРИТИ ЗАМОК 🔓</button>
-            </div>
-        </div>
-        <div>
-            <button class="btn-hint" onclick="showHint('Оксиген — №8, кубічний корінь з 27 — це 3, а у чотирикутної піраміди 4 вершини в основі + 1 зверху = 5.')">🎁 Підказка (-15 сек)</button>
-            <p id="hint-text" style="color: var(--festive-gold); margin-top: 10px; font-size: 0.9rem; display: none;"></p>
-        </div>
-    `;
-}
-
-function changeDial(index, delta) {
-    state.dials[index] = (state.dials[index] + delta + 10) % 10;
-    const el = document.getElementById(`dial-${index}`);
-    if (el) el.textContent = state.dials[index];
-}
-
-function checkLock() {
-    const target = [8, 3, 5];
-    const ok = state.dials.every((val, idx) => val === target[idx]);
-    if (ok) {
-        handleSuccess();
-    } else {
-        handleMistake("Невірна комбінація на барабанах! Перевірте обчислення.");
-    }
 }
 
 function gameOver(reason) {
@@ -517,7 +345,7 @@ function gameOver(reason) {
             <h1 style="background: linear-gradient(90deg, #ff3355, #ff8a80); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">❄️ СПРОБА НЕ ВДАЛАСЯ ❄️</h1>
             <div class="story-box" style="border-color: var(--festive-red);">
                 <p style="font-size: 1.2rem; margin-bottom: 15px;">${reason}</p>
-                <p>Не засмучуйтеся! Спробуйте пройти квест ще раз!</p>
+                <p>Не засмучуйтеся! Спробуйте налаштувати сигнал ще раз!</p>
             </div>
             <button class="btn-primary" onclick="startGame()">СПРОБУВАТИ ЩЕ РАЗ 🎄</button>
         </div>
@@ -542,10 +370,10 @@ function victory() {
         <div style="text-align: center;">
             <h1>🎉 З НОВИМ РОКОМ, НАЙКРАЩІ ВЧИТЕЛІ! 🥂</h1>
             <div class="story-box" style="border-color: var(--festive-gold);">
-                <p style="font-size: 1.15rem; margin-bottom: 15px;">Ви розплутали комутацію, синхронізували сигнал і зламали кодовий сейф!</p>
+                <p style="font-size: 1.15rem; margin-bottom: 15px;">Ви успішно синхронізували радіосигнал та запустили святковий феєрверк!</p>
                 <p><strong>Ваш святковий результат:</strong></p>
                 <p style="color: var(--festive-green); margin-top: 8px; font-weight: bold;">
-                    Залишок часу: ${minsLeft} хв ${secsLeft} сек | Помилок: ${state.mistakes}
+                    Залишок часу: ${minsLeft} хв ${secsLeft} сек
                 </p>
                 <hr style="border-color: rgba(255,215,0,0.25); margin: 20px 0;">
                 <p style="color: var(--ice-blue); font-size: 1.1rem;">
