@@ -265,9 +265,9 @@ function renderLogicMatrixLevel() {
             <h2>ЕТАП 1. РОЗПОДІЛ КАБЕЛІВ ЖИВЛЕННЯ</h2>
             <div class="riddle-box">
                 Підключіть 4 різні кабелі до каналів <strong>А, Б, В, Г</strong> (кожен кабель використовується <strong>рівно один раз</strong>), дотримуючись умов:<br>
-                1. <strong>Червоний (220 В)</strong> не можна підключати до крайніх каналів <strong>А</strong> та <strong>Г</strong>, і він стоїть правіше за <strong>Синій (12 В)</strong>.<br>
-                2. <strong>Зелений (50 Гц)</strong> підключено до каналу <strong>А</strong>.<br>
-                3. <strong>Жовтий (24 В)</strong> не сусідить із <strong>Синім (12 В)</strong>.
+1. <strong>Червоний (220 В)</strong> не можна підключати до крайніх каналів <strong>А</strong> та <strong>Г</strong>, і він стоїть правіше за <strong>Синій (12 В)</strong>.<br>
+2. <strong>Зелений (50 Гц)</strong> підключено до каналу <strong>А</strong>.<br>
+3. <strong>Жовтий (24 В)</strong> не сусідить із <strong>Синім (12 В)</strong>.
             </div>
             <div class="minigame-box">
                 <div class="matrix-grid">
@@ -456,10 +456,6 @@ function renderWaveSyncLevel() {
 // ==========================================
 // МІНІ-ГРА 3: КОДОВИЙ ЗАМОК (УСКЛАДНЕНІ ЗАГАДКИ)
 // ==========================================
-// Код: [8, 3, 5]
-// 1-ша цифра: порядковий номер Оксигену в таблиці Менделєєва -> 8
-// 2-га цифра: кількість сузір'їв у назві "Великий Віз" (або кубічний корінь з 27) -> 3
-// 3-тя цифра: остання цифра числа 2^2027 (цикл 2, 4, 8, 6 -> 2027 mod 4 = 3 -> 8? Стоп: нехай буде 2^2025 -> 2, або простіше: кількість граней правильного гексаедра (куба) мінус 1 -> 5)
 function renderLockLevel() {
     locationEl.textContent = "🔐 ЕТАП 3/3: КОДОВИЙ СЕЙФ";
     state.dials = [0, 0, 0];
@@ -469,9 +465,9 @@ function renderLockLevel() {
             <h2>ЕТАП 3. ОБЧИСЛІТЬ КОД ДЛЯ БАРАБАНІВ</h2>
             <div class="riddle-box">
                 Розв'яжіть три короткі задачі та виставте отримані цифри на барабанах:<br>
-                • <strong>1-ша цифра:</strong> порядковий номер <strong>Оксигену (O)</strong> у періодичній системі хімічних елементів.<br>
-                • <strong>2-га цифра:</strong> значення виразу кубічний корінь із двадцяти семи.<br>
-                • <strong>3-тя цифра:</strong> кількість вершин у правильної чотирикутної піраміди.
+- <strong>1-ша цифра:</strong> порядковий номер <strong>Оксигену (O)</strong> у періодичній системі хімічних елементів.<br>
+- <strong>2-га цифра:</strong> значення виразу кубічний корінь із двадцяти семи.<br>
+- <strong>3-тя цифра:</strong> кількість вершин у правильної чотирикутної піраміди.
             </div>
             <div class="minigame-box" style="text-align:center;">
                 <div class="dials-row">
@@ -553,7 +549,7 @@ function victory() {
                     <span class="cipher-text">ПЕДАГОГІЧНА-ЕЛІТА-2027</span>
                 </p>
             </div>
-            <a href="../../rooms/room-3/index.html" class="btn-primary">До кімнати №3 →</a>
+            <a href="https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-3/index.html" target="_top" class="btn-primary">До кімнати №3 →</a>
         </div>
     `;
     setLog("З Новим роком! Нехай у 2027 році будуть лише вдячні учні та високі зарплати!", "log-success");
