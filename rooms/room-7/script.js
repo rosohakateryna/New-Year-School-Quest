@@ -1,59 +1,36 @@
 
-const input = document.getElementById("code");
+const correctCode = "134";
+
+const codeInput = document.getElementById("code");
 const message = document.getElementById("message");
 const nextRoom = document.getElementById("nextRoom");
-const button = document.getElementById("checkBtn");
-
-const correctCode = "135";
+const checkButton = document.getElementById("checkButton");
 
 function checkCode() {
+    const userCode = codeInput.value.trim();
 
-    const answer = input.value.trim();
+    if (userCode === correctCode) {
+        message.textContent = "✓ Правильна відповідь! Двері відчинено!";
+        message.style.color = "#00ff99";
 
-    if (answer === correctCode) {
+        nextRoom.hidden = false;
 
-        message.style.color = "#45e99a";
-        message.textContent =
-            "✓ ACCESS GRANTED! Двері відчинено. Вітаємо!";
-
-        nextRoom.style.display = "inline-block";
-
-        button.disabled = true;
-        input.disabled = true;
+        codeInput.disabled = true;
+        checkButton.disabled = true;
 
     } else {
+        message.textContent = "✕ Неправильний код! Спробуйте ще раз.";
+        message.style.color = "#ff4d6d";
 
-        message.style.color = "#ff6262";
-        message.textContent =
-            "✕ ACCESS DENIED! Код неправильний. Спробуйте ще раз.";
-
-        input.value = "";
-        nextRoom.style.display = "none";
-
+        nextRoom.hidden = true;
+        codeInput.value = "";
+        codeInput.focus();
     }
 }
 
-input.addEventListener("keydown", function(event) {
+// Перевірка коду клавішею Enter
+codeInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         checkCode();
     }
 });
-
-// Анімація снігу
-
-const snow = document.getElementById("snow");
-
-for (let i = 0; i < 55; i++) {
-
-    const flake = document.createElement("div");
-
-    flake.className = "snowflake";
-    flake.textContent = "❄";
-
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (8 + Math.random() * 13) + "px";
-    flake.style.animationDuration = (5 + Math.random() * 10) + "s";
-    flake.style.animationDelay = Math.random() * 8 + "s";
-
-    snow.appendChild(flake);
-}
