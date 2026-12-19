@@ -81,7 +81,7 @@ function openPuzzle(type) {
         `;
     } else if (type === 'chest') {
         title.textContent = '🎁 Кодовий Замок Скрині';
-        desc.innerHTML = 'Скриня вимагає 4-значний код.<br>Підказка на кришці: <em>«Опівнічна година (2 цифри) + Скільки місяців у році (2 цифри)»</em>.';
+        desc.innerHTML = 'Скриня вимагає 4-значний код.<br>Підказка на кришці: <em>«Година опівночі (двома цифрами у 24-годинному форматі) + Скільки місяців у році (2 цифри)»</em>.';
         area.innerHTML = `
             <input type="text" id="code-answer" class="puzzle-input" maxlength="4" placeholder="0000">
             <br>
@@ -134,12 +134,12 @@ function checkCode() {
     const code = document.getElementById('code-answer').value.trim();
     const feedback = document.getElementById('modal-feedback');
 
-    // Опівніч = 00 або 12, місяців = 12 -> приймаємо 0012 або 1212
-    if (code === '0012' || code === '1212') {
+    // У 24-годинному форматі опівніч = 00, місяців = 12 -> 0012
+    if (code === '0012') {
         solvePuzzle('chest', '🗝️ Золотий ключ', 'Клац! Скриня відчинилася, всередині лежав Золотий ключ.');
     } else {
         feedback.style.color = 'var(--bright-crimson)';
-        feedback.textContent = 'Код не підходить. Згадайте годинник та календар!';
+        feedback.textContent = 'Код не підходить. Підказка: опівніч у 24-годинному форматі — це 00.';
     }
 }
 
@@ -200,9 +200,9 @@ function tryExit() {
         clearInterval(gameState.timerInterval);
         const finalTime = document.getElementById('timer').textContent;
         title.textContent = '🎉 Вітаємо з перемогою!';
-        desc.innerHTML = `Ви успішно розгадали всі таємниці Зимового Кабінету та вибралися за <strong>${finalTime}</strong>!<br><br>З прийдешнім Новим Роком! 🥂✨`;
+        desc.innerHTML = `Кімнату №4 завершено, перейдемо до 5!<br><br>Ви успішно розгадали всі таємниці Зимового Кабінету за <strong>${finalTime}</strong>!<br>З прийдешнім Новим Роком! 🥂✨`;
         area.innerHTML = `
-            <a href="../room-5/" class="btn-action">До кімнати №5 →</a>
+            <a href="../room-5/" class="btn-action" style="text-decoration: none; display: inline-block; margin-right: 8px;">До кімнати №5 →</a>
             <button class="btn-action" onclick="location.reload()">Зіграти ще раз</button>
         `;
     }
