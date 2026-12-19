@@ -3,57 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Новорічний Квест: Розклад</title>
+    <title>Новорічний Квест: Таємниця журналу</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Сніжинки -->
     <div class="snowflakes" id="snowflakes"></div>
 
-    <div class="container">
+    <div class="chalkboard">
         <h1>🎄 Таємниця Журналу</h1>
-        
+
         <div class="story-box">
-            <p>Світлана Олександрівна в передсвятковій метушні випадково переплутала розклад на всі 6 уроків! Щоб свято відбулося, потрібно відновити правильний порядок.</p>
-            
+            <p class="story-intro">
+                Світлана Олександрівна у передсвятковій метушні випадково переплутала весь розклад на 6 уроків! Допоможіть відновити порядок, інакше канікули скасовуються.
+            </p>
+
+            <div class="character-card">
+                <div class="character-avatar">🐱🎅</div>
+                <div class="character-text">
+                    <strong>Кіт-Завгосп Мурзик (охоронець шкільного журналу):</strong>
+                    <span>«Мяу! Хто уроки переплутає — той чергуватиме в їдальні до Старого Нового року! Ловіть підказки:»</span>
+                </div>
+            </div>
+
             <ul class="hints">
-                <li>❄️ Музика починає день.</li>
-                <li>❄️ Фізкультура йде одразу після музики.</li>
-                <li>❄️ Малювання — останній, шостий урок.</li>
-                <li>❄️ Математика стоїть рівно посередині між Фізкультурою та Малюванням.</li>
-                <li>❄️ Історія проводиться раніше за Українську мову.</li>
+                <li>🎵 <strong>Музика</strong> починає день — щоб розбудити навіть тих, хто ще спить обличчям у зошиті.</li>
+                <li>🏃‍♂️ <strong>Фізкультура</strong> біжить одразу після Музики — бо після хорового співу треба розім’яти кісточки!</li>
+                <li>🎨 <strong>Малювання</strong> — останній, шостий урок, щоб до вечора всі встигли розфарбувати не лише альбом, а й парти.</li>
+                <li>📐 <strong>Математика</strong> стоїть рівно посередині між Фізкультурою та Малюванням — ідеальний баланс цифр і творчості.</li>
+                <li>🏛️ <strong>Історія</strong> відбувається раніше за <strong>Українську мову</strong> — спочатку згадуємо, як козаки зимували, а потім пишемо про це без помилок.</li>
             </ul>
         </div>
 
-        <p class="instruction">Перетягніть предмети у відповідні слоти уроків.</p>
+        <p class="instruction">Перетягніть картки предметів у клітинки журналу (на телефоні можна перетягувати пальцем або натиснути на предмет і слот):</p>
 
-        <div class="game-board">
+        <div class="journal-wrapper">
+            <div class="journal-title">📖 Класний журнал • Розклад на передноворічний день</div>
             <div class="slots-container">
-                <div class="slot" data-slot="1" data-label="Урок 1"></div>
-                <div class="slot" data-slot="2" data-label="Урок 2"></div>
-                <div class="slot" data-slot="3" data-label="Урок 3"></div>
-                <div class="slot" data-slot="4" data-label="Урок 4"></div>
-                <div class="slot" data-slot="5" data-label="Урок 5"></div>
-                <div class="slot" data-slot="6" data-label="Урок 6"></div>
+                <div class="slot">
+                    <div class="slot-header">Урок 1</div>
+                    <div class="slot-dropzone" data-slot="1"></div>
+                </div>
+                <div class="slot">
+                    <div class="slot-header">Урок 2</div>
+                    <div class="slot-dropzone" data-slot="2"></div>
+                </div>
+                <div class="slot">
+                    <div class="slot-header">Урок 3</div>
+                    <div class="slot-dropzone" data-slot="3"></div>
+                </div>
+                <div class="slot">
+                    <div class="slot-header">Урок 4</div>
+                    <div class="slot-dropzone" data-slot="4"></div>
+                </div>
+                <div class="slot">
+                    <div class="slot-header">Урок 5</div>
+                    <div class="slot-dropzone" data-slot="5"></div>
+                </div>
+                <div class="slot">
+                    <div class="slot-header">Урок 6</div>
+                    <div class="slot-dropzone" data-slot="6"></div>
+                </div>
             </div>
 
-            <div class="subjects-pool" id="pool">
-                <div class="subject" draggable="true" data-id="math">Математика</div>
-                <div class="subject" draggable="true" data-id="pe">Фізкультура</div>
-                <div class="subject" draggable="true" data-id="music">Музика</div>
-                <div class="subject" draggable="true" data-id="art">Малювання</div>
-                <div class="subject" draggable="true" data-id="history">Історія</div>
-                <div class="subject" draggable="true" data-id="ukrainian">Укр. мова</div>
+            <!-- Сьомий урок «Канікули» з'являється після перемоги -->
+            <div class="holiday-slot" id="holidaySlot">
+                <span class="holiday-badge">УРОК 7</span>
+                <span class="holiday-name">🎄 КАНІКУЛИ! 🎉</span>
             </div>
         </div>
 
-        <div id="successMessage">✨ Розклад відновлено! Ви врятували свято! ✨</div>
-        <div id="errorMessage">❄️ Десь помилка! Спробуйте ще раз. ❄️</div>
-        
+        <div class="subjects-pool" id="pool">
+            <div class="subject" draggable="true" data-id="math">
+                <span class="emoji">📐</span>
+                <span>Математика</span>
+            </div>
+            <div class="subject" draggable="true" data-id="pe">
+                <span class="emoji">🏃‍♂️</span>
+                <span>Фізкультура</span>
+            </div>
+            <div class="subject" draggable="true" data-id="music">
+                <span class="emoji">🎵</span>
+                <span>Музика</span>
+            </div>
+            <div class="subject" draggable="true" data-id="art">
+                <span class="emoji">🎨</span>
+                <span>Малювання</span>
+            </div>
+            <div class="subject" draggable="true" data-id="history">
+                <span class="emoji">🏛️</span>
+                <span>Історія</span>
+            </div>
+            <div class="subject" draggable="true" data-id="ukrainian">
+                <span class="emoji">📖</span>
+                <span>Укр. мова</span>
+            </div>
+        </div>
+
+        <div id="errorMessage"></div>
+
+        <!-- Смішне оголошення завуча в кінці -->
+        <div id="vicePrincipalNotice">
+            <div class="notice-header">📢 ТЕРМІНОВЕ ОГОЛОШЕННЯ ВІД ЗАВУЧА</div>
+            <p class="notice-body">
+                Увага всім педагогам! Розклад успішно врятовано, а у журналі офіційно з’явився 7-й урок — <strong>«Канікули»</strong>!<br>
+                <strong>Наказую:</strong> червоні ручки сховати до січня, зошити під ялинку не класти, а кожному вчителю терміново виписати новорічну премію у вигляді трьох кілограмів мандаринів та залізних нервів!
+            </p>
+            <div class="notice-sign">— З прийдешнім Новим роком, ваш Завуч 🥂</div>
+        </div>
+
         <div class="buttons-container">
-            <button id="checkBtn">Перевірити 🔍</button>
-            <button id="nextBtn" onclick="window.location.href='../room-10/'">Далі 🎅</button>
+            <button id="checkBtn">Перевірити розклад 🔍</button>
+            <button id="nextBtn" onclick="window.location.href='../room10/index.html'">Далі 🎅</button>
         </div>
     </div>
 
