@@ -217,6 +217,20 @@ body {
     font-style: italic;
 }
 
+/* Підпис у куту */
+.corner-credit {
+    position: fixed;
+    bottom: 12px;
+    right: 16px;
+    font-size: 0.8rem;
+    color: var(--frost-lavender);
+    background-color: rgba(20, 20, 20, 0.7);
+    border: 1px solid var(--caramel-tan);
+    padding: 5px 10px;
+    border-radius: 8px;
+    z-index: 5;
+}
+
 /* Модальне вікно */
 .modal-overlay {
     display: none;
