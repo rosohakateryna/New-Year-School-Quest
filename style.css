@@ -1,223 +1,468 @@
 :root {
-  --bg-top: #f7fbf8;
-  --bg-bottom: #fff6f5;
-  --card-bg: rgba(255, 255, 255, 0.92);
-  --pastel-red: #e58e8e;
-  --pastel-red-dark: #cf6f6f;
-  --pastel-red-soft: #fcecec;
-  --pastel-green: #88b89a;
-  --pastel-green-dark: #699b7c;
-  --pastel-green-soft: #ebf5ee;
-  --text-main: #3b4440;
-  --text-muted: #66736d;
-  --border-soft: #e2ebe5;
-  --shadow: 0 18px 40px rgba(85, 110, 95, 0.12);
+    --brown-wood: #8E471C;
+    --caramel: #D6A566;
+    --gold: #E5BC51;
+    --bright-red: #C81016;
+    --deep-maroon: #7A0609;
+    --cream-text: #FFF6E5;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: linear-gradient(160deg, var(--bg-top) 0%, #ffffff 48%, var(--bg-bottom) 100%);
-  color: var(--text-main);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  overflow-x: hidden;
-  position: relative;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--cream-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, var(--brown-wood) 0%, var(--deep-maroon) 100%);
 }
 
-.snow-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+/* Гірлянда */
+.garland {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 20px;
+    border-bottom: 3px solid #3a1a08;
+    position: relative;
+    z-index: 10;
+}
+
+.bulb {
+    width: 16px;
+    height: 24px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: glow 1.6s infinite alternate;
+    transition: opacity 0.3s, box-shadow 0.3s;
+}
+
+.bulb.gold {
+    background: var(--gold);
+    box-shadow: 0 0 18px var(--gold);
+}
+
+.bulb.red {
+    background: var(--bright-red);
+    box-shadow: 0 0 18px var(--bright-red);
+    animation-delay: 0.5s;
+}
+
+.bulb.caramel {
+    background: var(--caramel);
+    box-shadow: 0 0 18px var(--caramel);
+    animation-delay: 1s;
+}
+
+.garland.off .bulb {
+    opacity: 0.25;
+    box-shadow: none;
+    animation: none;
+}
+
+@keyframes glow {
+    from { filter: brightness(0.8); transform: scale(0.95); }
+    to { filter: brightness(1.3); transform: scale(1.08); }
+}
+
+/* Сцена кімнати */
+.room {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Вікно */
+.window {
+    width: 240px;
+    height: 160px;
+    background: linear-gradient(180deg, #2b090b 0%, var(--deep-maroon) 100%);
+    border: 8px solid var(--brown-wood);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(214, 165, 102, 0.2);
+}
+
+.window-frame-v {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--brown-wood);
+    transform: translateX(-50%);
+}
+
+.window-frame-h {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--brown-wood);
+    transform: translateY(-50%);
 }
 
 .snowflake {
-  position: absolute;
-  top: -10vh;
-  color: #d7e5dc;
-  user-select: none;
-  animation: fall linear infinite;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+    position: absolute;
+    top: -20px;
+    color: var(--cream-text);
+    font-size: 14px;
+    animation: fall 5s linear infinite;
 }
+
+.snowflake:nth-child(1) { left: 15%; animation-duration: 4s; }
+.snowflake:nth-child(2) { left: 35%; animation-duration: 6s; animation-delay: 1s; }
+.snowflake:nth-child(3) { left: 55%; animation-duration: 4.5s; animation-delay: 2s; }
+.snowflake:nth-child(4) { left: 75%; animation-duration: 5.5s; animation-delay: 0.5s; }
+.snowflake:nth-child(5) { left: 85%; animation-duration: 3.8s; animation-delay: 1.5s; }
+.snowflake:nth-child(6) { left: 25%; animation-duration: 5.2s; animation-delay: 2.5s; }
 
 @keyframes fall {
-  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.95; }
-  90% { opacity: 0.9; }
-  100% { transform: translateY(115vh) translateX(35px) rotate(360deg); opacity: 0; }
+    to { transform: translateY(180px) rotate(360deg); }
 }
 
-.quest-card {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 680px;
-  background: var(--card-bg);
-  backdrop-filter: blur(8px);
-  border: 2px solid var(--border-soft);
-  border-radius: 28px;
-  padding: 36px 32px;
-  box-shadow: var(--shadow);
-  text-align: center;
-}
-
-.badge {
-  display: inline-block;
-  background: var(--pastel-red-soft);
-  color: var(--pastel-red-dark);
-  border: 1px solid #f2cfcf;
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 6px 16px;
-  border-radius: 999px;
-  margin-bottom: 16px;
+/* Центральна картка */
+.cozy-card, .finale-card {
+    background: rgba(122, 6, 9, 0.85);
+    border: 2px solid var(--caramel);
+    border-radius: 20px;
+    padding: 28px 36px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    max-width: 560px;
+    width: 100%;
 }
 
 h1 {
-  font-size: 2rem;
-  color: var(--pastel-green-dark);
-  margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-.story {
-  font-size: 1.02rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-bottom: 24px;
+.subtitle {
+    color: var(--caramel);
+    margin-bottom: 18px;
+    font-size: 1.05rem;
 }
 
-.progress-bar {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 26px;
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
-.step-dot {
-  width: 44px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--border-soft);
-  transition: background 0.3s ease, transform 0.3s ease;
+.time-box {
+    background: var(--brown-wood);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 72px;
 }
 
-.step-dot.active { background: var(--pastel-red); transform: scaleY(1.2); }
-.step-dot.done { background: var(--pastel-green); }
-
-.riddle-box {
-  background: #ffffff;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 20px;
-  padding: 24px 20px;
-  margin-bottom: 20px;
+.time-box span {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--gold);
 }
 
-.riddle-category {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--pastel-red-dark);
-  margin-bottom: 14px;
-  text-transform: uppercase;
+.time-box small {
+    color: var(--caramel);
+    font-size: 0.8rem;
 }
 
-.clues-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
+/* Кнопки */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
-.clue-item {
-  background: var(--pastel-green-soft);
-  border: 1px solid #d7e8dc;
-  border-radius: 16px;
-  padding: 16px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+.btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
 }
 
-.clue-emoji { font-size: 2rem; line-height: 1; }
-.clue-text { font-size: 0.9rem; font-weight: 500; }
-.hint-text { font-size: 0.88rem; color: var(--text-muted); font-style: italic; }
-
-.input-group {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 18px;
-  flex-wrap: wrap;
+.btn:hover {
+    transform: translateY(-2px);
 }
 
-input[type="text"] {
-  flex: 1;
-  min-width: 220px;
-  padding: 13px 16px;
-  font-size: 1rem;
-  border: 2px solid var(--border-soft);
-  border-radius: 14px;
-  outline: none;
+.btn.primary {
+    background: var(--bright-red);
+    color: var(--cream-text);
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(200, 16, 22, 0.5);
 }
 
-input[type="text"]:focus { border-color: var(--pastel-green); }
-
-button, .next-btn {
-  padding: 13px 24px;
-  font-size: 1rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 14px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
+.btn.secondary {
+    background: var(--caramel);
+    color: var(--deep-maroon);
 }
 
-.check-btn { background: var(--pastel-green); color: #fff; }
-.check-btn:hover { background: var(--pastel-green-dark); }
-.next-btn { background: var(--pastel-red); color: #fff; margin-top: 16px; }
-.next-btn:hover { background: var(--pastel-red-dark); }
-
-.feedback {
-  margin-top: 14px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  display: none;
+/* Підлога та елементи кімнати */
+.room-floor {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    width: 100%;
+    padding-top: 20px;
+    border-bottom: 16px solid var(--brown-wood);
+    flex-wrap: wrap;
+    gap: 30px;
 }
 
-.feedback.error {
-  display: block;
-  background: var(--pastel-red-soft);
-  color: var(--pastel-red-dark);
+/* Ялинка */
+.tree-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
 }
 
-.feedback.success {
-  display: block;
-  background: var(--pastel-green-soft);
-  color: var(--pastel-green-dark);
+.star {
+    color: var(--gold);
+    font-size: 32px;
+    text-shadow: 0 0 15px var(--gold);
+    margin-bottom: -8px;
+    z-index: 2;
 }
 
-.win-box {
-  display: none;
-  background: var(--pastel-green-soft);
-  border: 2px dashed var(--pastel-green);
-  border-radius: 20px;
-  padding: 28px 20px;
+.tree-layer {
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #1b4d2e;
+    position: relative;
 }
 
-.win-box h2 { color: var(--pastel-green-dark); margin-bottom: 10px; }
+.tree-layer.top {
+    border-left-width: 45px;
+    border-right-width: 45px;
+    border-bottom-width: 60px;
+}
 
-@media (max-width: 560px) {
-  .quest-card { padding: 26px 18px; }
-  .clues-grid { grid-template-columns: 1fr; }
+.tree-layer.middle {
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 80px;
+    margin-top: -20px;
+}
+
+.tree-layer.bottom {
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom-width: 95px;
+    margin-top: -25px;
+}
+
+.ornament {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.o1 { top: 35px; left: -10px; background: var(--bright-red); }
+.o2 { top: 42px; left: 8px; background: var(--gold); }
+.o3 { top: 45px; left: -25px; background: var(--caramel); }
+.o4 { top: 55px; left: 5px; background: var(--bright-red); }
+.o5 { top: 40px; left: 22px; background: var(--gold); }
+.o6 { top: 55px; left: -40px; background: var(--gold); }
+.o7 { top: 68px; left: 0px; background: var(--bright-red); }
+.o8 { top: 58px; left: 35px; background: var(--caramel); }
+
+.tree-trunk {
+    width: 30px;
+    height: 30px;
+    background: var(--brown-wood);
+}
+
+/* Камін */
+.fireplace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mantel {
+    width: 240px;
+    height: 22px;
+    background: var(--brown-wood);
+    border-top: 4px solid var(--caramel);
+    border-radius: 4px;
+    position: relative;
+}
+
+.sock {
+    position: absolute;
+    top: 18px;
+    width: 18px;
+    height: 28px;
+    border-radius: 4px 4px 10px 10px;
+    border-top: 6px solid var(--cream-text);
+}
+
+.sock.s1 { left: 30px; background: var(--bright-red); }
+.sock.s2 { left: 110px; background: var(--gold); }
+.sock.s3 { right: 30px; background: var(--bright-red); }
+
+.hearth {
+    width: 200px;
+    height: 140px;
+    background: var(--deep-maroon);
+    border: 14px solid var(--brown-wood);
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.7);
+}
+
+.fire {
+    position: relative;
+    width: 70px;
+    height: 60px;
+}
+
+.flame {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 0.8s infinite alternate;
+}
+
+.f1 {
+    left: 15px;
+    width: 40px;
+    height: 55px;
+    background: var(--bright-red);
+}
+
+.f2 {
+    left: 22px;
+    width: 26px;
+    height: 42px;
+    background: var(--gold);
+    animation-delay: 0.2s;
+}
+
+.f3 {
+    left: 27px;
+    width: 16px;
+    height: 25px;
+    background: var(--caramel);
+    animation-delay: 0.4s;
+}
+
+@keyframes flicker {
+    from { transform: scaleY(0.92) rotate(-2deg); }
+    to { transform: scaleY(1.08) rotate(2deg); }
+}
+
+.logs {
+    width: 90px;
+    height: 14px;
+    background: #3d1c0a;
+    border-radius: 6px;
+}
+
+/* Подарунки */
+.gifts {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.gift {
+    position: relative;
+    border-radius: 4px;
+}
+
+.gift::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 8px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.gift.g1 {
+    width: 55px;
+    height: 50px;
+    background: var(--bright-red);
+}
+.gift.g1::before { background: var(--gold); }
+
+.gift.g2 {
+    width: 42px;
+    height: 38px;
+    background: var(--gold);
+}
+.gift.g2::before { background: var(--deep-maroon); }
+
+/* Сторінка фіналу */
+.finale-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.finale-container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--brown-wood);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+.wish-text {
+    color: var(--cream-text);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 16px 0 26px;
 }

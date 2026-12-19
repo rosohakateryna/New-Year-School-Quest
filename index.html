@@ -1,48 +1,132 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Новорічний квест — Вгадай свято</title>
-  <link rel="stylesheet" href="./style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Затишна Новорічна Кімната</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-
-  <main class="quest-card">
-    <div class="badge">🎄 Новорічний шкільний квест</div>
-    <h1>Кімната «Вгадай свято»</h1>
-    <p class="story">
-      Ви опинилися в затишній <strong>Учительській спогадів</strong>, але двері зачинилися на святковий замок.
-      Щоб вийти, розгадайте <strong>3 загадки</strong> за трьома підказками.
-    </p>
-
-    <div class="progress-bar" id="progressBar">
-      <div class="step-dot active"></div>
-      <div class="step-dot"></div>
-      <div class="step-dot"></div>
+<body class="room-page">
+    <!-- Гірлянда зверху -->
+    <div class="garland">
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb caramel"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb caramel"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb caramel"></span>
+        <span class="bulb gold"></span>
     </div>
 
-    <section class="riddle-box" id="riddleSection">
-      <div class="riddle-category" id="riddleCategory"></div>
-      <div class="clues-grid" id="cluesGrid"></div>
-      <p class="hint-text" id="hintText"></p>
+    <main class="room">
+        <!-- Вікно зі снігом -->
+        <div class="window">
+            <div class="snowflakes" aria-hidden="true">
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+            </div>
+            <div class="window-frame-v"></div>
+            <div class="window-frame-h"></div>
+        </div>
 
-      <div class="input-group">
-        <input type="text" id="answerInput" placeholder="Введіть відповідь..." autocomplete="off" />
-        <button class="check-btn" id="checkBtn" type="button">Перевірити</button>
-      </div>
+        <!-- Центральна панель з таймером -->
+        <div class="cozy-card">
+            <h1>✨ Новорічний настрій ✨</h1>
+            <p class="subtitle">До Нового року залишилось:</p>
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>днів</small></div>
+                <div class="time-box"><span id="hours">00</span><small>год</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>хв</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>сек</small></div>
+            </div>
+            <div class="controls">
+                <button id="toggle-lights" class="btn secondary">💡 Гірлянда</button>
+                <a href="rooms/room-1/" class="btn primary">🎄 Почати квест</a>
+            </div>
+        </div>
 
-      <div class="feedback" id="feedback"></div>
-    </section>
+        <!-- Нижня частина кімнати: Ялинка, Камін, Подарунки -->
+        <div class="room-floor">
+            <!-- Ялинка -->
+            <div class="tree-container">
+                <div class="star">★</div>
+                <div class="tree-layer top">
+                    <span class="ornament o1"></span>
+                    <span class="ornament o2"></span>
+                </div>
+                <div class="tree-layer middle">
+                    <span class="ornament o3"></span>
+                    <span class="ornament o4"></span>
+                    <span class="ornament o5"></span>
+                </div>
+                <div class="tree-layer bottom">
+                    <span class="ornament o6"></span>
+                    <span class="ornament o7"></span>
+                    <span class="ornament o8"></span>
+                </div>
+                <div class="tree-trunk"></div>
+            </div>
 
-    <section class="win-box" id="winSection">
-      <h2>🎉 Замок відчинено!</h2>
-      <p>Усі 3 загадки розгадано. Можна йти далі.</p>
-      <a class="next-btn" id="nextRoomBtn" href="../../finale.html">Перейти далі →</a>
-    </section>
-  </main>
+            <!-- Камін -->
+            <div class="fireplace">
+                <div class="mantel">
+                    <div class="sock s1"></div>
+                    <div class="sock s2"></div>
+                    <div class="sock s3"></div>
+                </div>
+                <div class="hearth">
+                    <div class="fire">
+                        <div class="flame f1"></div>
+                        <div class="flame f2"></div>
+                        <div class="flame f3"></div>
+                    </div>
+                    <div class="logs"></div>
+                </div>
+            </div>
 
-  <script src="./script.js"></script>
+            <!-- Подарунки -->
+            <div class="gifts">
+                <div class="gift g1"></div>
+                <div class="gift g2"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Перемикач гірлянди
+        const toggleBtn = document.getElementById('toggle-lights');
+        const garland = document.querySelector('.garland');
+        toggleBtn.addEventListener('click', () => {
+            garland.classList.toggle('off');
+        });
+
+        // Таймер до наступного Нового року
+        function updateCountdown() {
+            const now = new Date();
+            const nextYear = now.getFullYear() + 1;
+            const newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+            const diff = newYearDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
 </body>
 </html>
