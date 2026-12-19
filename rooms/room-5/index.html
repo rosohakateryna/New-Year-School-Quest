@@ -1,201 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Останній дзвінок Різдва</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Останній дзвінок Різдва</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <div class="snow"></div>
+    <div class="snow" id="snow"></div>
 
-  <header class="topbar">
-    <div class="brand">❄️ ЗИМОВИЙ КВЕСТ</div>
-    <div class="progress-wrap">
-      <span id="progressText">Завдання 0 із 1</span>
-      <div class="progress">
-        <div id="progressBar"></div>
-      </div>
+    <div class="authors">
+        Калугін, Кайдалов, Галстян
     </div>
-  </header>
 
-  <main class="container">
+    <main class="container">
 
-    <section class="hero" id="intro">
-      <div class="eyebrow">НОВОРІЧНА СПЕЦОПЕРАЦІЯ</div>
+        <header class="header">
+            <div class="christmas-icon">❄</div>
+            <p class="room-label">КІМНАТА №5</p>
+            <h1>Останній дзвінок Різдва</h1>
+            <p class="subtitle">Поверніть різдвяну магію та запустіть святковий механізм!</p>
+        </header>
 
-      <h1>Останній дзвінок<br><span>Різдва</span></h1>
-
-      <p class="lead">
-        До опівночі залишилося зовсім мало часу.
-        Школу замело снігом, двері заблоковано,
-        а святковий механізм зупинився.
-      </p>
-
-      <div class="story-card">
-        <div class="story-icon">🎄</div>
-        <div>
-          <h2>Ваша місія</h2>
-          <p>
-            Ви — команда вчителів, яка залишилася після
-            святкового концерту. Щоб вибратися зі школи,
-            вам потрібно розгадати останню загадку
-            та знайти правильне місце ключа.
-          </p>
-        </div>
-      </div>
-
-      <div class="rules">
-        <strong>Правила:</strong>
-        <ul>
-          <li>Уважно прочитайте всі умови загадки.</li>
-          <li>Введіть відповідь у поле.</li>
-          <li>Якщо виникнуть труднощі, скористайтеся підказками.</li>
-          <li>Після правильної відповіді ви зможете перейти далі.</li>
-        </ul>
-      </div>
-
-      <button class="primary" id="startBtn">
-        Розпочати квест →
-      </button>
-    </section>
-
-    <section class="game hidden" id="game">
-
-      <div class="room-heading">
-        <div>
-          <div class="eyebrow">КІМНАТА 5</div>
-          <h2>Таємниця святкової зали</h2>
-        </div>
-        <div class="room-icon">🕯️</div>
-      </div>
-
-      <div class="room-layout">
-
-        <article class="puzzle-card">
-          <div class="puzzle-label">ВАШЕ ЗАВДАННЯ</div>
-
-          <div id="puzzleContent">
-            <h3>Загадка чотирьох подарунків</h3>
-
-            <p>
-              У святковій залі на полиці стоять чотири
-              подарункові коробки: синя, червона,
-              зелена та золота.
-            </p>
-
-            <p>
-              Кожна коробка займає окреме місце —
-              від 1 до 4, зліва направо.
-            </p>
-
-            <div class="clue-box">
-              <b>Відомо:</b>
-              <ol>
-                <li>Золота коробка не стоїть ані першою, ані останньою.</li>
-                <li>Синя коробка стоїть безпосередньо перед зеленою.</li>
-                <li>Червона коробка розташована правіше за золоту.</li>
-              </ol>
+        <div class="progress-section">
+            <div class="progress-info">
+                <span id="taskLabel">Завдання 1/2</span>
+                <span id="progressText">0%</span>
             </div>
-
-            <p>
-              <b>Запитання:</b> на якому місці стоїть золота коробка?
-            </p>
-
-            <p>Введіть лише номер місця.</p>
-          </div>
-
-          <div class="answer-area">
-            <label for="answerInput">Ваша відповідь</label>
-
-            <div class="answer-row">
-              <input
-                id="answerInput"
-                type="text"
-                autocomplete="off"
-                placeholder="Введіть номер..."
-              >
-
-              <button class="primary" id="checkBtn">
-                Перевірити
-              </button>
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
             </div>
+        </div>
 
-            <p class="feedback" id="feedback"></p>
-          </div>
-
-          <div class="actions">
-            <button class="secondary" id="hintBtn">
-              💡 Отримати підказку
+        <section class="card" id="introScreen">
+            <div class="card-icon">🎄</div>
+            <h2>Різдвяний дзвін замовк...</h2>
+            <p>
+                У цій кімнаті приховано таємний шифр.
+                Лише той, хто зможе його розгадати,
+                отримає можливість запустити різдвяний механізм.
+            </p>
+            <p class="small-text">
+                На вас чекають два завдання. Будьте уважні!
+            </p>
+            <button class="main-button" id="startBtn">
+                Розпочати пригоду →
             </button>
-            <span id="hintCount">Підказки: 0/2</span>
-          </div>
+        </section>
 
-          <div class="hint-box hidden" id="hintBox"></div>
-        </article>
+        <section class="card hidden" id="cipherScreen">
+            <div class="task-number">ЗАВДАННЯ 1/2</div>
+            <div class="card-icon">🔐</div>
+            <h2>Таємний різдвяний шифр</h2>
 
-        <aside class="side-card">
-          <div class="side-icon">🔐</div>
-          <h3>Щоденник охоронця</h3>
+            <p>
+                Хтось зашифрував слово, яке допоможе повернути
+                різдвяний дзвін.
+            </p>
 
-          <p>
-            «Чотири коробки приховують секрет.
-            Не поспішайте з висновками.
-            Лише уважність допоможе знайти ключ».
-          </p>
+            <div class="cipher-box">
+                <span class="cipher-title">ЗАШИФРОВАНЕ СЛОВО</span>
+                <div class="cipher-word">ЕИГЇО</div>
+            </div>
 
-          <div class="seal">✦ ✦ ✦</div>
+            <div class="hint-box">
+                <span>💡 Підказка</span>
+                <p>
+                    Кожну літеру потрібно повернути на одну позицію
+                    назад за українською абеткою.
+                </p>
+            </div>
 
-          <p class="small">
-            Усі три умови важливі.
-            Не пропустіть жодної деталі!
-          </p>
-        </aside>
+            <label for="cipherInput">Введіть розшифроване слово:</label>
+            <input
+                type="text"
+                id="cipherInput"
+                placeholder="Ваш варіант..."
+                autocomplete="off"
+                maxlength="15"
+            >
 
-      </div>
-    </section>
+            <p class="message" id="cipherMessage"></p>
 
-    <section class="ending hidden" id="ending">
+            <button class="main-button" id="checkCipherBtn">
+                Перевірити відповідь
+            </button>
+        </section>
 
-      <div class="ending-icon">🔓</div>
+        <section class="card hidden" id="mechanismScreen">
+            <div class="task-number">ЗАВДАННЯ 2/2</div>
+            <div class="card-icon">⚙️</div>
+            <h2>Запуск різдвяного механізму</h2>
 
-      <div class="eyebrow">ЗАВДАННЯ ВИКОНАНО</div>
+            <p>
+                Шифр розгадано! Тепер залишилося запустити
+                механізм, який поверне святковий дзвін.
+            </p>
 
-      <h2>Кімнату 5 пройдено!</h2>
+            <div class="mechanism">
+                <div class="gear" id="gear">⚙</div>
+                <div class="mechanism-status" id="mechanismStatus">
+                    Механізм очікує запуску
+                </div>
+            </div>
 
-      <p>
-        Ви успішно розгадали загадку та знайшли ключ.
-        Двері до наступного приміщення відчинилися.
-      </p>
+            <button class="main-button" id="launchBtn">
+                🔔 Запустити механізм
+            </button>
 
-      <div class="final-note">
-        «Не зупиняйтеся! Попереду ще одна кімната
-        та нові випробування».
-      </div>
+            <p class="message" id="mechanismMessage"></p>
+        </section>
 
-      <p class="congrats">
-        Ваш наступний пункт — кімната №6.
-      </p>
+        <section class="card hidden" id="endingScreen">
+            <div class="success-icon">🎉</div>
+            <h2>Кімнату №5 пройдено!</h2>
 
-      <button class="primary" id="nextRoomBtn">
-        Перейти до кімнати 6 →
-      </button>
+            <p>
+                Ви розгадали таємний шифр і запустили
+                різдвяний механізм.
+            </p>
 
-    </section>
+            <div class="success-box">
+                <span>🔔</span>
+                <p>Останній дзвінок Різдва знову звучить!</p>
+            </div>
 
-  </main>
+            <p class="next-text">
+                Час вирушати до наступної кімнати!
+            </p>
 
-  <div class="authors">
-    Автори: Калугін, Кайдалов, Галстян
-  </div>
+            <button class="main-button" id="nextRoomBtn">
+                До кімнати №6 →
+            </button>
+        </section>
 
-  <footer>
-    Новорічний квест • Гарних свят! ✨
-  </footer>
+    </main>
 
-  <script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
