@@ -1,4 +1,4 @@
-const correctCode = "134";
+const correctCode = "568";
 const nextRoomUrl = "../room-7/index.html";
 
 const codeInput = document.getElementById("code");
@@ -40,10 +40,8 @@ codeInput.addEventListener("input", function () {
     message.textContent = "";
 });
 
-// Перевірка кнопкою
 checkButton.addEventListener("click", checkCode);
 
-// Перевірка клавішею Enter
 codeInput.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
         checkCode();
