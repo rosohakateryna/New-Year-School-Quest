@@ -1,24 +1,201 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кімната №7</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINTER ESCAPE | Мизиненко Микита</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Кімната №7</h1>
-    <!-- Замініть вступ і загадку своєю історією. -->
-    <p>На дверях висить записка від завгоспа. Розв’яжіть загадку, щоб відкрити двері.</p>
-    <form id="lock">
-      <label for="answer">Скільки місяців у році мають 28-й день?</label>
-      <input id="answer" name="answer" inputmode="numeric" autocomplete="off" required>
-      <button type="submit">Перевірити</button>
-    </form>
-    <p id="feedback" role="status"></p>
-    <a id="next-room" href="../room-8/" hidden>Перейти до кімнати №8 →</a>
-  </main>
+
+<div class="background-glow"></div>
+<div id="snow"></div>
+
+<header>
+    <div class="logo">❄ WINTER<span>ESCAPE</span></div>
+    <div class="author">МИЗИНЕНКО МИКИТА</div>
+    <div class="room-label">ROOM 06 / 09</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="status">
+            <span class="dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+        <p class="subtitle">НОВОРІЧНИЙ КВЕСТ · 2026</p>
+
+        <h1>
+            THE LAST<br>
+            <span>CHRISTMAS</span>
+        </h1>
+
+        <p class="description">
+            Остання ніч перед Новим роком.
+            Школа замкнена, світло зникло,
+            а єдиний вихід прихований за секретним кодом.
+        </p>
+
+        <a href="#mission" class="start-button">
+            ПОЧАТИ МІСІЮ ↓
+        </a>
+
+        <div class="hero-info">
+            <div>
+                <strong>03</strong>
+                <span>ЗАГАДКИ</span>
+            </div>
+            <div>
+                <strong>01</strong>
+                <span>КОД</span>
+            </div>
+            <div>
+                <strong>∞</strong>
+                <span>СПРОБИ</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="mission">
+
+        <div class="section-heading">
+            <span>01 / YOUR MISSION</span>
+            <h2>ЗНАЙДІТЬ <span>ВИХІД</span></h2>
+            <p>Уважно прочитайте історію та розгадайте три загадки.</p>
+        </div>
+
+        <div class="story-card">
+            <div class="story-icon">🏫</div>
+
+            <div>
+                <span class="small-label">CLASSIFIED INFORMATION</span>
+                <h3>Останній кабінет</h3>
+                <p>
+                    Ви залишилися в школі після новорічного свята.
+                    Раптом двері заблокувалися, а на моніторі
+                    з'явилося повідомлення:
+                </p>
+
+                <blockquote>
+                    «До Нового року залишилося зовсім мало часу.
+                    Щоб відчинити двері, знайдіть три цифри.
+                    Відповіді заховані у звичайних речах навколо вас».
+                </blockquote>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="puzzles">
+
+        <div class="section-heading">
+            <span>02 / PUZZLE DATABASE</span>
+            <h2>ТРИ <span>ЗАГАДКИ</span></h2>
+            <p>Кожна загадка відкриває одну цифру секретного коду.</p>
+        </div>
+
+        <div class="puzzle-grid">
+
+            <div class="puzzle-card">
+                <div class="card-top">
+                    <span>PUZZLE_01</span>
+                    <span>📅</span>
+                </div>
+                <h3>Загублений календар</h3>
+                <p>
+                    У календарі є 12 місяців.
+                    Скільки місяців залишиться,
+                    якщо прибрати всі місяці, крім одного?
+                </p>
+                <div class="hint">ПІДКАЗКА: подумайте про кількість.</div>
+            </div>
+
+            <div class="puzzle-card">
+                <div class="card-top">
+                    <span>PUZZLE_02</span>
+                    <span>⏰</span>
+                </div>
+                <h3>Зупинений час</h3>
+                <p>
+                    Годинник показує 3:00.
+                    Скільки годин залишилося до 6:00?
+                </p>
+                <div class="hint">ПІДКАЗКА: різниця між числами.</div>
+            </div>
+
+            <div class="puzzle-card">
+                <div class="card-top">
+                    <span>PUZZLE_03</span>
+                    <span>❄️</span>
+                </div>
+                <h3>Снігова таємниця</h3>
+                <p>
+                    Скільки днів у двох повних тижнях?
+                    Але для коду потрібна лише остання цифра.
+                </p>
+                <div class="hint">ПІДКАЗКА: один тиждень — 7 днів.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="terminal">
+
+        <div class="terminal-header">
+            <span class="dot"></span>
+            SECURITY TERMINAL
+            <span class="terminal-status">LOCKED</span>
+        </div>
+
+        <div class="terminal-content">
+
+            <div class="lock-icon">🔐</div>
+
+            <h2>ACCESS <span>DENIED</span></h2>
+
+            <p>
+                Введіть тризначний код, щоб розблокувати
+                вихід із кабінету.
+            </p>
+
+            <input
+                id="code"
+                type="text"
+                maxlength="3"
+                inputmode="numeric"
+                placeholder="000"
+                autocomplete="off"
+            >
+
+            <button id="checkBtn" onclick="checkCode()">
+                UNLOCK DOOR →
+            </button>
+
+            <div id="message"></div>
+
+            <a href="../room-7/index.html" id="nextRoom">
+                НАСТУПНА КІМНАТА →
+            </a>
+
+        </div>
+
+        <div class="terminal-footer">
+            ENCRYPTION: ACTIVE // SECURITY LEVEL: 03
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">WINTER ESCAPE ❄</div>
+    <p>CREATED BY <strong>МИЗИНЕНКО МИКИТА</strong></p>
+    <span>NEW YEAR QUEST · 2026</span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
