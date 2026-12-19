@@ -262,7 +262,8 @@ function useHint() {
 // Завершення квесту та показ сертифіката
 function finishQuest() {
   clearInterval(timerInterval);
-  playSound("win");
+  window.location.href = NEXT_ROOM_URL;
+  return;
 
   document.querySelectorAll("#progress-track .step-dot").forEach((d) => {
     d.classList.remove("active");
