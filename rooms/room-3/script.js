@@ -1,5 +1,5 @@
 const number = 3;
-const next = "../room-4/index.html";
+const next = "../room-4/";
 const answerHash = "47dbf29fa3c12260ca66f25fa573b8fd6c261b39c773c297fc660d35bdf8b0df";
 
 const form = document.querySelector("#lock");
