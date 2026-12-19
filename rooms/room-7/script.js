@@ -4,12 +4,7 @@ const message = document.getElementById("message");
 const nextRoom = document.getElementById("nextRoom");
 const button = document.getElementById("checkBtn");
 
-// Правильні відповіді:
-// 48 : 2 + 6 = 30
-// 45 - 15 = 30
-// 5 * 8 - 6 = 34
-
-const correctCode = "3034";
+const correctCode = "135";
 
 function checkCode() {
 
@@ -18,42 +13,34 @@ function checkCode() {
     if (answer === correctCode) {
 
         message.style.color = "#45e99a";
-
         message.textContent =
-            "✓ ACCESS GRANTED! Ви розгадали всі загадки! Двері відчинено!";
+            "✓ ACCESS GRANTED! Двері відчинено. Вітаємо!";
 
         nextRoom.style.display = "inline-block";
 
         button.disabled = true;
         input.disabled = true;
 
-        document.querySelector(".terminal-status").textContent = "UNLOCKED";
-        document.querySelector(".terminal-content h2").innerHTML =
-            "ACCESS <span style='color:#45e99a'>GRANTED</span>";
-
     } else {
 
         message.style.color = "#ff6262";
-
         message.textContent =
-            "✕ Неправильний код! Перевірте розрахунки та спробуйте ще раз.";
+            "✕ ACCESS DENIED! Код неправильний. Спробуйте ще раз.";
 
         input.value = "";
-
         nextRoom.style.display = "none";
+
     }
 }
 
-// Перевірка клавіші Enter
 input.addEventListener("keydown", function(event) {
-
     if (event.key === "Enter") {
         checkCode();
     }
-
 });
 
-// Падаючий сніг
+// Анімація снігу
+
 const snow = document.getElementById("snow");
 
 for (let i = 0; i < 55; i++) {
