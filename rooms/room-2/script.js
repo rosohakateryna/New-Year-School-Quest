@@ -549,7 +549,7 @@ function victory() {
                     <span class="cipher-text">ПЕДАГОГІЧНА-ЕЛІТА-2027</span>
                 </p>
             </div>
-            <a href="https://rosohakateryna.github.io/New-Year-School-Quest/rooms/room-3/index.html" target="_top" class="btn-primary">До кімнати №3 →</a>
+            <a href="../room-3/index.html" target="_top" class="btn-primary">До кімнати №3 →</a>
         </div>
     `;
     setLog("З Новим роком! Нехай у 2027 році будуть лише вдячні учні та високі зарплати!", "log-success");
