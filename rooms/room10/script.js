@@ -1,5 +1,5 @@
 const number = 10;
-const next = "../room-11/index.html"; // Або "../finale/index.html", якщо після вас фінал
+const next = "../../finale.html";
 
 const FINAL_ROWS = 10;
 const FINAL_COLS = 10;
