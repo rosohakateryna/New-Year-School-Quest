@@ -748,3 +748,31 @@ body::after {
     backdrop-filter: blur(12px);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
 }
+/* Спливаюче вікно при неправильній відповіді */
+.wrong-popup {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translate(-50%, -20px) scale(0.95);
+    z-index: 100;
+    background: linear-gradient(135deg, rgba(190, 18, 60, 0.94), rgba(136, 19, 55, 0.96));
+    border: 1px solid rgba(253, 164, 175, 0.6);
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.wrong-popup.visible {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
