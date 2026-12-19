@@ -217,18 +217,19 @@ body {
     font-style: italic;
 }
 
-/* Підпис у куту */
+/* Підпис у правому нижньому кутку */
 .corner-credit {
     position: fixed;
     bottom: 12px;
     right: 16px;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--frost-lavender);
-    background-color: rgba(20, 20, 20, 0.7);
+    background-color: rgba(20, 20, 20, 0.85);
     border: 1px solid var(--caramel-tan);
-    padding: 5px 10px;
+    padding: 6px 12px;
     border-radius: 8px;
-    z-index: 5;
+    z-index: 999;
+    pointer-events: none;
 }
 
 /* Модальне вікно */
