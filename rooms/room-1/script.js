@@ -41,6 +41,26 @@ let hintUsed = false;
 let isLocked = false;
 let soundEnabled = true;
 let synth = null;
+const WRONG_POPUP_MESSAGES = [
+  "Не вгадали! А на педраді ж усе було так легко… Спробуйте ще раз 😄",
+  "Упс, повз! Здається, хтось вже подумки на канікулах 🎿",
+  "Не зовсім так! Викликайте «допомогу залу» або колегу з сусіднього кабінету 😉",
+  "Хмм, відповідь цікава, але не та! Дайте цьому питанню ще один шанс ✨",
+  "Мимо! Зате настрій новорічний — спробуйте інший варіант 🎄"
+];
+let wrongPopupTimer = null;
+
+function showWrongPopup() {
+  const popup = document.getElementById("wrong-popup");
+  if (!popup) return;
+  const msg = WRONG_POPUP_MESSAGES[Math.floor(Math.random() * WRONG_POPUP_MESSAGES.length)];
+  popup.textContent = msg;
+  popup.classList.add("visible");
+  clearTimeout(wrongPopupTimer);
+  wrongPopupTimer = setTimeout(() => {
+    popup.classList.remove("visible");
+  }, 2200);
+}
 
 function setScreenVisibility(elementId, visible) {
   const el = document.getElementById(elementId);
