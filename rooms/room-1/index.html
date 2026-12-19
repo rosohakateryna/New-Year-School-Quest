@@ -14,7 +14,28 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
-
+<header class="hud-pills">
+            <div class="pill">
+                <span class="pill-icon" aria-hidden="true">📍</span>
+                <span class="pill-label">Етап:</span>
+                <span class="pill-val-charge">1 із 10</span>
+            </div>
+            <div class="pill">
+                <span class="pill-icon" aria-hidden="true">🏛️</span>
+                <span class="pill-label">Зала:</span>
+                <span class="pill-val-loc" id="ui-location">Вчительська 2026</span>
+            </div>
+            <div class="pill">
+                <span class="pill-icon" aria-hidden="true">✨</span>
+                <span class="pill-label">Помилки:</span>
+                <span class="pill-val-charge" id="ui-charge">0</span>
+            </div>
+            <div class="pill">
+                <span class="pill-icon" aria-hidden="true">🎄</span>
+                <span class="pill-label">До Різдва:</span>
+                <span class="pill-val-timer" id="ui-timer">10:00</span>
+            </div>
+        </header>
     <!-- Декоративні ялинкові кульки зверху екрана -->
     <div class="top-ornaments" aria-hidden="true">
         <div class="ornament-cluster">
