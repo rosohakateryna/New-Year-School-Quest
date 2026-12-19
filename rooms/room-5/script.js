@@ -1,165 +1,143 @@
+const introScreen = document.getElementById("introScreen");
+const cipherScreen = document.getElementById("cipherScreen");
+const mechanismScreen = document.getElementById("mechanismScreen");
+const endingScreen = document.getElementById("endingScreen");
 
-const intro = document.getElementById("intro");
-const game = document.getElementById("game");
-const ending = document.getElementById("ending");
+const startBtn = document.getElementById("startBtn");
+const checkCipherBtn = document.getElementById("checkCipherBtn");
+const launchBtn = document.getElementById("launchBtn");
+const nextRoomBtn = document.getElementById("nextRoomBtn");
 
-const answerInput = document.getElementById("answerInput");
-const feedback = document.getElementById("feedback");
+const cipherInput = document.getElementById("cipherInput");
+const cipherMessage = document.getElementById("cipherMessage");
+const mechanismMessage = document.getElementById("mechanismMessage");
 
-const hintBox = document.getElementById("hintBox");
-const hintCount = document.getElementById("hintCount");
-
-const progressText = document.getElementById("progressText");
 const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const taskLabel = document.getElementById("taskLabel");
 
-let hintsUsed = 0;
-let completed = false;
+const gear = document.getElementById("gear");
+const mechanismStatus = document.getElementById("mechanismStatus");
 
-const hints = [
-  "Синя та зелена коробки мають стояти поруч саме в такому порядку: синя → зелена.",
+let mechanismStarted = false;
 
-  "Якщо синя й зелена займають місця 1 і 2, золота має бути правіше за них, але не останньою."
-];
+// Сніг
+function createSnow() {
+    const snow = document.getElementById("snow");
 
-// Початок квесту
+    for (let i = 0; i < 35; i++) {
+        const flake = document.createElement("div");
 
-document.getElementById("startBtn").addEventListener("click", () => {
+        flake.className = "snowflake";
+        flake.textContent = "❄";
 
-  intro.classList.add("hidden");
-  game.classList.remove("hidden");
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = (Math.random() * 10 + 8) + "px";
+        flake.style.opacity = Math.random() * 0.6 + 0.2;
+        flake.style.animationDuration = (Math.random() * 8 + 7) + "s";
+        flake.style.animationDelay = Math.random() * 8 + "s";
 
-  progressText.textContent = "Завдання 0 із 1";
-  progressBar.style.width = "0%";
-
-  answerInput.focus();
-
-});
-
-// Перевірка відповіді
-
-function checkAnswer() {
-
-  if (completed) return;
-
-  const answer = answerInput.value.trim();
-
-  if (answer === "") {
-
-    feedback.textContent = "Спочатку введіть відповідь.";
-    feedback.className = "feedback bad";
-
-    return;
-  }
-
-  if (answer === "3") {
-
-    completed = true;
-
-    feedback.textContent =
-      "Правильно! Ви знайшли золоту коробку та отримали ключ!";
-
-    feedback.className = "feedback good";
-
-    const button = document.getElementById("checkBtn");
-
-    button.disabled = true;
-    button.textContent = "Правильно ✓";
-
-    progressText.textContent = "Завдання 1 із 1 — виконано";
-    progressBar.style.width = "100%";
-
-    setTimeout(() => {
-
-      game.classList.add("hidden");
-      ending.classList.remove("hidden");
-
-    }, 1800);
-
-  } else {
-
-    feedback.textContent =
-      "Неправильно! Уважно перевірте всі три умови.";
-
-    feedback.className = "feedback bad";
-
-    answerInput.select();
-
-  }
-
+        snow.appendChild(flake);
+    }
 }
 
-document.getElementById("checkBtn")
-  .addEventListener("click", checkAnswer);
+createSnow();
 
-answerInput.addEventListener("keydown", (event) => {
+// Оновлення прогресу
+function updateProgress(percent, label) {
+    progressBar.style.width = percent + "%";
+    progressText.textContent = percent + "%";
+    taskLabel.textContent = label;
+}
 
-  if (event.key === "Enter") {
-    checkAnswer();
-  }
+// Перехід між екранами
+function showScreen(screen) {
+    introScreen.classList.add("hidden");
+    cipherScreen.classList.add("hidden");
+    mechanismScreen.classList.add("hidden");
+    endingScreen.classList.add("hidden");
 
+    screen.classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Початок пригоди
+startBtn.addEventListener("click", () => {
+    updateProgress(0, "Завдання 1/2");
+    showScreen(cipherScreen);
+    cipherInput.focus();
 });
 
-// Підказки
+// Перевірка шифру
+function checkCipher() {
+    const answer = cipherInput.value
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
 
-document.getElementById("hintBtn")
-  .addEventListener("click", () => {
+    if (answer === "ДЗВІН") {
+        cipherMessage.textContent = "✓ Правильно! Шифр розгадано!";
+        cipherMessage.style.color = "#8ee0a3";
 
-    if (hintsUsed >= hints.length) {
+        checkCipherBtn.disabled = true;
+        checkCipherBtn.style.opacity = "0.6";
 
-      hintBox.textContent =
-        "Усі підказки використано. Спробуйте розв'язати загадку самостійно!";
+        updateProgress(50, "Завдання 2/2");
 
-      hintBox.classList.remove("hidden");
+        setTimeout(() => {
+            showScreen(mechanismScreen);
+        }, 1000);
 
-      return;
+    } else {
+        cipherMessage.textContent = "Неправильно. Спробуйте ще раз!";
+        cipherMessage.style.color = "#ff9999";
     }
+}
 
-    hintBox.textContent =
-      `Підказка ${hintsUsed + 1}: ${hints[hintsUsed]}`;
+checkCipherBtn.addEventListener("click", checkCipher);
 
-    hintBox.classList.remove("hidden");
+// Перевірка відповіді клавішею Enter
+cipherInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        checkCipher();
+    }
+});
 
-    hintsUsed++;
+// Запуск різдвяного механізму
+launchBtn.addEventListener("click", () => {
+    if (mechanismStarted) return;
 
-    hintCount.textContent =
-      `Підказки: ${hintsUsed}/2`;
+    mechanismStarted = true;
+    launchBtn.disabled = true;
+    launchBtn.style.opacity = "0.6";
 
-  });
+    gear.classList.add("running");
 
-// Перехід до кімнати 6
+    mechanismStatus.textContent = "Механізм запускається...";
+    mechanismMessage.textContent = "Різдвяна магія повертається!";
+    mechanismMessage.style.color = "#e8d18a";
 
-document.getElementById("nextRoomBtn")
-  .addEventListener("click", () => {
+    setTimeout(() => {
+        gear.classList.remove("running");
 
+        mechanismStatus.textContent = "Механізм успішно запущено!";
+        mechanismMessage.textContent = "✓ Різдвяний дзвін знову звучить!";
+        mechanismMessage.style.color = "#8ee0a3";
+
+        updateProgress(100, "Завдання 2/2");
+
+        setTimeout(() => {
+            showScreen(endingScreen);
+        }, 1300);
+
+    }, 2500);
+});
+
+// Перехід до кімнати №6
+nextRoomBtn.addEventListener("click", () => {
     window.location.href = "../room-6/";
-
-  });
-
-// Повторне проходження кімнати 5
-
-document.getElementById("restartBtn")
-  .addEventListener("click", () => {
-
-    hintsUsed = 0;
-    completed = false;
-
-    answerInput.value = "";
-
-    feedback.textContent = "";
-    feedback.className = "feedback";
-
-    hintBox.textContent = "";
-    hintBox.classList.add("hidden");
-
-    hintCount.textContent = "Підказки: 0/2";
-
-    progressText.textContent = "Завдання 0 із 1";
-    progressBar.style.width = "0%";
-
-    document.getElementById("checkBtn").disabled = false;
-    document.getElementById("checkBtn").textContent = "Перевірити";
-
-    ending.classList.add("hidden");
-    intro.classList.remove("hidden");
-
-  });
+});
