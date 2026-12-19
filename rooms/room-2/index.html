@@ -3,52 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>НОВОРІЧНИЙ КВЕСТ // Педагогічний Протокол 2027</title>
+    <title>КІМНАТА 2 // Радіосигнал салюту</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Полотно для новорічних феєрверків -->
     <canvas id="fireworks-canvas"></canvas>
-    
-    <!-- Снігопад -->
     <div class="snow-container" id="snow"></div>
 
-    <!-- Новорічна гірлянда зверху екрана -->
     <ul class="garland">
         <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
     </ul>
 
-    <div class="terminal-wrapper">
-        <!-- Верхня панель статусу -->
+    <div class="radio-antenna" aria-hidden="true"></div>
+
+    <div class="terminal-wrapper retro-radio">
         <header class="hud">
             <div class="hud-item">
-                <span class="label">🎄 ЛОКАЦІЯ:</span>
-                <span class="value" id="location-name">НОВОРІЧНА РЕЗИДЕНЦІЯ</span>
+                <span class="label">📡 ПРИЙМАЧ:</span>
+                <span class="value" id="location-name">РАДІОСИГНАЛ САЛЮТУ</span>
             </div>
             <div class="hud-item">
-                <span class="label">✨ ЗАРЯД СВЯТА:</span>
-                <span class="value energy" id="lives">⭐⭐⭐ (100%)</span>
+                <span class="label">⭐ ЯКІСТЬ ХВИЛІ:</span>
+                <span class="value energy" id="lives">⭐⭐⭐ (Ідеально)</span>
             </div>
             <div class="hud-item">
-                <span class="label">⏳ ДО ПІВНОЧІ:</span>
-                <span class="value timer" id="timer">05:00</span>
+                <span class="label">⏱ РЕЖИМ:</span>
+                <span class="value timer" id="timer">БЕЗ ЛІМІТУ</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">💡 ЛАМПОЧКА:</span>
+                <span class="lamp-wrap">
+                    <span class="lamp-led" id="signal-lamp"></span>
+                    <span class="value" id="lamp-text">ПОШУК</span>
+                </span>
             </div>
         </header>
 
-        <!-- Головний екран -->
-        <main class="screen" id="screen">
-            <!-- Контент підвантажується через JS -->
-        </main>
+        <main class="screen" id="screen"></main>
 
-        <!-- Системний лог внизу -->
         <footer class="system-log">
-            <span class="prompt">🎅 SantaOS@2027:~#</span>
-            <span id="log-message">Гірлянди підключено. Очікування вчителів...</span>
+            <span class="prompt">📻 RetroFM@2027:~#</span>
+            <span id="log-message">Антена висунута. Крутіть ручки частоти й амплітуди.</span>
         </footer>
     </div>
 
-    <!-- Блок авторів у кутку -->
     <div class="authors-badge">
         Автори: Муковоз Арсеній, Коваленко Олександр, Ковальов Володимир
     </div>
